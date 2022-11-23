@@ -5,7 +5,7 @@ Opni is an observability tool that comes with the following:
 * Alerting
 
 ## Releases
-#### v0.7.0 (November 23, 2022)
+### v0.7.0 (November 23, 2022)
 Introduction of Opni Alerting
 
 ### v0.8 (December 16, 2022)
