@@ -6,3 +6,7 @@ Introduction of Opni AI workload training module:
 * Pre-req: NVIDIA GPU is enabled in cluster Opni is installed in
 * Users can select deployments are important to them in the Opni Admin UI -> a model will be trained for the user and logs belonging to those deployments in the future will be given a "Normal" or "Anomalous" label
 * Users can ingest these insights in the Opni plugin in their Opensearch Dashboards (enabled when Opni Logging backend is setup)
+
+### v0.8.1 (TBD)
+Enhancement of Opni AI workload training module:
+* Users can cancel model training jobs for selected deployments.
