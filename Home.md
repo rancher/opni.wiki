@@ -6,4 +6,4 @@ Opni is an observability tool that comes with the following:
 * AIOPs
 * Alerting
 
-View what's been released and what we're building next in our releases page.
+View what's been released and what we're building next in our [releases page](https://github.com/rancher/opni/wiki/Releases).
