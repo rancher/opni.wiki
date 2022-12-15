@@ -1,11 +1,22 @@
 ### v0.7.0 (November 23, 2022)
-Introduction of Opni Alerting
+Introduction of Opni Alerting:
+* Slack, Email Endpoint for receiving notifications
+* Alarms on agent connection status
+* Overview for breached alarms
 
 ### v0.8.0 (December 16, 2022)
 Introduction of Opni AI workload training module:
 * Pre-req: NVIDIA GPU is enabled in cluster Opni is installed in
 * Users can select deployments are important to them in the Opni Admin UI -> a model will be trained for the user and logs belonging to those deployments in the future will be given a "Normal" or "Anomalous" label
 * Users can ingest these insights in the Opni plugin in their Opensearch Dashboards (enabled when Opni Logging backend is setup)
+
+Alerting enhancements
+* New PagerDuty endpoint for receiving notifications
+* Clone operation for cloning alarms to any target cluster(s)
+* Alarms for when downstream agent capabilities are unhealthy
+* Alarms for tracking the health of the monitoring backend health
+* Alarms based on prometheus queries
+* Alarms for tracking the states of kubernetes objects
 
 ### v0.8.1 (TBD)
 Enhancement of Opni AI workload training module:
