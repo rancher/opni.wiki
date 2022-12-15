@@ -14,7 +14,7 @@ Alerting enhancements
 * New PagerDuty endpoint for receiving notifications
 * Clone operation for cloning alarms to any target cluster(s)
 * Alarms for when downstream agent capabilities are unhealthy
-* Alarms for tracking the health of the monitoring backend health
+* Alarms for tracking the health of the opni monitoring backend health
 * Alarms based on prometheus queries
 * Alarms for tracking the states of kubernetes objects
 
