@@ -18,6 +18,11 @@ Alerting enhancements
 * Alarms based on prometheus queries
 * Alarms for tracking the states of kubernetes objects
 
+Opensearch changes:
+ * Opensearch version updated to 2.4.0
+ * Dataprepper version updated to 2.0.1
+ * Reconcilers now user TLC client cert to authenticate to the Opensearch API
+
 ### v0.8.1 (TBD)
 Enhancement of Opni AI workload training module:
 * Users can cancel model training jobs for selected deployments.
