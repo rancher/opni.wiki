@@ -23,6 +23,9 @@ Opensearch changes:
  * Dataprepper version updated to 2.0.1
  * Reconcilers now user TLC client cert to authenticate to the Opensearch API
 
+**Known Issues**
+* Alerting backend can sometimes show a "no changes to apply" error when installing, however this does not impact functionality
+
 ### v0.8.1 (TBD)
 Enhancement of Opni AI workload training module:
 * Users can cancel model training jobs for selected deployments.
