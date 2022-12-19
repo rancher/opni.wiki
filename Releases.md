@@ -26,6 +26,6 @@ Opensearch changes:
 **Known Issues**
 * Alerting backend can sometimes show a "no changes to apply" error when installing, however this does not impact functionality
 
-### v0.8.1 (TBD)
+### v0.8.2 (TBD)
 Enhancement of Opni AI workload training module:
 * Users can cancel model training jobs for selected deployments.
