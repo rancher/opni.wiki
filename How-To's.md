@@ -5,25 +5,25 @@ For reference, here is a list of the AI Services and their corresponding reposit
 Opni-UI: https://github.com/rancher/opni-ui
 
 AI Services:
-Opni ingest plugin: https://github.com/tybalex/opni-ingest-plugin
-Opni preprocessing service: https://github.com/rancher/opni-preprocessing-service
-Opni DRAIN service: https://github.com/rancher/opni-drain-service
-Opni training controller service: https://github.com/rancher/opni-training-controller
-Opni inferencing service: https://github.com/rancher/opni-inference-service
+* Opni ingest plugin: https://github.com/tybalex/opni-ingest-plugin
+* Opni preprocessing service: https://github.com/rancher/opni-preprocessing-service
+* Opni DRAIN service: https://github.com/rancher/opni-drain-service
+* Opni training controller service: https://github.com/rancher/opni-training-controller
+* Opni inferencing service: https://github.com/rancher/opni-inference-service
 
 Filenames in Opni repository that need to be updated:
-Tiltfile
-ci.cue
-packages/opni-agent/opni-agent/charts/Chart.yaml
-packages/opni-agent/opni-agent/package.yaml
-packages/opni/opni/charts/Chart.yaml
-packages/opni/opni/package.yaml
-pkg/resources/opniopensearch/resources.go
-plugins/aiops/pkg/gateway/admin_test.go
-plugins/logging/pkg/gateway/admin.go
-plugins/logging/pkg/gateway/admin_v2.go
-plugins/logging/pkg/gateway/admin_v2_test.go
-plugins/logging/pkg/gateway/plugin_test.go
+* Tiltfile
+* ci.cue
+* packages/opni-agent/opni-agent/charts/Chart.yaml
+* packages/opni-agent/opni-agent/package.yaml
+* packages/opni/opni/charts/Chart.yaml
+* packages/opni/opni/package.yaml
+* pkg/resources/opniopensearch/resources.go
+* plugins/aiops/pkg/gateway/admin_test.go
+* plugins/logging/pkg/gateway/admin.go
+* plugins/logging/pkg/gateway/admin_v2.go
+* plugins/logging/pkg/gateway/admin_v2_test.go
+* plugins/logging/pkg/gateway/plugin_test.go
 
 
 
