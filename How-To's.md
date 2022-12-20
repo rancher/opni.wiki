@@ -2,16 +2,17 @@
 
 For reference, here is a list of the AI Services and their corresponding repositories
 
-Opni-UI: https://github.com/rancher/opni-ui
+**UI**
+* Opni-ui : https://github.com/rancher/opni-ui
 
-AI Services:
+**AI Services**:
 * Opni ingest plugin: https://github.com/tybalex/opni-ingest-plugin
 * Opni preprocessing service: https://github.com/rancher/opni-preprocessing-service
 * Opni DRAIN service: https://github.com/rancher/opni-drain-service
 * Opni training controller service: https://github.com/rancher/opni-training-controller
 * Opni inferencing service: https://github.com/rancher/opni-inference-service
 
-Filenames in Opni repository that need to be updated:
+**Filenames in Opni repository that need to be updated**:
 * Tiltfile
 * ci.cue
 * packages/opni-agent/opni-agent/charts/Chart.yaml
@@ -25,7 +26,7 @@ Filenames in Opni repository that need to be updated:
 * plugins/logging/pkg/gateway/admin_v2_test.go
 * plugins/logging/pkg/gateway/plugin_test.go
 
-
+**Steps to cutting a release**
 
 1. First cut releases for all of the AI services. You can do this by going to the releases section of the repository and then click on "Draft a new release". 
 
