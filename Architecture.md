@@ -1,0 +1,1 @@
+Architecture for Opni components
