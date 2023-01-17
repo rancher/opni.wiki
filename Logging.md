@@ -7,3 +7,17 @@ The OpniOpensearch reconciler has a number of responsibilties:
 1) Generating PKI using CertManager.  The reconciler will create CAs, serving certs, and client auth certs for other reconcilers to use against the Opensearch API
 1) Creating the OpenSearchCluster custom resource that the Opensearch Operator reconciles to create the cluster
 1) Creating additional custom resources that Opni uses to manage operations against the Opensearch API.
+
+### Opensearch API Reconcilers
+The following reconcilers use custom resources to update data inside of Opensearch by interacting with the API.
+
+#### MultiClusterRoleBinding
+1) Generates a client cert for the internal admin user.  This used by the management API for querying Opensearch
+1) Binds the internal admin user to the Opensearch `all_access` role
+1) Creates the role that downstream clusters use to write logs to Opensearch
+1) Creates required ISM templates.  These will be created with the desired retention period.
+1) Creates the logging ingest pipeline
+1) Creates required index templates
+1) If indices already exist makes sure the ingest pipeline is the default for those indices
+1) Bootstraps indices.  If the index template needs to be updated this will also reindex logs to the new template.
+1) Sets up index patterns in Opensearch Dashboards if it is enabled
