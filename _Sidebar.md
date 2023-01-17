@@ -1,5 +1,5 @@
 <details>
-  <summary><h6>Architecture</h6></summary>
+  <summary><h4>Architecture</h4></summary>
 
   [Alerting](https://github.com/rancher/opni/wiki/Alerting)
 </details>
