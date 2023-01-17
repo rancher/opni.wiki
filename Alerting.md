@@ -1,4 +1,7 @@
 # High Level Architecture
+
+(WIP)
+
 ![high-level-architecture](https://user-images.githubusercontent.com/56211853/212948433-cc87bb79-838c-4ca6-aef0-bed353306329.png)
 
 Alerting is structured around 3 main ideas: 
