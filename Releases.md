@@ -32,5 +32,8 @@ Bugfix release:
  * Fix agent crash on startup
 
 ### v0.8.2 (February 8, 2023)
-Enhancement of Opni AI workload training module:
-* Users can cancel model training jobs for selected deployments.
+* Enhancement of Opni AI workload training module:
+  * Users can cancel model training jobs for selected deployments
+* Alerting enhancements
+* Opni agent optimization for Prometheus agent
+
