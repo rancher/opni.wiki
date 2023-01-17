@@ -34,4 +34,7 @@ The following reconcilers use custom resources to update data inside of Opensear
 1) Binds the user to the log indexing role
 
 ### Management API
-The Management API is interface for interacting with the OpniOpensearch custom resource in an opnionated manner..
+The Management API is interface for interacting with the OpniOpensearch custom resource in an opnionated manner.
+
+#### Details
+The management 
