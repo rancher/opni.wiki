@@ -21,3 +21,9 @@ The following reconcilers use custom resources to update data inside of Opensear
 1) If indices already exist makes sure the ingest pipeline is the default for those indices
 1) Bootstraps indices.  If the index template needs to be updated this will also reindex logs to the new template.
 1) Sets up index patterns in Opensearch Dashboards if it is enabled
+
+#### MultiClusterUser
+1) Creates a user inside of opensearch with the kibana backend role.
+
+#### MultiClusterRoleBinding
+1) Binds a MultiClusterUser to the role required to write logs to Opensearch
