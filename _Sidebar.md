@@ -1,15 +1,15 @@
 <details>
-  <summary><h3>Architecture</h3></summary>
+  <summary>Architecture</summary>
 
   [Alerting](https://github.com/rancher/opni/wiki/Alerting)
 </details>
 <details>
-  <summary><h3>How Tos</h3></summary>
+  <summary>How Tos</summary>
 
   [How to cut releases for Opni](https://github.com/rancher/opni/wiki/How-To's#how-to-cut-releases-for-opni)
 </details>
 <details>
-  <summary><h3>Releases</h3></summary>
+  <summary>Releases</summary>
 
   [v0.7.0 (November 23, 2022)](https://github.com/rancher/opni/wiki/Releases#v070-november-23-2022)
 
