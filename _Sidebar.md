@@ -2,6 +2,8 @@
   <summary>Architecture</summary>
 
   [Alerting](https://github.com/rancher/opni/wiki/Alerting)
+
+  [Logging](https://github.com/rancher/opni/wiki/Logging)
 </details>
 <details>
   <summary>How Tos</summary>
