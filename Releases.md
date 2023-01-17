@@ -31,6 +31,6 @@ Bugfix release:
  * Add retry for fetching client certs
  * Fix agent crash on startup
 
-### v0.8.2 (TBD)
+### v0.8.2 (February 8, 2023)
 Enhancement of Opni AI workload training module:
 * Users can cancel model training jobs for selected deployments.
