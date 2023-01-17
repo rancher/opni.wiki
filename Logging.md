@@ -34,7 +34,9 @@ The following reconcilers use custom resources to update data inside of Opensear
 1) Binds the user to the log indexing role
 
 ### Management API
-The Management API is interface for interacting with the OpniOpensearch custom resource in an opnionated manner.
+The Management API is interface for interacting with the OpniOpensearch custom resource in an opinionated manner.
 
 #### Details
-The management 
+The management APIs major transformation is converting the create/update request details into an array of Opensearch Operator NodePool details.  By default it will create a single nodepool that has the controlplane, data, and ingest roles.  The translation ensures there will always be either 3 or 5 nodes with the controlplane role.  If there are less than 3, or less than 5 and an even number or replicas, it will create a separate quorum nodepool to make up the difference.  If there are more than 5 it will separate out the extra replicas to an additional nodepool that doesn't contain the controlplane role.
+
+If the the separate controlplane option is selected the main nodepool will now longer contain the controlplane role.  A separate nodepool of 3 controlplane nodes will be created.
