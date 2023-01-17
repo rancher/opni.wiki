@@ -27,3 +27,11 @@ The following reconcilers use custom resources to update data inside of Opensear
 
 #### MultiClusterRoleBinding
 1) Binds a MultiClusterUser to the role required to write logs to Opensearch
+
+#### LoggingCluster
+1) Creates a role that grants read access to logs for the specific logging cluster
+1) Creates a random unique user for the downstream cluster to use to write logs
+1) Binds the user to the log indexing role
+
+### Management API
+The Management API is interface for interacting with the OpniOpensearch custom resource in an opnionated manner..
