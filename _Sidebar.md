@@ -1,9 +1,8 @@
 <details>
   <summary>Architecture</summary>
 
-  [Alerting](https://github.com/rancher/opni/wiki/Alerting)
-
-  [Logging](https://github.com/rancher/opni/wiki/Logging)
+  * [Alerting](https://github.com/rancher/opni/wiki/Alerting)
+  * [Logging](https://github.com/rancher/opni/wiki/Logging)
 </details>
 <details>
   <summary>How Tos</summary>
@@ -13,11 +12,8 @@
 <details>
   <summary>Releases</summary>
 
-  [v0.7.0 (November 23, 2022)](https://github.com/rancher/opni/wiki/Releases#v070-november-23-2022)
-
-  [v0.8.0 (December 16, 2022)](https://github.com/rancher/opni/wiki/Releases#v080-december-16-2022)
-
-  [v0.8.1 (December 18, 2022)](https://github.com/rancher/opni/wiki/Releases#v081-december-18-2022)
-
-  [v0.8.2 (TBD)](https://github.com/rancher/opni/wiki/Releases#v082-tbd)
+  * [v0.7.0 (November 23, 2022)](https://github.com/rancher/opni/wiki/Releases#v070-november-23-2022)
+  * [v0.8.0 (December 16, 2022)](https://github.com/rancher/opni/wiki/Releases#v080-december-16-2022)
+  * [v0.8.1 (December 18, 2022)](https://github.com/rancher/opni/wiki/Releases#v081-december-18-2022)
+  * [v0.8.2 (TBD)](https://github.com/rancher/opni/wiki/Releases#v082-tbd)
 </details>
