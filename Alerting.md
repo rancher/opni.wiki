@@ -60,7 +60,7 @@ The alerting kubernetes controller is responsible for deploying & managing:
 - A worker Alertmanager cluser, as a stateful set 
 - A controller Alertmanager cluster, where the members of this set are explicit cluster leaders instances that the worker cluster member instances must join.
 - PVCs & volumes that persist the AlertManager instances stateful information (nflogs, silences, ...)
-- A config map that contains Opni-Alerting's routing configuration. See [routing configuration details]() section below. The config map is mounted into each alerting cluster instance.
+- A config map that contains Opni-Alerting's routing configuration. See [Routing Data Model](#Routing-Data-Model) section below. The config map is mounted into each alerting cluster instance.
 
 
 Each active Opni Alerting deployment will contain at least one controller cluster AlertManager instance (in the minimal standalone case), and an HA instance will contain a variable set of both cluster controller instances and worker cluster instances.
