@@ -6,6 +6,7 @@
   - [Alerting Gateway](#Alerting-Gateway)
     - [Initialization Phase](#Initialization-Phase)
     - [Ops Server](#Ops-Server)
+    - [Trigger Server](#Trigger-Server)
     - [Conditions Server](#Conditions-Server)
       - [Condition CRUD API Dataflow](#Condition-CRUD-API-Dataflow)
       - [Status API Dataflow](#Status-API-Dataflow)
@@ -112,6 +113,10 @@ In more detail, when the alerting plugin initializes it must:
 
 The Ops server is responsible for exposing an API that wraps a cluster driver that interacts with the alerting kubernetes-controller. See the [Alerting Controller](#Alerting-Controller) section for more details.
 
+### Trigger Server
+
+Trigger server is responsible for applying `active alert states` (trigger,resolve) to the Alerting cluster for non-prometheus datasources. Prometheus datasources have their own internal logic for applying these states to AlertManager.
+
 ### Conditions Server
 
 The condition server is responsible for turning user specifications about how the system should behave into actionable alerts.
@@ -209,5 +214,5 @@ Multiple rule objects are CRUDed (and organized by groups) depending on the temp
 
 # Routing Data Model
 
-(WIP/TODO)
+(WIP/TODO : pending refactor)
 
