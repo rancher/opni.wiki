@@ -1,5 +1,6 @@
 <details>
   <summary>Architecture</summary>
+
   * Backends
     * [AIOps](https://github.com/rancher/opni/wiki/AIOps)
       * [Workload Anomaly Detection](https://github.com/rancher/opni/wiki/Workload-Anomaly-Detection)
