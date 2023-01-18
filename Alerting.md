@@ -21,6 +21,18 @@ In more detail, the `Alerting Cluster` handles:
 
 ![alerting controller architecture](https://user-images.githubusercontent.com/56211853/213018703-1799b729-d800-4193-a8c8-4b58bcdd2e1f.png)
 
+### Reconciler Logic
+
+The reconciler reads the core.opni.io Gateway CRD in order to propagate changes to the `Alerting Cluster`.
+
+The alerting controller reconciler uses the Gateway CRD's alerting spec to manage the `Alerting Cluster`: 
+- a flag determining whether to deploy the `Alerting Cluster` or not
+- how to setup up the routing config map & its contents
+- how to scale up its alerting cluster via:
+  - via a # replica(s) flag
+  - Kubernetes resource limits applied to each instance in the `AlertingCluster`
+  - a subset of underlying AlertManager cluster configurations useful for scaling the performance of the cluster up and down, such as `cluster-gossip-timeout`.
+
 ### Alerting Cluster Components
 
 The alerting kubernetes controller is responsible for deploying & managing:
@@ -106,12 +118,14 @@ For details on the inner workings of CRUD internal routing requests see the [Int
 
 ### Endpoints Server
 
-
 #### Endpoint CRUD API Dataflow
 
-(WIP)
+![endp crud api dataflow](https://user-images.githubusercontent.com/56211853/213278772-f4fbe495-721e-4d30-b8c8-e37d3485b130.png)
 
-![endpoint architecture](https://user-images.githubusercontent.com/56211853/213017682-c1d2cc40-b065-49f7-9194-eac9e6566352.png)
+
+
+For details on the `Internal Routing CRUD API Dataflow` see the [Internal Routing CRUD API Dataflow](#Internal-Routing-CRUD-API-Dataflow) below.
+
 
 #### Internal Routing CRUD API Dataflow
 
