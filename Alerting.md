@@ -16,6 +16,7 @@
     - [Datasource Implementations](#Datasource-Implementations)
       - [Internal](#Internal)
       - [Metrics](#Metrics)
+- [Routing Data Model](#Routing-Data-Model)
 
 # Alerting terminology
 
@@ -199,4 +200,8 @@ Alerting conditions backed by metrics datasource are evaluated using prometheus 
 More specifically, opni alerting manages these dependent objects via a CRUD rules API exposed by the metrics admin API.
 
 Multiple rule objects are CRUDed (and organized by groups) depending on the template of the metrics-backed conditions
+
+# Routing Data Model
+
+(WIP/TODO)
 
