@@ -43,4 +43,11 @@ If the the separate controlplane option is selected the main nodepool will no lo
 
 If the separate ingest option is selected the main nodepool will no longer contain the ingest role.  A separate nodepool for ingest nodes will be created, and will have the specified number of replicas.
 
+### Data Delete Mechanism
+The Logging Gateway plugin implements the delete task interface which allows logging data for a specific cluster to be deleted.  The deletion process is managed by an opensearchdata object that interacts with the JetStream KV, and the Opensearch API.
+
+When a request to delete cluster data is created the KV is checked to see whether a delete job for that cluster has been started.  If not an AsyncDeleteByQuery request is submitted to the Opensearch API.  The returned job ID is then stored in the KV for the cluster UID.
+
+When the task status is checked, the job ID is retrieved from the KV store.  This is then used to query the Opensearch task status API to return details about the job.  If the job has completed the KV entry is removed.
+
 ## Logging Agent Plugin
