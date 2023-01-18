@@ -4,6 +4,7 @@
   * [Alerting](https://github.com/rancher/opni/wiki/Alerting)
   * [Logging](https://github.com/rancher/opni/wiki/Logging)
   * [AIOps](https://github.com/rancher/opni/wiki/AIOps)
+    * [Workload Anomaly Detection](https://github.com/rancher/opni/wiki/Workload-Anomaly-Detection)
 </details>
 <details>
   <summary>How Tos</summary>
