@@ -9,6 +9,7 @@
     * [Monitoring](https://github.com/rancher/opni/wiki/Monitoring)
   * Core Components
     * [Opni Gateway](https://github.com/rancher/opni/wiki/Gateway)
+    * [Opni Agent](https://github.com/rancher/opni/wiki/Opni-Agent)
   
 </details>
 <details>
