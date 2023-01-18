@@ -36,19 +36,20 @@ At a high level the condition server has these functionalities:
 - Query stateful information about the running conditions, e.g. `Firing`, `Invalidated`, etc...
 
 #### High level Condition CRUD API Dataflow
-
-(WIP)
-
-![condition architecture](https://user-images.githubusercontent.com/56211853/213017081-ac628a6d-e353-44ea-b9be-ce639460c732.png)
-
+![condition api dataflow](https://user-images.githubusercontent.com/56211853/213264028-3c8651c4-c5d3-4d88-b0fc-a2cc9adc16b7.png)
 
 #### High level Status API Dataflow
 
+![cond status api dataflow](https://user-images.githubusercontent.com/56211853/213263990-0922bbd9-7de5-4f42-bafa-27dbdc284cb9.png)
+
+
+#### Silence Dataflow
+
 (WIP)
 
-![condition status workflow](https://user-images.githubusercontent.com/56211853/213016795-2e0e37f6-38f7-4f8c-8089-8c51fcc44987.png)
-
 #### Datasource breakdown
+
+
 
 
 
