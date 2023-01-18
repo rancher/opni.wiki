@@ -61,7 +61,7 @@ The alerting gateway plugin is also somewhat unique in the sense that it must in
 
 ### Ops Server
 
-The Ops server is responsible for exposing an API that wraps a cluster driver that interacts with the alerting kubernetes-controller. See the [Alerting Controller](#Alerting-Controller) section below for more details.
+The Ops server is responsible for exposing an API that wraps a cluster driver that interacts with the alerting kubernetes-controller. See the [Alerting Controller](#Alerting-Controller) section for more details.
 
 ### Conditions Server
 
