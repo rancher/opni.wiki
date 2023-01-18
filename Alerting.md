@@ -72,12 +72,21 @@ The alerting plugin also differentiates from other plugins because it must acqui
 
 ### Initialization Phase
 
-(WIP)
-
 The initialization phase of the alerting plugin is responsible for setting the up the correct adapters to:
 - persistent storage
 - the `Alerting Cluster`, managed by the [Alerting Controller](#Alerting-Controller)
 - external datasources : opni backends & internal gateway state
+
+In more detail, when the alerting plugin initializes it must:
+1. Set up cluster driver, an adapter to the alerting controller 
+2. Wrap the cluster driver in an API (OpsServer)
+3. Acquire the storage api clients
+4. Setup datasources:
+  4.1. Acquire gateway internal streams, and setup persistent streams to watch the data streamed
+  4.2. Acquire metrics ops backend client, and scrape the status api and send it to a persistent stream
+  4.3. Acquire metrics admin client, to CRUD cortex rule objects
+5. Reindex (re-apply) user configurations, if the external datasource dependencies aren't loaded. For details on how external datasource dependencies are loaded see [Datasource Implementations](#Datasource-Implementations)
+
 
 ### Ops Server
 
@@ -133,9 +142,13 @@ For details on the `Internal Routing CRUD API Dataflow` see the [Internal Routin
 
 #### Internal Routing CRUD API Dataflow
 
-(WIP)
-
-
+1. Get routing config map contents
+2. Apply changes to the routing config map based on the nature of change made to user configurations
+3. Tell the cluster driver to apply this new routing data
+4. Controller mounts the new routing data
+5. Controller updates config map annotations to force a remount inside the Alerting Cluster instances
+6. Controller uses an exponential backoff retrier to reload each AlertManager instance, internally updates memory state of AlertManager's, but is eventually consistent
+7. Reloads are only considered successful iff the Opni embedded server's, running on the same process as each AlertManager instance, passes the reload checks (an api exposed by the embedded server returns true if all reload checks have passed)
 
 
 
