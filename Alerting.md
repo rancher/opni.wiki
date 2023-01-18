@@ -185,8 +185,6 @@ The currently supported opni conditions map to:
 
 #### Internal
 
-(WIP)
-
 Alerting conditions backed by internal datasources are evaluated using custom internal evaluator objects. These conditions are not evaluated using metrics, because we must have a way to observe the opni system with as little assumptions as possible.
 
 Each internal datasource sets up a persistent stream that scrapes information on a stream/unary API exposed by the gateway.
@@ -195,7 +193,7 @@ The information on these persistent streams is backed by a durable consumer with
 
 ![internal evaluator](https://user-images.githubusercontent.com/56211853/213290251-449d15f2-7b8f-4fff-8f25-ef889e4e3964.png)
 
-- Internal data APIs are read and then grouped by a given key, typically this key represents a unique cluster id. This is done for scalability to multiple clusters.
+- Internal data APIs are read and then grouped by a given key, typically this key represents a unique cluster id. This is done for scaling internal conditions across multiple downstream clusters.
 - For internal evaluators, all changes to them are propagated through an evaluation context. The values in the evaluation context are responsible for:
   - Telling the subscriber where to read its messages from **AND** how to convert those messages to a format the inner evaluator understands.
   - Telling the evaluator when to trigger/resolve alerts based on messages received from the subscriber over time. 
