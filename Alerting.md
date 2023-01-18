@@ -193,6 +193,14 @@ Each internal datasource sets up a persistent stream that scrapes information on
 
 The information on these persistent streams is backed by a durable consumer with a small buffer to replay information.
 
+![internal evaluator](https://user-images.githubusercontent.com/56211853/213290251-449d15f2-7b8f-4fff-8f25-ef889e4e3964.png)
+
+- Internal data APIs are read and then grouped by a given key, typically this key represents a unique cluster id. This is done for scalability to multiple clusters.
+- For internal evaluators, all changes to them are propagated through an evaluation context. The values in the evaluation context are responsible for:
+  - Telling the subscriber where to read its messages from **AND** how to convert those messages to a format the inner evaluator understands.
+  - Telling the evaluator when to trigger/resolve alerts based on messages received from the subscriber over time. 
+
+
 #### Metrics
 
 Alerting conditions backed by metrics datasource are evaluated using prometheus rule objects.
