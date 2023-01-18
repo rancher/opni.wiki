@@ -1,3 +1,22 @@
+# Table of Contents
+
+- [Alerting terminology](#Alerting-terminology)
+- [Architecture](#Architecture)
+  - [Alerting Controller](#Alerting-Controller)
+  - [Alerting Gateway](#Alerting-Gateway)
+    - [Initialization Phase](#Initialization-Phase)
+    - [Ops Server](#Ops-Server)
+    - [Conditions Server](#Conditions-Server)
+      - [Condition CRUD API Dataflow](#Condition-CRUD-API-Dataflow)
+      - [Status API Dataflow](#Status-API-Dataflow)
+      - [Silence API Dataflow](#Silence-API-Dataflow)
+    - [Endpoints Server](#Endpoints-Server)
+      - [Endpoint CRUD API Dataflow](#Endpoint-CRUD-API-Dataflow)
+      - [Internal Routing CRUD API Dataflow](#Internal-Routing-CRUD-API-Dataflow)
+    - [Datasource Implementations](#Datasource-Implementations)
+      - [Internal](#Internal)
+      - [Metrics](#Metrics)
+
 # Alerting terminology
 
 - Conditions : specifications around how to evaluate observations in the system
@@ -126,9 +145,7 @@ The condition configuration persists the silence metadata so that the client can
 The alerting cluster has a separate persistent object for tracking silences, based in silence ids instead of alert or condition ids, therefore
 we treat the silence metadata in the alert conditions as a read-through cache to the underlying alerting cluster
 
-#### Datasource Implementations
 
-(WIP)
 
 ### Endpoints Server
 
@@ -151,7 +168,35 @@ For details on the `Internal Routing CRUD API Dataflow` see the [Internal Routin
 7. Reloads are only considered successful iff the Opni embedded server's, running on the same process as each AlertManager instance, passes the reload checks (an api exposed by the embedded server returns true if all reload checks have passed)
 
 
+### Datasource Implementations
+
+There are currently 2 datasources for Opni Alerting
+- Internal : system critical information exposed by the gateway
+- metrics : information exposed in metrics format by the Opni Metrics backend
+
+The currently supported opni conditions map to:
+- Agent disconnect -> internal datasource
+- Capability unhealthy -> internal datasource
+- Monitoring backend -> internal datasource
+- Prometheus Query -> metrics datasource
+- Kube State -> metrics datasource
 
 
+#### Internal
 
+(WIP)
+
+Alerting conditions backed by internal datasources are evaluated using custom internal evaluator objects. These conditions are not evaluated using metrics, because we must have a way to observe the opni system with as little assumptions as possible.
+
+Each internal datasource sets up a persistent stream that scrapes information on a stream/unary API exposed by the gateway.
+
+The information on these persistent streams is backed by a durable consumer with a small buffer to replay information.
+
+#### Metrics
+
+Alerting conditions backed by metrics datasource are evaluated using prometheus rule objects.
+
+More specifically, opni alerting manages these dependent objects via a CRUD rules API exposed by the metrics admin API.
+
+Multiple rule objects are CRUDed (and organized by groups) depending on the template of the metrics-backed conditions
 
