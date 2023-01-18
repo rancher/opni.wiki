@@ -35,7 +35,7 @@ Each active Opni Alerting deployment will contain at least one controller cluste
 The Alertmanager instances deployed by Opni-Alerting's controller are modified to contain an embedded server that runs on the same process as the base AlertManager instance. These embedded instances are responsible for injecting default webhooks for using by AlertManager as well as encompass some extra configuration syncing validation & safeguards.
 
 
-## Gateway-Side
+## Alerting Gateway
 
 The gateway-side Alerting server, henceforth called `Alerting plugin` is responsible for managing & applying the following user configurations:
 - endpoints, specifications used by the `Alerting Cluster` to dispatch alerts
@@ -43,9 +43,12 @@ The gateway-side Alerting server, henceforth called `Alerting plugin` is respons
 
 It is also responsible for connecting to datasources:
 - Aggregate available info from datasource into templates for the client
-- Manage dependencies on datasources that are required to evaluate conditions
+- Manage dependencies on datasources that make the observations required to evaluate conditions
 
-The alerting gateway plugin can be broken down into several sub-components :
+It is also used to expose an API to dynamically install and scale the `Alerting Cluster`
+
+In short, the alerting gateway plugin can be broken down into several sub-components :
+- [Initialization Phase](#Initialization-Phase)
 - [Conditions server](#Conditions-Server)
 - [Endpoints server](#Endpoints-Server)
 - [Ops server](#Ops-Server)
@@ -53,11 +56,16 @@ The alerting gateway plugin can be broken down into several sub-components :
 
 ![alerting gateway architecture](https://user-images.githubusercontent.com/56211853/213018807-75acf44a-b924-4e82-b493-1adbfaa4a2db.png)
 
-The alerting gateway plugin is also somewhat unique in the sense that it must interact with the other gateway side components of opni.
+The alerting plugin also differentiates from other plugins because it must acquire connections to the gateway internals and other opni backends.
 
-#### Initialization 
+### Initialization Phase
 
 (WIP)
+
+The initialization phase of the alerting plugin is responsible for setting the up the correct adapters to:
+- persistent storage
+- the `Alerting Cluster`, managed by the [Alerting Controller](#Alerting-Controller)
+- external datasources : opni backends & internal gateway state
 
 ### Ops Server
 
