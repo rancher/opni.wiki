@@ -4,12 +4,46 @@
 - Alerts : active state of the system
 - Endpoints : recipients of the state of the system
 - Routing : how to map Alerts -> Endpoints
+- Datasource : some external backend in the system where we can make observations
 
 # Architecture
 
+## Alerting Controller
+
+The alerting controller is responsible for deploying statefulset(s) of Alertmanager clusters, henceforth called `Alerting Cluster` which handles the **Routing** aspect of Opni Alerting, but is **NOT** not responsible for making observations on data.
+
+In more detail, the `Alerting Cluster` handles:
+- Rate limiting
+- Aggregating
+- De-duplicating
+- Dispatching, on a best effort basis
+- Managing a subset of Alert State(s)
+
+![alerting controller architecture](https://user-images.githubusercontent.com/56211853/213018703-1799b729-d800-4193-a8c8-4b58bcdd2e1f.png)
+
+### Alerting Cluster Components
+
+The alerting kubernetes controller is responsible for deploying & managing:
+- A worker Alertmanager cluser, as a stateful set 
+- A controller Alertmanager cluster, where the members of this set are explicit cluster leaders instances that the worker cluster member instances must join.
+- PVCs & volumes that persist the AlertManager instances stateful information (nflogs, silences, ...)
+- A config map that contains Opni-Alerting's routing configuration. See [routing configuration details]() section below. The config map is mounted into each alerting cluster instance.
+
+
+Each active Opni Alerting deployment will contain at least one controller cluster AlertManager instance (in the minimal standalone case), and an HA instance will contain a variable set of both cluster controller instances and worker cluster instances.
+
+The Alertmanager instances deployed by Opni-Alerting's controller are modified to contain an embedded server that runs on the same process as the base AlertManager instance. These embedded instances are responsible for injecting default webhooks for using by AlertManager as well as encompass some extra configuration syncing validation & safeguards.
+
+
 ## Gateway-Side
 
-(WIP)
+The gateway-side Alerting server, henceforth called `Alerting plugin` is responsible for managing & applying the following user configurations:
+- endpoints, specifications used by the `Alerting Cluster` to dispatch alerts
+- conditions, specifications applied to datasources to evaluate observability data
+
+It is also responsible for connecting to datasources:
+- Aggregate available info from datasource into templates for the client
+- Manage dependencies on datasources that are required to evaluate conditions
 
 The alerting gateway plugin can be broken down into several sub-components :
 - [Conditions server](#Conditions-Server)
@@ -21,7 +55,13 @@ The alerting gateway plugin can be broken down into several sub-components :
 
 The alerting gateway plugin is also somewhat unique in the sense that it must interact with the other gateway side components of opni.
 
-#### Startup Flow
+#### Initialization 
+
+(WIP)
+
+### Ops Server
+
+The Ops server is responsible for exposing an API that wraps a cluster driver that interacts with the alerting kubernetes-controller. See the [Alerting Controller](#Alerting-Controller) section below for more details.
 
 ### Conditions Server
 
@@ -38,20 +78,23 @@ At a high level the condition server has these functionalities:
 #### High level Condition CRUD API Dataflow
 ![condition api dataflow](https://user-images.githubusercontent.com/56211853/213264028-3c8651c4-c5d3-4d88-b0fc-a2cc9adc16b7.png)
 
+
+For details on the inner workings of CRUD datasource dependencies requests, see the [Datasource Implementations](#Datasource-Implementations) section.
+
+For details on the inner workings of CRUD internal routing requests see the [Internal Routing CRUD API Dataflow](#Internal-Routing-CRUD-API-Dataflow) section.
+
 #### High level Status API Dataflow
 
 ![cond status api dataflow](https://user-images.githubusercontent.com/56211853/213263990-0922bbd9-7de5-4f42-bafa-27dbdc284cb9.png)
 
 
-#### Silence Dataflow
+#### Silence API Dataflow
 
 (WIP)
 
-#### Datasource breakdown
+#### Datasource Implementations
 
-
-
-
+(WIP)
 
 ### Endpoints Server
 
@@ -62,24 +105,12 @@ At a high level the condition server has these functionalities:
 
 ![endpoint architecture](https://user-images.githubusercontent.com/56211853/213017682-c1d2cc40-b065-49f7-9194-eac9e6566352.png)
 
-### Ops Server
+#### Internal Routing CRUD API Dataflow
 
-The Ops server is responsible for exposing an API that wraps a cluster driver that interacts with the alerting kubernetes-controller. See the [Alerting Controller](#Alerting-Controller) section below for more details.
-
-## Alerting Controller
-
-![alerting controller architecture](https://user-images.githubusercontent.com/56211853/213018703-1799b729-d800-4193-a8c8-4b58bcdd2e1f.png)
-
-The alerting kubernetes controller is responsible for deploying & managing:
-- A worker Alertmanager cluser, as a stateful set 
-- A controller Alertmanager cluster, where the members of this set are explicit cluster leaders instances that the worker cluster member instances must join.
-- PVCs & volumes that persist the AlertManager instances stateful information (nflogs, silences, ...)
-- A config map that contains Opni-Alerting's routing configuration. See [routing configuration details]() section below. The config map is mounted into each alerting cluster instance.
+(WIP)
 
 
-Each active Opni Alerting deployment will contain at least one controller cluster AlertManager instance (in the minimal standalone case), and an HA instance will contain a variable set of both cluster controller instances and worker cluster instances.
 
-The Alertmanager instances deployed by Opni-Alerting's controller are modified to contain an embedded server that runs on the same process as the base AlertManager instance. These embedded instances are responsible for injecting default webhooks for using by AlertManager as well as encompass some extra configuration syncing validation & safeguards.
 
 
 
