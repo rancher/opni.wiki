@@ -53,11 +53,11 @@ The gateway-side Alerting server, henceforth called `Alerting plugin` is respons
 - endpoints, specifications used by the `Alerting Cluster` to dispatch alerts
 - conditions, specifications applied to datasources to evaluate observability data
 
-It is also responsible for connecting to datasources:
+The alerting plugin is also responsible for connecting to datasources:
 - Aggregate available info from datasource into templates for the client
 - Manage dependencies on datasources that make the observations required to evaluate conditions
 
-It is also used to expose an API to dynamically install and scale the `Alerting Cluster`
+The alerting plugin exposes an API to dynamically install and scale the `Alerting Cluster`, that delegates necessary updates to the controller through a cluster driver
 
 In short, the alerting gateway plugin can be broken down into several sub-components :
 - [Initialization Phase](#Initialization-Phase)
@@ -95,7 +95,7 @@ At a high level the condition server has these functionalities:
 - Where the actionable information gets sent
 - Query stateful information about the running conditions, e.g. `Firing`, `Invalidated`, etc...
 
-#### High level Condition CRUD API Dataflow
+#### Condition CRUD API Dataflow
 ![condition api dataflow](https://user-images.githubusercontent.com/56211853/213264028-3c8651c4-c5d3-4d88-b0fc-a2cc9adc16b7.png)
 
 
@@ -103,14 +103,19 @@ For details on the inner workings of CRUD datasource dependencies requests, see 
 
 For details on the inner workings of CRUD internal routing requests see the [Internal Routing CRUD API Dataflow](#Internal-Routing-CRUD-API-Dataflow) section.
 
-#### High level Status API Dataflow
+#### Status API Dataflow
 
 ![cond status api dataflow](https://user-images.githubusercontent.com/56211853/213263990-0922bbd9-7de5-4f42-bafa-27dbdc284cb9.png)
 
 
 #### Silence API Dataflow
 
-(WIP)
+![silence api dataflow](https://user-images.githubusercontent.com/56211853/213281252-535bf272-aa7f-45cc-8c99-c8ac039b9c54.png)
+
+The condition configuration persists the silence metadata so that the client can be informed directly.
+
+The alerting cluster has a separate persistent object for tracking silences, based in silence ids instead of alert or condition ids, therefore
+we treat the silence metadata in the alert conditions as a read-through cache to the underlying alerting cluster
 
 #### Datasource Implementations
 
@@ -123,13 +128,14 @@ For details on the inner workings of CRUD internal routing requests see the [Int
 ![endp crud api dataflow](https://user-images.githubusercontent.com/56211853/213278772-f4fbe495-721e-4d30-b8c8-e37d3485b130.png)
 
 
-
 For details on the `Internal Routing CRUD API Dataflow` see the [Internal Routing CRUD API Dataflow](#Internal-Routing-CRUD-API-Dataflow) below.
 
 
 #### Internal Routing CRUD API Dataflow
 
 (WIP)
+
+
 
 
 
