@@ -58,3 +58,12 @@ Log collection is configured by the [Banzaicloud Logging Operator](https://banza
 When Logging is enabled the Logging plugin will also begin watching all Kubernetes events, which are sent to the Data Prepper http interface.
 
 If the Opni Agent disconnects from the Gateway for any reason logging will automatically be disabled until a connection can be re-established.
+
+### Configuration Mechanism
+Event watching, and configuration of the log scraping are both implemented as drivers.  The drivers both implement a listener pattern; they wait for updated configuration on a listener channel.  When the SyncNow gRPC method is called by the Gateway the updated config is sent to the driver listener channels.
+
+#### Log Scraping
+The Opensearch endpoint and password are both sent in the configuration message.  When the capability is enabled LogAdapter and DataPrepper custom resources are created which are then reconciled to create the logging setup.  When the capability is disabled these resources are deleted.
+
+#### Event Scraping
+When the capability is enabled a Kubernetes shared informer is created to watch events.  It is assumed that Data Prepper will be created, and these events are sent to the expected Data Prepper endpoint.  When the capability is disabled the informer is stopped.
