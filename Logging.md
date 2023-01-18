@@ -51,3 +51,10 @@ When a request to delete cluster data is created the KV is checked to see whethe
 When the task status is checked, the job ID is retrieved from the KV store.  This is then used to query the Opensearch task status API to return details about the job.  If the job has completed the KV entry is removed.
 
 ## Logging Agent Plugin
+Log shipping is done using the Opensearch Data Prepper application.  This is configured to write logs to the Opni Opensearch endpoint using the cluster specific indexing user.  Data Prepper is set up with an http input for receiving logs.  Data Prepper and its configuration are managed by a custom resource, and controller that ships with the Opni Agent.
+
+Log collection is configured by the [Banzaicloud Logging Operator](https://banzaicloud.com/docs/one-eye/logging-operator/).  This is imported as a library and run with the other controllers by the Opni Agent.  Opni will create a ClusterOutput that points to the Data Prepper http interface, a ClusterFlow that collects all pod logs, and a generic Logging.  It will also deploy a cluster specific log scraper for control plane logs (if available).
+
+When Logging is enabled the Logging plugin will also begin watching all Kubernetes events, which are sent to the Data Prepper http interface.
+
+If the Opni Agent disconnects from the Gateway for any reason logging will automatically be disabled until a connection can be re-established.
