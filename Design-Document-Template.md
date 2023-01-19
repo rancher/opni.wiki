@@ -41,7 +41,7 @@ A high-level diagram of the system's architecture, including the main components
   * Manual testing
 
 
-## Scale and Performance: 
+## Scale and performance: 
 A description of how the system will be scaled and the expected performance characteristics, including any performance metrics that will be used to measure success.
 
 ## Security: 
