@@ -10,7 +10,6 @@ Opni Logging uses Opensearch as the datastore backend for logging data.  This is
 * [Scale and performance](#Scale-and-performance)
 * [Security](#Security)
 * [High availability](#High-availability)
-* [Testing](#Testing)
 
 ## Architecture
 ![High Level Architecture](https://lucid.app/publicSegments/view/bb94f452-a23c-49d4-b5f0-683177c7132d/image.png)
