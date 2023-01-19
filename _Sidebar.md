@@ -3,7 +3,7 @@
 
   * Backends
     * [AIOps](https://github.com/rancher/opni/wiki/AIOps)
-      * [Workload Anomaly Detection](https://github.com/rancher/opni/wiki/Workload-Anomaly-Detection)
+      * [Workload Log Anomaly Detection](https://github.com/rancher/opni/wiki/Workload-Anomaly-Detection)
     * [Alerting](https://github.com/rancher/opni/wiki/Alerting)
     * [Logging](https://github.com/rancher/opni/wiki/Logging)
     * [Monitoring](https://github.com/rancher/opni/wiki/Monitoring)
