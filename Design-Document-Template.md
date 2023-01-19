@@ -10,7 +10,7 @@ A brief overview of the application, including its purpose, key features, and th
 
 ## Table of Contents
 * [Architecture](#Architecture)
-* Component n
+* [Component n](#Component-n)
 * [Scale and Performance](#Scale-and-Performance)
 * [Security](#Security)
 * [High availability](#High-availability)
@@ -18,6 +18,8 @@ A brief overview of the application, including its purpose, key features, and th
 
 ## Architecture: 
 A high-level diagram of the application's architecture, including the main components and their interactions, and a detailed description of the Kubernetes resources that will be used (e.g. Pods, Services, Deployments, etc.).
+
+## Component n
 
 ***
 **_Given n components in the system, repeat the for every component. Consider creating a new page for complex components and placing it under this page as a subpage._**
