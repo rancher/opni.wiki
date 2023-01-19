@@ -5,7 +5,7 @@ When it comes to Kubernetes cluster setups, log messages consist of valuable inf
 
 ## Table of contents
 * [Architecture](#Architecture)
-* [Components](#Components)
+* [Opni Ingest Plugin](#opni-ingest-plugin)
 * [Scale and performance](#Scale-and-performance)
 * [Security](#Security)
 * [High availability](#High-availability)
@@ -16,15 +16,13 @@ When it comes to Kubernetes cluster setups, log messages consist of valuable inf
 
 
 
-## Components
-
-* Title: Opni Ingest Plugin
+## Opni Ingest Plugin
 * Description
     Opensearch ingest plugin which does some processing of incoming log messages before sending it over to the Opni preprocessing service via Nats. Plugin was developed in Java 
 * Diagram
+* Responsibilities
     * Denote incoming log messages into Opensearch as either workload, control-plane, Rancher or Longhorn logs. 
     * Send over logs to Opni preprocessing service through Nats 
-* Responsibilities
 * Input and output interfaces
 * Restrictions/limitations
   * Design constraints
