@@ -11,7 +11,7 @@ A brief overview of the system, including its purpose, key features, and the pro
 ## Table of contents
 * [Architecture](#Architecture)
 * [Component n](#Component-n)
-* [Scale and Performance](#Scale-and-Performance)
+* [Scale and performance](#Scale-and-performance)
 * [Security](#Security)
 * [High availability](#High-availability)
 * [Testing](#Testing)
