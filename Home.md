@@ -1,4 +1,4 @@
-Welcome to the Opni wiki! This wiki is the home to design documents, developer guidelines, and processes followed by the Opni team.
+Welcome to the Opni wiki! This wiki is the home to design documents, developer guidelines, and processes followed by the Opni engineering team.
 
 ## Design Documents
 * Design Documents for Opni components can be found under `Architecture` in the sidebar
