@@ -13,8 +13,8 @@ A brief overview of the application, including its purpose, key features, and th
 * Component n
 * [Scale and Performance](#Scale-and-Performance)
 * [Security](#Security)
-* [High availability](High-availability)
-* [Deployment and rollout](Deployment-and-rollout)
+* [High availability](#High-availability)
+* [Deployment and rollout](#Deployment-and-rollout)
 
 ## Architecture: 
 A high-level diagram of the application's architecture, including the main components and their interactions, and a detailed description of the Kubernetes resources that will be used (e.g. Pods, Services, Deployments, etc.).
