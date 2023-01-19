@@ -21,7 +21,6 @@ A high-level diagram of the application's architecture, including the main compo
 
 ## Component n
 
-***
 **_Given n components in the system, repeat the for every component. Consider creating a new page for complex components and placing it under this page as a subpage._**
 
 * Title
