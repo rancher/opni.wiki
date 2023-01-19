@@ -1,23 +1,23 @@
-Opni design documents are meant to be living documents that are updated as things change and new features are introduced.
+Opni design documents are living documents that are updated as things change and new features are introduced.
 
 The following template should be used as a guideline rather than a strict rule.
 
 # Title: 
-A clear and concise title that describes the application and its purpose.
+A clear and concise title that describes the system and its purpose.
 
 ## Summary: 
-A brief overview of the application, including its purpose, key features, and the problem it is intended to solve.
+A brief overview of the system, including its purpose, key features, and the problem it's intended to solve.
 
-## Table of Contents
+## Table of contents
 * [Architecture](#Architecture)
 * [Component n](#Component-n)
 * [Scale and Performance](#Scale-and-Performance)
 * [Security](#Security)
 * [High availability](#High-availability)
-* [Deployment and rollout](#Deployment-and-rollout)
+* [Testing](#Testing)
 
 ## Architecture: 
-A high-level diagram of the application's architecture, including the main components and their interactions, and a detailed description of the Kubernetes resources that will be used (e.g. Pods, Services, Deployments, etc.).
+A high-level diagram of the system's architecture, including the main components and their interactions, and a detailed description of the Kubernetes resources that will be used (e.g. Pods, Services, Deployments, etc.).
 
 ## Component n
 
@@ -41,17 +41,14 @@ A high-level diagram of the application's architecture, including the main compo
   * Manual testing
 
 
-
-
-
 ## Scale and Performance: 
-A description of how the application will be scaled and the expected performance characteristics, including any performance metrics that will be used to measure success.
+A description of how the system will be scaled and the expected performance characteristics, including any performance metrics that will be used to measure success.
 
 ## Security: 
 A description of the security considerations for the system
 
 ## High availability: 
-A description of how the application will be designed for high availability, including any redundancy or failover mechanisms that will be implemented.
+A description of how the system will be designed for high availability, including any redundancy or failover mechanisms that will be implemented.
 
-## Deployment and rollout: 
-A description of the deployment and rollout strategy, including any testing and staging environments, and how the application will be deployed and rolled out to
+## Testing: 
+A description of the test plan, including any manual testing and steps to reproduce
