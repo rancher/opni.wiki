@@ -16,4 +16,15 @@ TODO
 
 ## Key Technologies
 This section will walk through a few key technologies that Opni Log Anomaly Detection based on.
-(WIP)
+
+### Deep Learning Model
+Opni AIOps utilizes transformers to build a self-supervised learning model that formulates the masked word prediction task as masked language modeling. This model is then applied to log anomaly detection in unsupervised scenario, and it can also be further fine-tuned with downstream log-anomaly-detection task with groundtruth data. 
+<figure>
+  <img
+  src="https://user-images.githubusercontent.com/4568163/213576740-4eaa663d-a718-43a2-a202-51637fc93b26.png"
+  alt="Model Architecture">
+  <figcaption>Model Architecture</figcaption>
+</figure>
+
+### Log Parsing/Templatization
+Log parsing is the very first step of log analysis. It transforms unstructured log messages into structured events, namely log templates. Opni AIOps built the log templatization module on top of an open-sourced project [Drain3](https://github.com/logpai/Drain3), which  is an online log template miner that can extract templates from streaming log messages.
