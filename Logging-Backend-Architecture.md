@@ -1,18 +1,19 @@
 # Logging Backend Architecture 
 
-## Summary: 
+## Summary
 Opni Logging uses Opensearch as the datastore backend for logging data.  This is deployed by the [Opensearch Kubernetes Operator](https://github.com/Opster/opensearch-k8s-operator).  The operator controllers are imported into the Opni Manager and run as part of the manager command.
 
 ## Table of contents
 * [Architecture](#Architecture)
-* [Component n](#Component-n)
+* [Reconcilers](#Reconcilers)
+* [Management API](#Management-API)
 * [Scale and performance](#Scale-and-performance)
 * [Security](#Security)
 * [High availability](#High-availability)
 * [Testing](#Testing)
 
-## Architecture: 
-![High Level Architecture](https://lucid.app/publicSegments/view/24642f93-ec38-4292-9b04-4f1615dd4a05/image.png)
+## Architecture
+![High Level Architecture](https://lucid.app/publicSegments/view/bb94f452-a23c-49d4-b5f0-683177c7132d/image.png)
 
 ## Reconcilers/Custom Resources
 ### OpniOpensearch
@@ -47,36 +48,43 @@ Testing for reconcilers should be covered by unit testing.  This uses the k8s si
 
 Manual E2E testing is required for changes to Opensearch reconciliation.  Expected behaviour should be confirmed against a deployed Opensearch.
 
-## Component n
+## Management API
+The Management API is interface for interacting with the OpniOpensearch custom resource in an opinionated manner.
 
-**_Given n components in the system, repeat the for every component. Consider creating a new page for complex components and placing it under this page as a subpage._**
+### Diagram
+![](https://lucid.app/publicSegments/view/a67cabf8-ac0c-4051-8994-74ac1d9465f0/image.png)
 
-* Title
-* Description
-* Diagram
-* Responsibilities
-* Corresponding UI element(s)
-  * Description
-  * Screenshots
-* Input and output interfaces
-* Restrictions/limitations
-  * Design constraints
-* Performance issues
-* Test plan
-  * Unit tests
-  * Integration tests
-  * e2e tests
-  * Manual testing
+#### Responsibilities
+The management APIs major transformation is converting the create/update request details into an array of Opensearch Operator NodePool details.  By default it will create a single nodepool that has the controlplane, data, and ingest roles.  The translation ensures there will always be either 3 or 5 nodes with the controlplane role.  If there are less than 3, or less than 5 and an even number or replicas, it will create a separate quorum nodepool to make up the difference.  If there are more than 5 it will separate out the extra replicas to an additional nodepool that doesn't contain the controlplane role.
 
+If the the separate controlplane option is selected the main nodepool will no longer contain the controlplane role.  A separate nodepool of 3 controlplane nodes will be created.
+
+If the separate ingest option is selected the main nodepool will no longer contain the ingest role.  A separate nodepool for ingest nodes will be created, and will have the specified number of replicas.
+
+### Test Plan
+Unit Testing
+Interactions with Kubernetes are covered by unit testing with the k8s sig testenv.
+
+E2E Testing
+Basic manual smoke tests should be copmleted.
 
 ## Scale and performance: 
-A description of how the system will be scaled and the expected performance characteristics, including any performance metrics that will be used to measure success.
+The Opni controllers run with a leader election system so scaling these has no impact on performance.  All controllers are created using `kube-controller`.  Some delay is expected when first creating an Opensearch cluster as generating passwords is a time consuming process.
+
+Search performance Opensearch is dependent on the size and scale of nodes with the `data` role (the main nodes).  These will largely be memory constrained.
+
+Indexing performance is dependent on the size and scale of both `ingest` and `data` nodes.
+
+Opensearch Controlplane nodes require minimal resources so have explicitly set replicas and resource requests.
+
+TBD - Details on performance testing.
 
 ## Security: 
-A description of the security considerations for the system
+Interactions with the Opensearch API are a mix of basic and TLS authentication.  Reconciler operations against the Opensearch API are authenticated with a custom admin TLS cert generated when the cluster is initialized.  The management API uses a user client cert with the required permissions
+
+Downstream cluster index using basic auth, with an account that has index only permissions.  Each cluster will have a separate user accound.
 
 ## High availability: 
-A description of how the system will be designed for high availability, including any redundancy or failover mechanisms that will be implemented.
+Opensearch controlplane nodes are configured to be highly available always.  The other node roles can be scaled as appropriate, however the defaults are to be highly available.
 
-## Testing: 
-A description of the test plan, including any manual testing and steps to reproduce
+HA is less of a concern for the Kubernetes controllers as these are eventually consistent, however these can be scaled out if high availability is desired.
