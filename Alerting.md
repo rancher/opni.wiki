@@ -2,6 +2,7 @@
 
 - [Alerting terminology](#Alerting-terminology)
 - [Architecture](#Architecture)
+  - [High Level Overview](#High-Level-Overview)
   - [Alerting Controller](#Alerting-Controller)
   - [Alerting Gateway](#Alerting-Gateway)
     - [Initialization Phase](#Initialization-Phase)
@@ -28,6 +29,9 @@
 - Datasource : some external backend in the system where we can make observations
 
 # Architecture
+
+## High Level Overview
+![Alerting Gateway](https://user-images.githubusercontent.com/56211853/213555743-172ae18f-1669-427d-89e1-5d96fc10a57b.png)
 
 ## Alerting Controller
 
