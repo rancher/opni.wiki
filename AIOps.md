@@ -10,7 +10,7 @@ The goal of log anomaly detection is to apply machine-learning technologies to s
 - [Workload Log Anomaly Detection](https://github.com/rancher/opni/wiki/Workload-Anomaly-Detection). Ability to learn and self train models based on your workload logs (if 1+ GPU is available on the cluster)
 
 ## Architecture Diagram
-![Log Anomaly Detection](https://user-images.githubusercontent.com/4568163/213581382-34734f4e-430e-4650-a64a-0caaedb13be4.png)
+![Log Anomaly Detection](https://user-images.githubusercontent.com/4568163/213581547-69b6d818-0e6e-4cdf-b6b5-66945d6acc0c.png)
 
 
 ### Design Docs of Services
