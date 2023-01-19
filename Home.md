@@ -1,7 +1,8 @@
 Welcome to the Opni wiki! This wiki is the home to design documents, developer guidelines, and processes followed by the Opni team.
 
 ## Design Documents
-* TODO
+* Design Documents for Opni components can be found under `Architecture`
+* All new documents are suggested to follow the [Opni design document template](https://github.com/rancher/opni/wiki/Design-Document-Template)
 
 ## Developer guidelines
 * TODO
