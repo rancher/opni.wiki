@@ -1,1 +1,19 @@
-AIOps
+# AIOps Overview
+AIOps is the application of AI and machine learning to IT and observability data. Opni AIOps offers the following features:
+- Log Anomaly Detection. 
+- Metric Data Analysis (Work In Progress)
+- Root Cause Detection (Work In Progress)
+
+# Log Anomaly Detection
+The goal of log anomaly detection is to apply machine-learning technologies to structure log data and detect anomalous logs. Opni AIOps incorporates an advanced deep learning and a log templatization method and offers:
+- Pretrained models for logs of the Kubernetes control plane, Rancher, and Longhorn.
+- [Workload Log Anomaly Detection](https://github.com/rancher/opni/wiki/Workload-Anomaly-Detection). Ability to learn and self train models based on your workload logs (if 1+ GPU is available on the cluster)
+
+## Architecture Diagram
+![Log Anomaly Detection](https://user-images.githubusercontent.com/4568163/213557460-b4a0d33c-a6e9-4187-8973-0934e1928540.png)
+### Design Docs of Services
+TODO
+
+## Key Technologies
+This section will walk through a few key technologies that Opni Log Anomaly Detection based on.
+(WIP)
