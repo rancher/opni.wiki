@@ -1,4 +1,4 @@
-# AIOps Overview
+# Overview
 AIOps is the application of AI and machine learning to IT and observability data. Opni AIOps offers the following features:
 - Log Anomaly Detection. 
 - Metric Data Analysis (Work In Progress)
@@ -10,7 +10,9 @@ The goal of log anomaly detection is to apply machine-learning technologies to s
 - [Workload Log Anomaly Detection](https://github.com/rancher/opni/wiki/Workload-Anomaly-Detection). Ability to learn and self train models based on your workload logs (if 1+ GPU is available on the cluster)
 
 ## Architecture Diagram
-![Log Anomaly Detection](https://user-images.githubusercontent.com/4568163/213557460-b4a0d33c-a6e9-4187-8973-0934e1928540.png)
+![Log Anomaly Detection](https://user-images.githubusercontent.com/4568163/213581382-34734f4e-430e-4650-a64a-0caaedb13be4.png)
+
+
 ### Design Docs of Services
 TODO
 
