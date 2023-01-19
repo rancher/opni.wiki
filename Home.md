@@ -11,6 +11,6 @@ Welcome to the Opni wiki! This wiki is the home to design documents, developer g
 ## Processes
 * TODO
 
-For documentation on what Opni is and how to use it, visit opni.io
+For documentation on what Opni is and how to use it, visit [Opni's website](http://opni.io).
 
 View what's been released and what we're building next in our [releases page](https://github.com/rancher/opni/wiki/Releases).
