@@ -19,10 +19,11 @@ This section will walk through a few key technologies that Opni Log Anomaly Dete
 
 ### Deep Learning Model
 Opni AIOps utilizes transformers to build a self-supervised learning model that formulates the masked word prediction task as masked language modeling. This model is then applied to log anomaly detection in unsupervised scenario, and it can also be further fine-tuned with downstream log-anomaly-detection task with ground-truth data. 
-<img width="410" alt="opni-dl" src="https://user-images.githubusercontent.com/4568163/213577468-9c672645-6e26-40aa-84aa-1b1559a3a7f0.png">
+![Deep Learning Model Architecture](https://user-images.githubusercontent.com/4568163/213577468-9c672645-6e26-40aa-84aa-1b1559a3a7f0.png)
 
 
 ### Log Parsing/Templatization
-Log parsing is the very first step of log analysis. It transforms unstructured log messages into structured events, namely log templates. Opni AIOps built the log templatization module on top of an open-sourced project [Drain3](https://github.com/logpai/Drain3), which  is an online log template miner that can extract templates from streaming log messages.
-<img width="690" alt="log parsing" src="https://user-images.githubusercontent.com/4568163/213577557-13701c65-6569-4a58-a136-81aac2774356.png">
+Log parsing is the very first step of log analysis. It transforms unstructured log messages into structured events, namely log templates. Opni AIOps built the log parsing module on top of an open-sourced project [Drain3](https://github.com/logpai/Drain3), which  is an online log template miner that can extract templates from streaming log messages.
+![Log Parsing Example](https://user-images.githubusercontent.com/4568163/213577960-e05bb8d2-2357-4d6f-a01f-05893fa6325e.png)
+
 
