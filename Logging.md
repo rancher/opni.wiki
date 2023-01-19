@@ -43,8 +43,8 @@ If the the separate controlplane option is selected the main nodepool will no lo
 
 If the separate ingest option is selected the main nodepool will no longer contain the ingest role.  A separate nodepool for ingest nodes will be created, and will have the specified number of replicas.
 
-<div style="width: 640px; height: 480px; margin: 10px; position: relative;"><iframe allowfullscreen frameborder="0" style="width:640px; height:480px" src="https://lucid.app/documents/embedded/5d163901-8782-4aa6-854d-1f66c37a65da" id="1mbpkavMt0oF"></iframe></div>
-
+[<div style="width: 640px; height: 480px; margin: 10px; position: relative;"><iframe allowfullscreen frameborder="0" style="width:640px; height:480px" src="https://lucid.app/documents/embedded/5d163901-8782-4aa6-854d-1f66c37a65da" id="1mbpkavMt0oF"></iframe></div>
+](https://lucid.app/publicSegments/view/39346818-1126-43aa-a066-c14f190b3cf0/image.pdf)
 ### Data Delete Mechanism
 The Logging Gateway plugin implements the delete task interface which allows logging data for a specific cluster to be deleted.  The deletion process is managed by an opensearchdata object that interacts with the JetStream KV, and the Opensearch API.
 
