@@ -1,12 +1,12 @@
 # Overview
-AIOps is the application of AI and machine learning to IT and observability data. Opni AIOps offers the following features:
+Artificial Intelligence for IT Operations(AIOps) is the application of AI and machine learning to IT and observability data. Opni AIOps offers the following features:
 - Log Anomaly Detection. 
 - Metric Data Analysis (Work In Progress)
 - Root Cause Detection (Work In Progress)
 
 # Log Anomaly Detection
-The goal of log anomaly detection is to apply machine-learning technologies to structure log data and detect anomalous logs. Opni AIOps incorporates an advanced deep learning and a log templatization method and offers:
-- Pretrained models for logs of the Kubernetes control plane, Rancher, and Longhorn.
+The goal of log anomaly detection is to apply machine-learning technologies to structure log data and detect anomalous logs. Opni AIOps incorporates an advanced deep learning and a log parsing method and offers:
+- Pre-trained models for logs of the Kubernetes control plane, Rancher, and Longhorn.
 - [Workload Log Anomaly Detection](https://github.com/rancher/opni/wiki/Workload-Anomaly-Detection). Ability to learn and self train models based on your workload logs (if 1+ GPU is available on the cluster)
 
 ## Architecture Diagram
@@ -23,5 +23,5 @@ Opni AIOps utilizes transformers to build a self-supervised learning model that 
 ![Deep Learning Model Architecture](https://user-images.githubusercontent.com/4568163/213578349-fd14d711-c363-417e-b506-487b9d82ee09.png)
 
 ### Log Parsing/Templatization
-Log parsing is the very first step of log analysis. It transforms unstructured log messages into structured events, namely log templates. Opni AIOps built the log parsing module on top of an open-sourced project [Drain3](https://github.com/logpai/Drain3), which  is an online log template miner that can extract templates from streaming log messages.
+Log parsing is the first step of log analysis. It transforms unstructured log messages into structured events, namely log templates. Opni AIOps built the log parsing module on top of an open-sourced project [Drain3](https://github.com/logpai/Drain3), which  is an online log template miner that can extract templates from streaming log messages.
 ![Log Parsing Example](https://user-images.githubusercontent.com/4568163/213577960-e05bb8d2-2357-4d6f-a01f-05893fa6325e.png)
