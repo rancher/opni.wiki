@@ -25,10 +25,6 @@ Opensearch ingest plugin which does some processing of incoming log messages bef
 * Denote incoming log messages into Opensearch as either workload, control-plane, Rancher or Longhorn logs. 
 * Send over logs to Opni preprocessing service through Nats 
 ### Input and output interfaces
-| Nats Subject Name           | Description             
-|-----------------------------|-------------------------
-| `raw_logs       `           | The logs received from the raw_logs Nats subject come from the ingest plugin.         
-| `model_workload_parameters` | `$FAIL_ON_INIT_ERROR`
 ### Restrictions/limitations
 * Processes documents one by one and sends them over to Nats subject.
 ### Performance issues
