@@ -18,15 +18,15 @@ When it comes to Kubernetes cluster setups, log messages consist of valuable inf
 ### Description
 Opensearch ingest plugin which does some processing of incoming log messages before sending it over to the Opni preprocessing service via Nats.
 ### Programming Languages
-    * Java
+* Java
 ### Diagram
     [to do]
 ### Responsibilities
-    * Denote incoming log messages into Opensearch as either workload, control-plane, Rancher or Longhorn logs. 
-    * Send over logs to Opni preprocessing service through Nats 
+* Denote incoming log messages into Opensearch as either workload, control-plane, Rancher or Longhorn logs. 
+* Send over logs to Opni preprocessing service through Nats 
 ### Input and output interfaces
 ### Restrictions/limitations
-  * Processes documents one by one and sends them over to Nats subject.
+* Processes documents one by one and sends them over to Nats subject.
 ### Performance issues
 ### Test plan
   * Unit tests
