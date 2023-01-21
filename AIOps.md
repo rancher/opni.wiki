@@ -37,4 +37,3 @@ Log parsing is the first step of log analysis. It transforms unstructured log me
 
 ### Data Pipeline
 Opni AIOps uses [Nats](nats.io) to implement data pipeline including message queues and key-value storage. A python package [Nats Wrapper](https://github.com/rancher/opni-nats-wrapper) is created to simplify the usage of nats in python services.
-is created to 
