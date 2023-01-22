@@ -7,12 +7,15 @@ Opni Logging uses Opensearch as the data store backend for logging data. The sys
 * [Architecture](#Architecture)
 * [Reconcilers](#Reconcilers)
 * [Management API](#Management-API)
+* [Logging cluster driver](#Logging-cluster-driver)
+* [Opensearch Data Manager](#Opensearch-Data-Manager)
+* [Data delete implementation](#Data-delete-implementation)
 * [Scale and performance](#Scale-and-performance)
 * [Security](#Security)
 * [High availability](#High-availability)
 
 ## Architecture
-![High Level Architecture](https://lucid.app/publicSegments/view/bb94f452-a23c-49d4-b5f0-683177c7132d/image.png)
+![High Level Architecture](https://lucid.app/publicSegments/view/4832519a-b246-4850-86b6-50c2d822fed8/image.png)
 
 ## Reconcilers/Custom resources
 ### OpniOpensearch
@@ -66,6 +69,73 @@ Interactions with Kubernetes are covered by unit testing with the k8s sig testen
 
 E2E Testing
 Basic manual smoke tests should be completed.
+
+## Logging cluster driver
+The Logging cluster driver the object that manages Logging specific implementation for interacting with Kubernetes objects required for logging.
+
+### Functions
+The cluster driver implements the following functions.
+**CreateCredentials**
+This generates a random password for the downstream cluster to authenticate to Opensearch with.  The password is stored in a Secret and a corresponding LoggingCluster object is created.
+
+This is called by the implementation of the Install CapabilityBackend plugin function.
+
+**GetCredentials**
+Fetches the username and password from the Secret for a cluster ID.
+
+This is called by the implementation of the Sync CapabilityBackend plugin function.
+
+**GetExternalURL**
+Fetches the external URL set when the logging cluster is created.  This is stored in the OpniOpensearch object.
+
+This is called by the implementation of the Sync CapabilityBackend plugin function.
+
+**GetInstallStatus**
+Checks whether the OpniOpensearch object exists.  This is a method of checking whether the backend has been created.
+
+This is called by the implementation of both he Sync and CanInstall CapabilityBackend plugin functions.
+
+**SetClusterStatus**
+Stores the last sync time and enabled boolean for a downstream cluster.  These metadata are stored in the LoggingCluster object
+
+This is called by the implementation of the Sync CapabilityBackend plugin function.
+
+**GetClusterStatus**
+Fetches the last sync time and enabled metadata from the LoggingCluster object.
+
+This is called by the implementation of the Sync CapabilityBackend plugin function.
+
+**SetSyncTime**
+Sets the in memory sync time to the current time stamp
+
+This is called by the implementation of the Sync CapabilityBackend plugin function.
+
+## Opensearch Data Manager
+The Opensearch Data Manager is the sub component responsible for interacting with the Opensearch API.
+
+### Diagram
+![](https://lucid.app/publicSegments/view/fb3c2768-ef59-4096-b5ce-ef4748c1472a/image.png)
+
+#### Responsibilities
+The manager contains an asynchronous Opensearch client. It will check Kubernetes for the existence of an Opensearch cluster and if it exists will configure the client for communicating with it.  If the Opensearch cluster is deleted via the API it will also unset the client configuration.
+
+It also maintains the current state of operations in a NATS KV store.  This is for persistence in the event of the Gateway restarting.
+
+### Test Plan
+Unit Testing - Opensearch API mocks and embedded NATS server
+E2E Testing - Correct functioning should be manually reviewed.  Using the API cluster should be created and deleted.  The Gateway should also be restarted
+
+## Data delete implementation
+The Logging Gateway plugin implements the delete task interface which allows logging data for a specific cluster to be deleted.  The deletion process is managed by the Opensearch Data Manager.
+
+This is part of the implementation of the TaskRunner interface
+
+### Diagram
+DoClusterDataDelete
+![](https://lucid.app/publicSegments/view/d4e3be74-a284-46f3-a682-64c1027256aa/image.png)
+
+DeleteTaskStatus
+![](https://lucid.app/publicSegments/view/2fdfba42-b312-4c82-96ba-83e07ab4d8da/image.png)
 
 ## Scale and performance: 
 The Opni controllers run with a leader election system so scaling these has no impact on performance. All controllers are created using `kube-controller`. Some delay is expected when first creating an Opensearch cluster as generating passwords is a time consuming process.
