@@ -2,7 +2,7 @@
 
 ## Summary: 
 
-The Alerting trigger Server is meant to handle triggering and resolving AlertManager alerts is a **safe manner** from **Non-Prometheus**. datasources 
+The Alerting trigger Server is meant to handle triggering and resolving AlertManager alerts is a **safe manner** from **Non-Prometheus** datasources. 
 
 ## Table of contents
 * [Architecture](#Architecture)
