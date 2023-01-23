@@ -25,45 +25,6 @@
 ## High Level Overview
 ![Alerting Gateway](https://user-images.githubusercontent.com/56211853/213555743-172ae18f-1669-427d-89e1-5d96fc10a57b.png)
 
-## Alerting Controller
-
-The alerting controller is responsible for deploying statefulset(s) of Alertmanager clusters, henceforth called `Alerting Cluster` which handles the **Routing** aspect of Opni Alerting, but is **NOT** not responsible for making observations on data.
-
-In more detail, the `Alerting Cluster` handles:
-- Rate limiting
-- Aggregating
-- De-duplicating
-- Dispatching, on a best effort basis
-- Managing a subset of Alert State(s)
-
-![alerting controller architecture](https://user-images.githubusercontent.com/56211853/213018703-1799b729-d800-4193-a8c8-4b58bcdd2e1f.png)
-
-### Reconciler Logic
-
-The reconciler reads the core.opni.io Gateway CRD in order to propagate changes to the `Alerting Cluster`.
-
-The alerting controller reconciler uses the Gateway CRD's alerting spec to manage the `Alerting Cluster`: 
-- a flag determining whether to deploy the `Alerting Cluster` or not
-- how to setup up the routing config map & its contents
-- how to scale up its alerting cluster via:
-  - via a # replica(s) flag
-  - Kubernetes resource limits applied to each instance in the `AlertingCluster`
-  - a subset of underlying AlertManager cluster configurations useful for scaling the performance of the cluster up and down, such as `cluster-gossip-timeout`.
-
-### Alerting Cluster Components
-
-The alerting kubernetes controller is responsible for deploying & managing:
-- A worker Alertmanager cluser, as a stateful set 
-- A controller Alertmanager cluster, where the members of this set are explicit cluster leaders instances that the worker cluster member instances must join.
-- PVCs & volumes that persist the AlertManager instances stateful information (nflogs, silences, ...)
-- A config map that contains Opni-Alerting's routing configuration. See [Routing Data Model](#Routing-Data-Model) section below. The config map is mounted into each alerting cluster instance.
-
-
-Each active Opni Alerting deployment will contain at least one controller cluster AlertManager instance (in the minimal standalone case), and an HA instance will contain a variable set of both cluster controller instances and worker cluster instances.
-
-The Alertmanager instances deployed by Opni-Alerting's controller are modified to contain an embedded server that runs on the same process as the base AlertManager instance. These embedded instances are responsible for injecting default webhooks for using by AlertManager as well as encompass some extra configuration syncing validation & safeguards.
-
-
 ## Alerting Gateway
 
 The gateway-side Alerting server, henceforth called `Alerting plugin` is responsible for managing & applying the following user configurations:
