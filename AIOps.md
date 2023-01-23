@@ -36,4 +36,4 @@ Log parsing is the first step of log analysis. It transforms unstructured log me
 ![Log Parsing Example](https://user-images.githubusercontent.com/4568163/213577960-e05bb8d2-2357-4d6f-a01f-05893fa6325e.png)
 
 ### Data Pipeline
-Opni AIOps uses [Nats](nats.io) to implement data pipeline including message queues and key-value storage. A python package [Nats Wrapper](https://github.com/rancher/opni-nats-wrapper) is created to simplify the usage of nats in python services.
+Opni AIOps uses [Nats](nats.io) to implement data pipeline including message queues and key-value storage. A python package [Nats Wrapper](https://github.com/rancher/opni-nats-wrapper) is created to simplify the usage of nats in python services. Additionally, Protobuf is used to encapsulate data between the different microservices.
