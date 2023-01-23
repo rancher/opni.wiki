@@ -80,11 +80,11 @@ WIP
 
 ## Scale and performance: 
 
-A description of how the system will be scaled and the expected performance characteristics, including any performance metrics that will be used to measure success.
+In order to ensure the system performs at scale, we:
+- periodically run a user config sync, which checks if the user configurations have change in a manner that updates the loaded routing model
+- if they have changed, batch the changes into a request broadcast to all connected clients.
 
-## Security: 
-A description of the security considerations for the system
-
+ 
 ## High availability: 
 
 Tied to Opni Gateway High Availability.
