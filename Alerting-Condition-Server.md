@@ -28,9 +28,62 @@ Create, Read, Update and Delete user configurations for data evaluations that sh
 
 ![Alerting APIs Dataflow - Conditions CRUD](https://user-images.githubusercontent.com/56211853/214098781-5d3ce023-ee75-4ff5-abad-d5ccc1521cda.png)
 
+
+
+### Responsibilities
+
+WIP
+
+### Corresponding UI element(s)
+
+#### Description
+
+WIP
+
+#### Screenshots
+
+WIP
+
+### Input and output interfaces
+
+WIP
+
+### Restrictions & Limitations
+
+WIP
+
+### Performance Issues
+
+WIP
+
+### Testplan
+
+WIP
+
+#### Unit tests
+
+WIP
+
+#### Integration tests
+
+WIP
+
+#### e2e tests
+
+WIP
+
+#### Manual testing
+
+WIP
+
+
 ## Condition Status
 
 ### Description 
+
+Determine Status based on downstream cluster dependencies, datasource dependencies & active state of the condition in the [Alerting Backend](https://github.com/rancher/opni/wiki/Alerting-Backend).
+
+An invalidated state means that the specification can no longer be reliably evaluated or evaluated at all.
 
 ### Dataflow
 
@@ -89,9 +142,6 @@ WIP
 ## Scale and performance: 
 
 A description of how the system will be scaled and the expected performance characteristics, including any performance metrics that will be used to measure success.
-
-## Security: 
-A description of the security considerations for the system
 
 ## High availability: 
 
