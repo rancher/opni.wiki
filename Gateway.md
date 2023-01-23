@@ -1,10 +1,10 @@
-![](https://lucid.app/publicSegments/view/4ee66676-6d38-4177-84e8-088037947715/image.png)
-
 # Gateway
 
 The Gateway is the central point of entry for the Opni system. It is a multi-faceted API server that manages connections and communication with agents. The Gateway comprises several servers, each with a specific role.
 
 ## API Servers
+
+![](https://lucid.app/publicSegments/view/4ee66676-6d38-4177-84e8-088037947715/image.png)
 
 - **Public gRPC API Server**: This is the only publicly accessible server, and offers a minimal set of APIs necessary for agents to authenticate and connect to the gateway. Most other APIs are handled within a long-lived bidirectional stream that is initially established by connecting to a service on this endpoint.
     
@@ -24,3 +24,19 @@ Plugins contain the majority of the implementation details and logic for the "ca
 ## Plugin Loader
 
 The Plugin Loader is responsible for loading plugin binaries from disk. Each binary can contain any number of "plugins" or "plugin APIs" as described above. Plugin code is stored in the `plugins/` directory, and each binary is prefixed with `plugin_`. Plugins are loaded at startup and are not unloaded or restarted. The load order is indeterminate, and plugins do not have dependencies.
+
+## API Extensions
+
+API Extensions are an important mechanism that enables a plugin to communicate with other systems in the central Opni cluster, with agents, other plugins, and with the admin dashboard and CLI. The gateway facilitates transparently routing relevant API requests to the plugins, making the process of implementing API extensions easy.
+
+### Management API Extensions
+
+![](https://lucid.app/publicSegments/view/170d81f3-4601-41da-bf18-defa8b3e90aa/image.png)
+
+### HTTP API Extensions
+
+![](https://lucid.app/publicSegments/view/3ed72823-c3af-4449-91a7-f3c661c213ea/image.png)
+
+### Stream API Extensions
+
+![](https://lucid.app/publicSegments/view/1b0feb63-c1d2-40fc-b72d-05b30f80a023/image.png)
