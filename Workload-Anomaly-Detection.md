@@ -6,6 +6,7 @@ When it comes to Kubernetes cluster setups, log messages consist of valuable inf
 ## Table of contents
 * [Architecture](#Architecture)
 * [Opni Ingest Plugin](#Opni-Ingest-Plugin)
+* [Opni Preprocessing Plugin](#Opni-Preprocessing-Service)
 * [Scale and performance](#Scale-and-performance)
 * [Security](#Security)
 * [High availability](#High-availability)
@@ -44,6 +45,40 @@ Opensearch ingest plugin which does some processing of incoming log messages bef
 ### Test plan
   * Manual testing
     * Using the Boutique microservice, scale up deployments to generate high count of log messages and observe how the plugin handles the high volume of log messages.
+
+## Opni Preprocessing Service
+### Description
+The Opni preprocessing service receives log messages from ingest plugin via Nats. It proceeds to masks the log messages following regex patterns and depending on the log type will send the message to the workload DRAIN service.
+### Programming Languages
+* Python
+### Diagram
+    [to do]
+### Responsibilities
+* Mask log messages following regex patterns. 
+* Identify workload log messages the user specified through the workloads watchlist and forward messages to the workload DRAIN service through Nats.
+### Input and Output interfaces
+
+#### Input
+| Component                   | Type            | Description             
+|-----------------------------|-----------------|-------------
+| `raw_logs`       `          | Nats subject    | The logs received from the raw_logs Nats subject come from the ingest plugin.         
+| `model_workload_parameters` | Nats subject    | The payload received from the model_workload_parameters Nats subject is a nested JSON dictionary with the workloads of interest selected by the user. This payload is sent by the training controller service when the user updates the watchlist of workloads/ The preprocessing service will then take the payload  
+| `model-training-parameters` | Opensearch index | On startup of service, the preprocessing service will query the Opensearch index `model-training-parameters` in order to get the last set of workloads from which logs were obtained to train a Deep Learning model.
+
+#### Output
+| Component                     | Type          | Description             
+|-------------------------------|---------------|-------------
+| `preprocessed_logs_workload`  | Nats subject  | Once workload logs have been masked, they are published to the preprocessed_logs_workload Nats subject.         
+
+
+### Restrictions/limitations
+* Processes documents one by one and sends them over to Nats subject.
+### Performance issues
+### Test plan
+  * Unit tests
+  * Integration tests
+  * e2e tests
+  * Manual testing
 
 
 ## Scale and performance: 
