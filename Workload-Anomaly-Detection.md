@@ -27,9 +27,9 @@ Opensearch ingest plugin which does some processing of incoming log messages bef
 ### Input and output interfaces
 
 #### Input
-| Component               | Type       | Description             
+| Component               | Type       | Description|             
 |-------------------------|-------------------------
-| Downstream agent        | Opni agent | The data received by the Opensearch ingest plugin comes from the Opni agent which is configured on downstream clusters.
+| Downstream agent        | Opni agent | The data received by the Opensearch ingest plugin comes from the Opni agent which is configured on downstream clusters.|
 
 #### Output
 | Component               | Type         | Description             
