@@ -1,4 +1,4 @@
-# Title:  Alerting Condition Server
+# Alerting Condition Server
 
 ## Summary: 
 
