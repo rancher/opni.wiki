@@ -97,15 +97,6 @@ WIP
 
 ![Alerting Alarms State](https://user-images.githubusercontent.com/56211853/214145650-870bdba3-fbd9-443f-a39e-c3fe7b1b9f91.png)
 
-
-### Input and output interfaces
-
-WIP
-
-### Restrictions & Limitations
-
-WIP
-
 ### Performance Issues
 
 - Status is evaluated on a per condition basis, but much of the information on the state queried by opni alerting is batched on all dependencies/ all active states of conditions in the [Alerting Backend](https://github.com/rancher/opni/wiki/Alerting-Backend)
