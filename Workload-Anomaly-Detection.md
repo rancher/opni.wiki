@@ -30,12 +30,7 @@ Opensearch ingest plugin which does some processing of incoming log messages bef
 
 | Component               | Type       | Description             
 |-------------------------|-------------------------
-| Downstream agent        | Opni agent | The data received by the Opensearch ingest plugin comes from the Opni agent which is configured on downstream clusters.|
-
-| Component               | Type         | Description             
-|-------------------------|----------------------------
-| Opensearach             | Once the ingest plugin is done processing each log document, it puts those messages into Opensearch itself with the additional fields present.
-| `raw_logs`              | Once the ingest plugin is done processing each log document, it will publish the document with the additional fields present to the raw_logs Nats subject.
+| Downstream agent        | Opni agent | Hello
 
 ### Restrictions/limitations
 * Processes documents one by one and sends them over to Nats subject.
