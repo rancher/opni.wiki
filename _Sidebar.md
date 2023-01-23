@@ -6,6 +6,8 @@
       * [Workload Log Anomaly Detection](https://github.com/rancher/opni/wiki/Workload-Anomaly-Detection)
     * [Alerting](https://github.com/rancher/opni/wiki/Alerting)
     * [Logging](https://github.com/rancher/opni/wiki/Logging)
+      * [Logging Backend Architecture](https://github.com/rancher/opni/wiki/Logging-Backend-Architecture)
+      * [Logging Agent Architecture](https://github.com/rancher/opni/wiki/Logging-Agent-Architecture)
     * [Monitoring](https://github.com/rancher/opni/wiki/Monitoring)
   * Core Components
     * [Opni Gateway](https://github.com/rancher/opni/wiki/Gateway)
