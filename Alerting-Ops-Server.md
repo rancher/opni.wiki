@@ -8,9 +8,7 @@ The alerting ops server is used to:
 
 ## Table of contents
 * [Architecture](#Architecture)
-* [Component n](#Component-n)
 * [Scale and performance](#Scale-and-performance)
-* [Security](#Security)
 * [High availability](#High-availability)
 * [Testing](#Testing)
 
