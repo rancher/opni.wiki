@@ -86,7 +86,8 @@ A description of how the system will be scaled and the expected performance char
 A description of the security considerations for the system
 
 ## High availability: 
-A description of how the system will be designed for high availability, including any redundancy or failover mechanisms that will be implemented.
+
+Tied to Opni Gateway High Availability.
 
 ## Testing: 
 A description of the test plan, including any manual testing and steps to reproduce
