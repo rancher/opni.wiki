@@ -15,12 +15,11 @@ The alerting endpoint server is used to store user specifications to create **no
 * [Testing](#Testing)
 
 ## Architecture: 
-WIP
+
+![Alerting Gateway](https://user-images.githubusercontent.com/56211853/214172810-84c39018-326b-408b-8a0a-dc91c669f94d.png)
 
 
 ## Endpoint CRUD 
-
-
 
 ### Description
 
