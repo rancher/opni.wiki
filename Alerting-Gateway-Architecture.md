@@ -3,22 +3,19 @@
 - [Alerting terminology](#Alerting-terminology)
 - [Architecture](#Architecture)
   - [High Level Overview](#High-Level-Overview)
-  - [Alerting Controller](#Alerting-Controller)
   - [Alerting Gateway](#Alerting-Gateway)
-    - [Initialization Phase](#Initialization-Phase)
-    - [Ops Server](#Ops-Server)
-    - [Trigger Server](#Trigger-Server)
-    - [Conditions Server](#Conditions-Server)
-      - [Condition CRUD API Dataflow](#Condition-CRUD-API-Dataflow)
-      - [Status API Dataflow](#Status-API-Dataflow)
-      - [Silence API Dataflow](#Silence-API-Dataflow)
-    - [Endpoints Server](#Endpoints-Server)
-      - [Endpoint CRUD API Dataflow](#Endpoint-CRUD-API-Dataflow)
-      - [Internal Routing CRUD API Dataflow](#Internal-Routing-CRUD-API-Dataflow)
-    - [Datasource Implementations](#Datasource-Implementations)
-      - [Internal](#Internal)
-      - [Metrics](#Metrics)
-- [Routing Data Model](#Routing-Data-Model)
+- [Initialization Phase](#Initialization-Phase)
+- [Components](#Components)
+  * [Alerting Backend](https://github.com/rancher/opni/wiki/Alerting-Backend)
+  * [Alerting Endpoint Server](https://github.com/rancher/opni/wiki/Alerting-Endpoint-Server)
+  * [Alerting Condition Server](https://github.com/rancher/opni/wiki/Alerting-Condition-Server)
+  * [Alerting Trigger Server](https://github.com/rancher/opni/wiki/Alerting-Trigger-Server)
+  * [Alerting Ops Server](https://github.com/rancher/opni/wiki/Alerting-Ops-Server)
+  * [Alerting Routing Model](https://github.com/rancher/opni/wiki/Alerting-Routing-Model)
+  - [Initialization Phase](#Initialization-Phase)
+- [Datasource Implementations](#Datasource-Implementations)
+  - [Internal](#Internal)
+  - [Metrics](#Metrics)
 
 # Architecture
 
@@ -37,16 +34,10 @@ The alerting plugin is also responsible for connecting to datasources:
 
 The alerting plugin exposes an API to dynamically install and scale the `Alerting Cluster`, that delegates necessary updates to the controller through a cluster driver
 
-In short, the alerting gateway plugin can be broken down into several sub-components :
-- [Initialization Phase](#Initialization-Phase)
-- [Conditions server](#Conditions-Server)
-- [Endpoints server](#Endpoints-Server)
-- [Ops server](#Ops-Server)
-- [Trigger server](#Trigger-Server)
+In short, the alerting gateway plugin process can be broken down into:
+- [Initialization Phase](#Initialization-Phase) : setting up required dependencies by the core alerting gateway plugin to run
+- [Backend Components](#Components) : Servers that handle the logic and requests behind opni alerting features
 
-![alerting gateway architecture](https://user-images.githubusercontent.com/56211853/213018807-75acf44a-b924-4e82-b493-1adbfaa4a2db.png)
-
-The alerting plugin also differentiates from other plugins because it must acquire connections to the gateway internals and other opni backends.
 
 ### Initialization Phase
 
@@ -65,7 +56,16 @@ In more detail, when the alerting plugin initializes it must:
   4.3. Acquire metrics admin client, to CRUD cortex rule objects
 5. Reindex (re-apply) user configurations, if the external datasource dependencies aren't loaded. For details on how external datasource dependencies are loaded see [Datasource Implementations](#Datasource-Implementations)
 
+## Components
 
+* [Alerting Backend](https://github.com/rancher/opni/wiki/Alerting-Backend)
+  * [Alerting Endpoint Server](https://github.com/rancher/opni/wiki/Alerting-Endpoint-Server)
+  * [Alerting Condition Server](https://github.com/rancher/opni/wiki/Alerting-Condition-Server)
+  * [Alerting Trigger Server](https://github.com/rancher/opni/wiki/Alerting-Trigger-Server)
+  * [Alerting Ops Server](https://github.com/rancher/opni/wiki/Alerting-Ops-Server)
+  * [Alerting Routing Model](https://github.com/rancher/opni/wiki/Alerting-Routing-Model)
+
+<!---
 ### Ops Server
 
 The Ops server is responsible for exposing an API that wraps a cluster driver that interacts with the alerting kubernetes-controller. See the [Alerting Controller](#Alerting-Controller) section for more details.
@@ -130,8 +130,9 @@ For details on the `Internal Routing CRUD API Dataflow` see the [Internal Routin
 6. Controller uses an exponential backoff retrier to reload each AlertManager instance, internally updates memory state of AlertManager's, but is eventually consistent
 7. Reloads are only considered successful iff the Opni embedded server's, running on the same process as each AlertManager instance, passes the reload checks (an api exposed by the embedded server returns true if all reload checks have passed)
 
+--->
 
-### Datasource Implementations
+## Datasources
 
 There are currently 2 datasources for Opni Alerting
 - Internal : system critical information exposed by the gateway
@@ -145,7 +146,7 @@ The currently supported opni conditions map to:
 - Kube State -> metrics datasource
 
 
-#### Internal
+### Internal
 
 Alerting conditions backed by internal datasources are evaluated using custom internal evaluator objects. These conditions are not evaluated using metrics, because we must have a way to observe the opni system with as little assumptions as possible.
 
@@ -161,15 +162,11 @@ The information on these persistent streams is backed by a durable consumer with
   - Telling the evaluator when to trigger/resolve alerts based on messages received from the subscriber over time. 
 
 
-#### Metrics
+### Metrics
 
 Alerting conditions backed by metrics datasource are evaluated using prometheus rule objects.
 
 More specifically, opni alerting manages these dependent objects via a CRUD rules API exposed by the metrics admin API.
 
 Multiple rule objects are CRUDed (and organized by groups) depending on the template of the metrics-backed conditions
-
-# Routing Data Model
-
-(WIP/TODO : pending refactor)
 
