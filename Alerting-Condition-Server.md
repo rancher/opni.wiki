@@ -145,7 +145,7 @@ A description of how the system will be scaled and the expected performance char
 
 ## High availability: 
 
-Tied to Gateway High Availability.
+Tied to Opni Gateway High Availability.
 
 ## Testing: 
 A description of the test plan, including any manual testing and steps to reproduce
