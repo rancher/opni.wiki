@@ -43,6 +43,7 @@ Create, Read, Update and Delete endpoint configurations in the Opni Alerting End
 
 #### Screenshots
 
+![Alerting Endpoints](https://user-images.githubusercontent.com/56211853/214144101-33ee573c-28e7-404b-9889-72c264ac77f0.png)
 
 
 ### Input and output interfaces
