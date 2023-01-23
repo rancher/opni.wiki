@@ -74,38 +74,46 @@ Basic manual smoke tests should be completed.
 The Logging cluster driver the object that manages Logging specific implementation for interacting with Kubernetes objects required for logging.
 
 ### Functions
-The cluster driver implements the following functions.
+The cluster driver implements the following functions:
+
 **CreateCredentials**
+
 This generates a random password for the downstream cluster to authenticate to Opensearch with.  The password is stored in a Secret and a corresponding LoggingCluster object is created.
 
 This is called by the implementation of the Install CapabilityBackend plugin function.
 
 **GetCredentials**
+
 Fetches the username and password from the Secret for a cluster ID.
 
 This is called by the implementation of the Sync CapabilityBackend plugin function.
 
 **GetExternalURL**
+
 Fetches the external URL set when the logging cluster is created.  This is stored in the OpniOpensearch object.
 
 This is called by the implementation of the Sync CapabilityBackend plugin function.
 
 **GetInstallStatus**
+
 Checks whether the OpniOpensearch object exists.  This is a method of checking whether the backend has been created.
 
 This is called by the implementation of both he Sync and CanInstall CapabilityBackend plugin functions.
 
 **SetClusterStatus**
+
 Stores the last sync time and enabled boolean for a downstream cluster.  These metadata are stored in the LoggingCluster object
 
 This is called by the implementation of the Sync CapabilityBackend plugin function.
 
 **GetClusterStatus**
+
 Fetches the last sync time and enabled metadata from the LoggingCluster object.
 
 This is called by the implementation of the Sync CapabilityBackend plugin function.
 
 **SetSyncTime**
+
 Sets the in memory sync time to the current time stamp
 
 This is called by the implementation of the Sync CapabilityBackend plugin function.
