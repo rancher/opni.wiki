@@ -29,7 +29,7 @@ Opensearch ingest plugin which does some processing of incoming log messages bef
 
 
 | Component               | Type       | Description             
-|-------------------------|-------------------------
+|-------------------------|------------|------------
 | Downstream agent        | Opni agent | Hello
 
 ### Restrictions/limitations
