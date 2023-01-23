@@ -1,3 +1,5 @@
+![Gateway APIs](https://lucid.app/publicSegments/view/cf678045-58b9-4c5f-bd12-54f25f4597f6/image.png)
+
 # Gateway
 
 The Gateway is the central point of entry for the Opni system. It is a multi-faceted API server that manages connections and communication with agents. The Gateway comprises several servers, each with a specific role.
