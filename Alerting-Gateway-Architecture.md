@@ -20,14 +20,6 @@
       - [Metrics](#Metrics)
 - [Routing Data Model](#Routing-Data-Model)
 
-# Alerting terminology
-
-- Conditions : specifications around how to evaluate observations in the system
-- Alerts : active state of the system
-- Endpoints : recipients of the state of the system
-- Routing : how to map Alerts -> Endpoints
-- Datasource : some external backend in the system where we can make observations
-
 # Architecture
 
 ## High Level Overview
