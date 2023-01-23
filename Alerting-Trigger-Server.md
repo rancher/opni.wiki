@@ -6,30 +6,21 @@ The Alerting trigger Server is meant to handle triggering and resolving AlertMan
 
 ## Table of contents
 * [Architecture](#Architecture)
-* [Component n](#Component-n)
 * [Scale and performance](#Scale-and-performance)
-* [Security](#Security)
 * [High availability](#High-availability)
 * [Testing](#Testing)
 
-## Architecture: 
-WIP
 
 ### Description
 
-WIP
+Provides a GRPC API wrapper around AlertManager adapter library.
 
-### Diagram
-
-WIP
+See [developer documentation](https://pkg.go.dev/github.com/rancher/opni@v0.8.1/pkg/alerting/backend#AlertManagerAPI)
 
 ### Responsibilities
 
-WIP
+Trigger and resolve alerts with given AlertCondition ids.
 
-### Performance Issues
-
-WIP
 
 ### Testplan
 
