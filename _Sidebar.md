@@ -5,6 +5,8 @@
     * [AIOps](https://github.com/rancher/opni/wiki/AIOps)
       * [Workload Log Anomaly Detection](https://github.com/rancher/opni/wiki/Workload-Anomaly-Detection)
     * [Alerting](https://github.com/rancher/opni/wiki/Alerting)
+      * [Alerting Gateway Architecture](https://github.com/rancher/opni/wiki/Alerting-Gateway-Architecture)
+        * [Alerting Endpoint Server](https://github.com/rancher/opni/wiki/Alerting-Endpoint-Server)
     * [Logging](https://github.com/rancher/opni/wiki/Logging)
       * [Logging Backend Architecture](https://github.com/rancher/opni/wiki/Logging-Backend-Architecture)
       * [Logging Agent Architecture](https://github.com/rancher/opni/wiki/Logging-Agent-Architecture)
