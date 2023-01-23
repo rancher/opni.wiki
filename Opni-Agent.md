@@ -2,6 +2,10 @@
 
 The Opni Agent provides a secure channel for sending observability data to the central Opni cluster from a separate downstream cluster. The agent itself is only responsible for authenticating and connecting to the gateway, and loading plugins. Most of the actual agent-side logic is contained within plugins.
 
+## Agent Startup
+
+![](https://lucid.app/publicSegments/view/912a5452-8c07-4f09-a97f-72dac9c1c619/image.png)
+
 ## Bootstrap Process
 
 The bootstrap process runs once, the first time an agent is started. The ultimate goal of the bootstrap process is to generate a keyring, which is a set of secret keys and certificates. At the end of the bootstrap process, both the gateway and agent will be in possession of an identical keyring. This keyring is used for agent authentication in all subsequent connections to the gateway, and the bootstrap token is discarded.
