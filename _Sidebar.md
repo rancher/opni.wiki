@@ -9,6 +9,7 @@
         * [Alerting Endpoint Server](https://github.com/rancher/opni/wiki/Alerting-Endpoint-Server)
         * [Alerting Condition Server](https://github.com/rancher/opni/wiki/Alerting-Condition-Server)
         * [Alerting Ops Server](https://github.com/rancher/opni/wiki/Alerting-Ops-Server)
+        * [Alerting Routing Model](https://github.com/rancher/opni/wiki/Alerting-Routing-Model)
     * [Logging](https://github.com/rancher/opni/wiki/Logging)
       * [Logging Backend Architecture](https://github.com/rancher/opni/wiki/Logging-Backend-Architecture)
       * [Logging Agent Architecture](https://github.com/rancher/opni/wiki/Logging-Agent-Architecture)
