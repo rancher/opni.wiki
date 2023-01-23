@@ -24,14 +24,15 @@ The alerting ops server is used to:
 
 ### Description
 
-WIP
-
+Alerting Ops Server interacts with a cluster driver that handles the Alerting backend deployment based on the infrastructure available (k8s versus non-k8s).
 
 
 ### Responsibilities
 
-WIP
-
+- Propagate configuration and deployment updates to the Alerting Backend via a cluster driver
+- Query status of Alerting Backend
+- Reconcile opni user configurations to concrete Alerting backend configurations (e.g. AlertManager configurations)
+ 
 ### Corresponding UI element(s)
 
 - Alerting Tab / Main Page
@@ -45,17 +46,9 @@ Allows the User to configure & scale their Alerting Backend.
 
 ![Alerting backend](https://user-images.githubusercontent.com/56211853/214133779-b6afbd00-0114-4178-815f-67a7e6cb94d4.png)
 
-### Input and output interfaces
-
-WIP
-
 ### Restrictions & Limitations
 
-WIP
-
-### Performance Issues
-
-WIP
+- the cluster drivers the ops server implement are infrastructure specific, so testing is split across different drivers (e.g. integration -- local driver, e2e -- kubernetes-driver)
 
 ### Testplan
 
