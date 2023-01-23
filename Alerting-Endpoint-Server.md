@@ -4,11 +4,11 @@
 
 ## Summary: 
 
-The alerting endpoint server is used to store user specifications to create **notification endpoints** for use with all Alerting features.
+The alerting endpoint server is used to store user specifications to create **notification endpoints** for use with all other Alerting features.
 
 ## Table of contents
 * [Architecture](#Architecture)
-* [Component n](#Component-n)
+* [Endpoint CRUD ](#Endpoint-CRUD)
 * [Scale and performance](#Scale-and-performance)
 * [Security](#Security)
 * [High availability](#High-availability)
@@ -18,13 +18,13 @@ The alerting endpoint server is used to store user specifications to create **no
 WIP
 
 
-## Endpoint CRUD Dataflow
+## Endpoint CRUD 
 
 
 
 ### Description
 
-WIP
+Create, Read, Update and Delete endpoint configurations in the Opni Alerting Endpoint Server
 
 ### Diagram
 
@@ -32,29 +32,34 @@ WIP
 
 ### Responsibilities
 
-WIP
+- Persist endpoint user configurations
+- Validate input information
 
 ### Corresponding UI element(s)
 
 #### Description
 
-WIP
+- Alerting/Endpoints admin UI page
 
 #### Screenshots
 
-WIP
+
 
 ### Input and output interfaces
 
-WIP
+Accepts GRPC proto messages, converts them to OpniReceiver interfaces. 
+OpniReceiver interfaces **Must** construct to valid AlertManager receivers.
 
 ### Restrictions & Limitations
 
-WIP
+Converts to underlying AlertManager receiver structs, therefore:
+- to extend functionality (by writing methods on receiver structs), we must freeze the receiver code into pkg/alerting code
+  - !! ensure that the frozen code matches the AlertManager version used by the [AlertingBackend](https://github.com/rancher/opni/wiki/Alerting-Backend)
+- any endpoint configuration must convert to an always valid receiver struct
 
 ### Performance Issues
 
-WIP
+- (K,V) stores that maintain many/all revisions (like etcd) can lead to update performance issues
 
 ### Testplan
 
@@ -77,16 +82,10 @@ WIP
 WIP
 
 
-
-## Scale and performance: 
-
-A description of how the system will be scaled and the expected performance characteristics, including any performance metrics that will be used to measure success.
-
 ## Security: 
-A description of the security considerations for the system
 
-## High availability: 
-A description of how the system will be designed for high availability, including any redundancy or failover mechanisms that will be implemented.
+- Endpoint storage interface is wrapped in an Alerting Secret store interface, which allows backend processes to request unredacted information, and any read call defaults to redacted (such as from the UI)
+
 
 ## Testing: 
 A description of the test plan, including any manual testing and steps to reproduce
