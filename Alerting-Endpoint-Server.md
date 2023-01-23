@@ -26,7 +26,7 @@ WIP
 
 Create, Read, Update and Delete endpoint configurations in the Opni Alerting Endpoint Server
 
-### Diagram
+### Dataflow
 
 ![Alerting APIs Dataflow - Endpoints CRUD(2)](https://user-images.githubusercontent.com/56211853/214093923-adedcda7-e748-482e-ab48-f263e05c697d.png)
 
