@@ -71,7 +71,7 @@ E2E Testing
 Basic manual smoke tests should be completed.
 
 ## Logging cluster driver
-The Logging cluster driver the object that manages Logging specific implementation for interacting with Kubernetes objects required for logging.
+The Logging cluster driver is the object that manages Logging specific implementation for interacting with Kubernetes objects required for logging.
 
 ### Functions
 The cluster driver implements the following functions:
