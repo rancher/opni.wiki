@@ -61,10 +61,11 @@ The syncer server also accompanies each AlertManager instance, ensuring that upd
 
 ### Cluster Driver Dataflow
 
+WIP
 
 ### Responsibilities
 
-WIP
+- dynamically deploy & scale the Alerting backend based on APIs
 
 
 ### Restrictions & Limitations
