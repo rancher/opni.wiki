@@ -1,4 +1,4 @@
-![](https://lucid.app/publicSegments/view/6ac1a4ac-da4b-413e-a46d-43ebe1383378/image.png)
+![](https://lucid.app/publicSegments/view/4ee66676-6d38-4177-84e8-088037947715/image.png)
 
 # Gateway
 
