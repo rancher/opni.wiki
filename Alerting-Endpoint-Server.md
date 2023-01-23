@@ -1,6 +1,6 @@
 
 
-# Title:  Alerting Endpoint Server
+# Alerting Endpoint Server
 
 ## Summary: 
 
