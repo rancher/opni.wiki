@@ -25,7 +25,7 @@ WIP
 
 ### Diagram
 
-WIP
+Use Prometheus's [AlertManager visualization tool](https://prometheus.io/webtools/alerting/routing-tree-editor/) for interactive diagramming around Opni Alerting's routing model 
 
 
 ### Input and output interfaces
