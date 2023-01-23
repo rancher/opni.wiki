@@ -5,12 +5,11 @@ Welcome to the Opni wiki! This wiki is the home to design documents, developer g
 * All new documents are suggested to follow the [Opni design document template](https://github.com/rancher/opni/wiki/Design-Document-Template)
 
 ## Developer guidelines
-* TODO
-* All markdown documents must be linted using [vale](https://vale.sh)
-  * TODO add .vale.ini link
+* All markdown documents must be linted using [vale](https://vale.sh) with this [config file](https://github.com/rancher/opni/blob/main/.vale.ini)
+  * Upon installing vale on your machine, run `vale sync` in the same directory as [config file](https://github.com/rancher/opni/blob/main/.vale.ini) to download and install external configuration sources
+    * Opni uses the `Microsoft` and `proselint` style packages
 
-## Processes
-* TODO
+
 
 
 For documentation on what Opni is and how to use it, visit [Opni's website](http://opni.io).
