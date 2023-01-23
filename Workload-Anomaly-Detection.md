@@ -6,7 +6,7 @@ When it comes to Kubernetes cluster setups, log messages consist of valuable inf
 ## Table of contents
 * [Architecture](#Architecture)
 * [Opni Ingest Plugin](#Opni-Ingest-Plugin)
-* [Opni Preprocessing Plugin](#Opni-Preprocessing-Service)
+* [Opni Preprocessing Service](#Opni-Preprocessing-Service)
 * [Scale and performance](#Scale-and-performance)
 * [Security](#Security)
 * [High availability](#High-availability)
