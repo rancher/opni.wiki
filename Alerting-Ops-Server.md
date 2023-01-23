@@ -15,7 +15,9 @@ The alerting ops server is used to:
 * [Testing](#Testing)
 
 ## Architecture: 
-WIP
+
+
+![Alerting Ops Server Breakdown(1)](https://user-images.githubusercontent.com/56211853/214102431-63d1431d-2a1f-4c4d-9823-b80729698fe8.png)
 
 
 
@@ -24,9 +26,6 @@ WIP
 
 WIP
 
-### Diagram
-
-![Alerting Ops Server Breakdown(1)](https://user-images.githubusercontent.com/56211853/214102431-63d1431d-2a1f-4c4d-9823-b80729698fe8.png)
 
 
 
@@ -80,9 +79,9 @@ WIP
 
 ## Scale and performance: 
 
-In order to ensure the system performs at scale, we:
-- periodically run a user config sync, which checks if the user configurations have change in a manner that updates the loaded routing model
-- if they have changed, batch the changes into a request broadcast to all connected clients.
+In order to ensure the routing persistent data updates perform at scale, we:
+- periodically run a user config sync, which checks if the user configurations have changed in a manner that updates the loaded routing model
+- if they have changed in such a manner, batch the changes into a request broadcast to all connected clients.
 
  
 ## High availability: 
