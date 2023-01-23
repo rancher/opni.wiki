@@ -15,7 +15,6 @@ The Alerting trigger Server is meant to handle triggering and resolving AlertMan
 ## Architecture: 
 WIP
 
-
 ### Description
 
 WIP
@@ -25,24 +24,6 @@ WIP
 WIP
 
 ### Responsibilities
-
-WIP
-
-### Corresponding UI element(s)
-
-#### Description
-
-WIP
-
-#### Screenshots
-
-WIP
-
-### Input and output interfaces
-
-WIP
-
-### Restrictions & Limitations
 
 WIP
 
@@ -74,13 +55,12 @@ WIP
 
 ## Scale and performance: 
 
-A description of how the system will be scaled and the expected performance characteristics, including any performance metrics that will be used to measure success.
+- Proxies requests to the Alerting Backend, therefore scale and performance are tied to the [AlertingBackend](https://github.com/rancher/opni/wiki/Alerting-Backend)
 
-## Security: 
-A description of the security considerations for the system
 
 ## High availability: 
-A description of how the system will be designed for high availability, including any redundancy or failover mechanisms that will be implemented.
+
+Tied to Opni Gateway High Availability.
 
 ## Testing: 
 A description of the test plan, including any manual testing and steps to reproduce
