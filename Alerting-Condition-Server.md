@@ -38,19 +38,11 @@ WIP
 
 #### Description
 
-WIP
+- Alerting/Alarms page
 
 #### Screenshots
 
-WIP
-
-### Input and output interfaces
-
-WIP
-
-### Restrictions & Limitations
-
-WIP
+![Alerting Alarms](https://user-images.githubusercontent.com/56211853/214144612-5948431f-8890-4634-b8b7-ecbd98b66aa8.png)
 
 ### Performance Issues
 
@@ -99,11 +91,12 @@ WIP
 
 #### Description
 
-WIP
+- Alerting/Alarms admin UI page : state badge next to alarm name
 
 #### Screenshots
 
-WIP
+![Alerting Alarms State](https://user-images.githubusercontent.com/56211853/214145650-870bdba3-fbd9-443f-a39e-c3fe7b1b9f91.png)
+
 
 ### Input and output interfaces
 
