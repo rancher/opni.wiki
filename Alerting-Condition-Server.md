@@ -17,7 +17,8 @@ The alerting condition server also handles querying the state of the specificati
 
 ## Architecture: 
 
-WIP
+![Alerting Gateway](https://user-images.githubusercontent.com/56211853/214172888-6d241f33-864d-4270-846f-8c3574995f59.png)
+
 
 
 ### Description
