@@ -28,20 +28,22 @@ WIP
 
 
 
-
 ### Responsibilities
 
 WIP
 
 ### Corresponding UI element(s)
 
+- Alerting Tab / Main Page
+
 #### Description
 
-WIP
+Allows the User to configure & scale their Alerting Backend.
+
 
 #### Screenshots
 
-WIP
+![Alerting backend](https://user-images.githubusercontent.com/56211853/214133779-b6afbd00-0114-4178-815f-67a7e6cb94d4.png)
 
 ### Input and output interfaces
 
