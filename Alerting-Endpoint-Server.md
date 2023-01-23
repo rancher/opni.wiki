@@ -86,6 +86,13 @@ WIP
 
 - Endpoint storage interface is wrapped in an Alerting Secret store interface, which allows backend processes to request unredacted information, and any read call defaults to redacted (such as from the UI)
 
+## Scale and performance: 
+
+A description of how the system will be scaled and the expected performance characteristics, including any performance metrics that will be used to measure success.
+
+## High availability: 
+
+Tied to Gateway High Availability.
 
 ## Testing: 
 A description of the test plan, including any manual testing and steps to reproduce
