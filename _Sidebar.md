@@ -6,7 +6,7 @@
       * [Workload Log Anomaly Detection](https://github.com/rancher/opni/wiki/Workload-Anomaly-Detection)
     * [Alerting](https://github.com/rancher/opni/wiki/Alerting)
       * [Alerting Gateway Architecture](https://github.com/rancher/opni/wiki/Alerting-Gateway-Architecture)
-        * * [Alerting Backend](https://github.com/rancher/opni/wiki/Alerting-Backend)
+        * [Alerting Backend](https://github.com/rancher/opni/wiki/Alerting-Backend)
         * [Alerting Endpoint Server](https://github.com/rancher/opni/wiki/Alerting-Endpoint-Server)
         * [Alerting Condition Server](https://github.com/rancher/opni/wiki/Alerting-Condition-Server)
         * [Alerting Trigger Server](https://github.com/rancher/opni/wiki/Alerting-Trigger-Server)
