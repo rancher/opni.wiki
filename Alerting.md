@@ -8,7 +8,7 @@ Opni Alerting is a combination of an
   - Managing integrations with other Opni backends that hold observability data, called *Datasources*
   - Creating, reading, updating and deleting data to persist user configurations for:
     - Data used by the Alerting Plugin
-    - Data needed to persist User configurations
+    - Data needed to persist user configurations
 
 
 ## Alerting terminology
