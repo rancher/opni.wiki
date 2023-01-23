@@ -15,6 +15,7 @@ When it comes to Kubernetes cluster setups, log messages consist of valuable inf
 ![Workload Log Anomaly Detection Architecture](https://user-images.githubusercontent.com/8761010/213574354-28f2e262-3689-425f-a679-b873dc0f059d.jpeg)
 
 ## Opni Ingest Plugin
+
 ### Description
 Opensearch ingest plugin which does some processing of incoming log messages before sending it over to the Opni preprocessing service via Nats.
 ### Programming Languages
