@@ -54,7 +54,7 @@ WIP
 
 ### Performance Issues
 
-WIP
+- (K,V) stores that maintain many/all revisions (like etcd) can lead to update performance issues
 
 ### Testplan
 
@@ -115,7 +115,7 @@ WIP
 
 ### Performance Issues
 
-WIP
+- Status is evaluated on a per condition basis, but much of the information on the state queried by opni alerting is batched on all dependencies/ all active states of conditions in the [Alerting Backend](https://github.com/rancher/opni/wiki/Alerting-Backend)
 
 ### Testplan
 
@@ -140,8 +140,7 @@ WIP
 
 
 ## Scale and performance: 
-
-A description of how the system will be scaled and the expected performance characteristics, including any performance metrics that will be used to measure success.
+- Scale and performance concerns are delegated to the [Alerting Backend](https://github.com/rancher/opni/wiki/Alerting-Backend) and Datasources
 
 ## High availability: 
 
