@@ -24,6 +24,8 @@ WIP
 
 Create, Read, Update and Delete user configurations for data evaluations that should send alerts.
 
+The condition server accepts AlertCondition specs even if the Alerting Backend is not enabled, but does not run any evaluations from datasources until the Alerting Backend is installed.
+
 ### Dataflow
 
 ![Alerting APIs Dataflow - Conditions CRUD](https://user-images.githubusercontent.com/56211853/214098781-5d3ce023-ee75-4ff5-abad-d5ccc1521cda.png)
@@ -32,7 +34,7 @@ Create, Read, Update and Delete user configurations for data evaluations that sh
 
 ### Responsibilities
 
-WIP
+Create, Read, Update, Delete Alerting Condition specs from user inputs. If Alerting backend is installed, create dependencies needed to evaluate conditions.
 
 ### Corresponding UI element(s)
 
