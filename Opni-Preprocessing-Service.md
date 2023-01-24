@@ -1,15 +1,17 @@
 ## Opni Preprocessing Service
 ### Description
-The Opni preprocessing service receives log messages from ingest plugin via Nats. It proceeds to masks the log messages following regex patterns and depending on the log type will send the message to the workload DRAIN service if it is a specified workload log that the user added to the watchlist. If the log is either a control-plane, Rancher or Longhorn log, then that log message will be sent to the pre-trained DRAIN service.
+This service preprocesses log documents and routes them to corresponding Nats subjects.
 ### Programming Languages
 * Python
 ### Diagram
 ![Opni Preprocessing Service (1)](https://user-images.githubusercontent.com/8761010/214207850-1920c712-2420-45f9-a34b-54cd930c9eaa.jpeg)
 
 ### Responsibilities
-* Mask log messages following regex patterns. 
-* Identify workload log messages the user specified through the workloads watchlist, mask those log messages and then send messages to the workload DRAIN service through Nats.
-* Mask all control-plane, Rancher and Longhorn log messages and send to the pretrained DRAIN service.
+* Preprocess log messages by mask words with pre-defined tokens. Fore example, `https://rancher.com` -> `<URL>`
+* Route log messages 
+    * Workload logs. Identified by workloads watchlist. Send to Nats subject `preprocessed_logs_workload`.
+    * control-plane, Rancher and Longhorn logs. Send to Nats subject `preprocessed_logs_pretrained_model`.
+
 ### Input and Output interfaces
 
 #### Input
@@ -27,7 +29,7 @@ The Opni preprocessing service receives log messages from ingest plugin via Nats
 
 
 ### Restrictions/limitations
-* Processes documents one by one and sends them over to Nats subject.
+
 ### Performance issues
 ### Test plan
   * Unit tests
