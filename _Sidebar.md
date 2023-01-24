@@ -4,7 +4,7 @@
   * Backends
     * [AIOps](https://github.com/rancher/opni/wiki/AIOps)
       * [Pre-trained Models](https://github.com/rancher/opni/wiki/Pretrained-Models-Log-Anomaly-Detection)
-      * [Workload Log Anomaly Detection](https://github.com/rancher/opni/wiki/Workload-Anomaly-Detection)
+      * [Workload Log Anomaly Detection](https://github.com/rancher/opni/wiki/Workload-Log-Anomaly-Detection)
     * [Alerting](https://github.com/rancher/opni/wiki/Alerting)
       * [Alerting Gateway Architecture](https://github.com/rancher/opni/wiki/Alerting-Gateway-Architecture)
         * [Alerting Backend](https://github.com/rancher/opni/wiki/Alerting-Backend)
