@@ -6,17 +6,17 @@ Opni ingest pipeline normalizes any log messages coming to the central Opni clus
 ### Diagram
     [to do]
 ### Responsibilities
-    - the logging processor
-        * Normalize fields that contain log messages to a fixed field `log`.
-        * Normalize time or timestamp fields to a fixed field `time`.
-        * Assign random ID to each document.
-    - the AIOps processor
-        * Normalize a few key fields utilized by AIOps services. 
-            * log_type: workload/controlplane/rancher/longhorn
-            * kubernetes_component
-            * pod_name
-            * namespace_name 
-        * Push document to Nats.
+- the logging processor
+    * Normalize fields that contain log messages to a fixed field `log`.
+    * Normalize time or timestamp fields to a fixed field `time`.
+    * Assign random ID to each document.
+- the AIOps processor
+    * Normalize a few key fields utilized by AIOps services. 
+        * log_type: workload/controlplane/rancher/longhorn
+        * kubernetes_component
+        * pod_name
+        * namespace_name 
+    * Push document to Nats.
 ### Input and output interfaces
 
 #### Input
@@ -36,6 +36,11 @@ Opni ingest pipeline normalizes any log messages coming to the central Opni clus
 ### Performance issues
 * (Known issue) Performance issue -- processing speed too slow -- caused by the random ID assignment.
 ### Test plan
-
-  * Manual testing
-    * Using the Boutique microservice, scale up deployments to generate high count of log messages and observe how the plugin handles the high volume of log messages.
+- Unit Test
+    Covered in the codebase, but more unit-test cases needed. Unit-test is triggered automatically every time the plugin binary is built.
+- Manual Local Test
+    Dev and test locally following the docs here: https://github.com/tybalex/opni-ingest-plugin/tree/main/AIOps-OpniPreProcessor#usage
+- Integration Test
+    Follow the docs to manually build the project and install in testing environment.
+- E2e Test
+    Covered by the GitHub workflow: https://github.com/tybalex/opni-ingest-plugin/tree/main/.github/workflows
