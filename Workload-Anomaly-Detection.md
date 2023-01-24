@@ -45,7 +45,7 @@ When it comes to Kubernetes cluster setups, log messages consist of valuable inf
 [Opni CPU Inferencing Service](https://github.com/rancher/opni/wiki/Opni-CPU-Inferencing-Service)
 
 ## Opni Opensearch Update Service
-[Opni Opensearch Updating Service]
+[Opni Opensearch Updating Service](https://github.com/rancher/opni/wiki/Opni-Opensearch-Updating-Service)
 ## Scale and performance: 
 A description of how the system will be scaled and the expected performance characteristics, including any performance metrics that will be used to measure success.
 
