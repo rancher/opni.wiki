@@ -7,8 +7,8 @@ This service preprocesses log documents and routes them to corresponding Nats su
 ![Opni Preprocessing Service (1)](https://user-images.githubusercontent.com/8761010/214207850-1920c712-2420-45f9-a34b-54cd930c9eaa.jpeg)
 
 ### Responsibilities
-* Preprocess log messages by mask words with pre-defined tokens. Fore example, `https://rancher.com` -> `<URL>`
-* Route log messages 
+* Preprocess log messages -- by mask words with pre-defined tokens. Fore example, `https://rancher.com` -> `<URL>`
+* Route log messages. 
     * Workload logs. Identified by workloads watchlist. Send to Nats subject `preprocessed_logs_workload`.
     * control-plane, Rancher and Longhorn logs. Send to Nats subject `preprocessed_logs_pretrained_model`.
 
