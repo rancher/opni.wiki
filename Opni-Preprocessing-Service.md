@@ -4,7 +4,8 @@ The Opni preprocessing service receives log messages from ingest plugin via Nats
 ### Programming Languages
 * Python
 ### Diagram
-    [to do]
+![image](https://user-images.githubusercontent.com/8761010/214207300-c57d6cd3-343a-4a66-828b-8589cdc46925.png)
+
 ### Responsibilities
 * Mask log messages following regex patterns. 
 * Identify workload log messages the user specified through the workloads watchlist and forward messages to the workload DRAIN service through Nats.
