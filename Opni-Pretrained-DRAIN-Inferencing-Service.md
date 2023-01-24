@@ -1,13 +1,13 @@
 ## Opni Pretrained DRAIN Service
 ### Description
-This service serves as a cache for control-plane, Rancher and Longhorn log messages. It is based on the DRAIN3 log templatization algorithm. If a log message comes to this service and it is not currently a part of the cache, it will be sent to the Deep Learning service to be inferred on. Once the anomaly level of the log has been determined, the inferencing service will send back this log to the DRAIN workload service and the log message with the corresponding anomaly level will be added to the cache. The result will then be sent to the Opensearch Updating Service 
+This service serves as a cache for control-plane, Rancher and Longhorn log messages. It is based on the DRAIN3 log templatization algorithm. If a log message comes to this service and it is not currently a part of the pre-trained model's cache, it will be sent to the Deep Learning service to be inferred on. Once the anomaly level of the log has been determined, the inferencing service will send back this log to the DRAIN workload service and the log message with the corresponding anomaly level will be added to a secondary cache. The result will then be sent to the Opensearch Updating Service 
 ### Programming Languages
 * Python
 ### Diagram
     [to do]
 ### Responsibilities
 * Create log templates for any log messages that are not part of the pretrained model's cache.
-* Serve as a caching mechanism with the log template and anomaly level which is determined via the Deep Learning model.
+* Serve as a caching mechanism with the log template and anomaly level which is determined via the pre-trained Deep Learning model.
 * Persist cache into S3 every hour if cache has been modified in any way for additional control-plane, Rancher or Longhorn logs.
 * Send log message insights including log template and anomaly level to the Opensearch Updating Service.
 ### Input and output interfaces
