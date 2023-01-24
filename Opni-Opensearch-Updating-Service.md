@@ -21,7 +21,7 @@ This service will update Opensearch with inferred logs and log templates.
 | templates | Opensearch index | The templates index is updated for each log template and the most commonly occurring log message for that template. |
 
 ### Restrictions/limitations
-* Processes documents one by one and sends them over to Nats subject.
+
 ### Performance issues
 * Sometimes documents will not be able to be 
 ### Test plan
