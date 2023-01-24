@@ -54,6 +54,7 @@ A description of the security considerations for the system
 
 ## High availability: 
 A description of how the system will be designed for high availability, including any redundancy or failover mechanisms that will be implemented.
+Currently, the ingest plugin, preprocessing service, CPU Inferencing Service, and Opensearch Updating service are all designed in a manner where pods can be scaled up. The workload DRAIN service however does not support a proper HA setup because it keeps track of a local workload DRAIN cache so scaling up the pods will lead to several DRAIN caches being kept. 
 
 ## Testing: 
 A description of the test plan, including any manual testing and steps to reproduce
