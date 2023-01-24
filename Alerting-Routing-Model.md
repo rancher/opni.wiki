@@ -1785,20 +1785,17 @@ templates: []
 </details>
 
 
-### Optimizations
+## Scale and performance
 
 - Group by as many labels as we can at the entrypoint, since CPU & memory footprint are determined by the cardinality of incoming labels
 - Reduce cardinality of labels by using labels matchers of the form `<namespace>!=""` and `<namespace>=id` instead of `namespace=<key>`, `id=<id>` to further reduce cardinality
 - In the metrics subtree, we require to add `group_by["..."]` since we do not construct the optimizations on the embedded tree
+- Opni-Alerting API scalability is very faintly contingent on building the smallest possible configuration files -- however, size of configuration file doesn't affect the scalability of the runtime performance of AlertManager
 
 ### Diagram
 
 Use Prometheus's [AlertManager visualization tool](https://prometheus.io/webtools/alerting/routing-tree-editor/) for interactive diagramming around Opni Alerting's routing model 
 
-
-### Input and output interfaces
-
-(WIP) See godoc pkg/alerting/drivers/routing
 
 ### Restrictions & Limitations
 
@@ -1810,30 +1807,19 @@ TBD
 
 ### Testplan
 
-WIP
+Unit tests.
 
 #### Unit tests
 
 Only unit tests apply to the routing model.
 
-WIP
+See `pkg/alerting/drivers/routing` suite for comprehensive tests on the interface.
 
-#### Manual testing
-
-WIP
-
-
-
-## Scale and performance: 
-
-A description of how the system will be scaled and the expected performance characteristics, including any performance metrics that will be used to measure success.
 
 ## Security: 
 - Security is handled by Alerting Endpoints server redacting information when requested.
 
-## High availability: 
-
-WIP
 
 ## Testing: 
-A description of the test plan, including any manual testing and steps to reproduce
+
+See unit tests.
