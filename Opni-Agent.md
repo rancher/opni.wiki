@@ -1,6 +1,7 @@
+
 # Agent
 
-The Opni Agent provides a secure channel for sending observability data to the central Opni cluster from a separate downstream cluster. The agent itself is only responsible for authenticating and connecting to the gateway, and loading plugins. Most of the actual agent-side logic is contained within plugins.
+The Opni agent provides a secure channel for sending observability data from a downstream cluster to the central Opni cluster. The agent handles the responsibility of authenticating and connecting to the gateway, and loading plugins, wherein the majority of agent-side logic resides.
 
 ## Agent Startup
 
@@ -10,29 +11,30 @@ The Opni Agent provides a secure channel for sending observability data to the c
 
 ![](https://lucid.app/publicSegments/view/a7f6a446-66bd-4f8e-a2be-1c735367ad8b/image.png)
 
-The bootstrap process runs once, the first time an agent is started. The ultimate goal of the bootstrap process is to generate a keyring, which is a set of secret keys and certificates. At the end of the bootstrap process, both the gateway and agent will be in possession of an identical keyring. This keyring is used for agent authentication in all subsequent connections to the gateway, and the bootstrap token is discarded.
+The bootstrap process runs once, when an agent starts for the first time. The main goal is to generate a keyring, a set of secret keys and certificates. By the end of the bootstrap process, both the gateway and agent will have an identical keyring. From now on, the agent will use this keyring to authenticate to the gateway, and it will discard the bootstrap token.
 
-To bootstrap successfully, an agent needs:
+To run the bootstrap process, the agent must have:
 
-- A valid bootstrap token, generated from the Gateway Management API
-- A configured trust strategy. PKP (public key pinning) is most common, and requires a certificate fingerprint from the gateway. This can be obtained from the Opni CLI with the command `opni certs info` or `opni certs pin`.
+- A valid bootstrap token, which an administrator generates from the Gateway Management API
+- A configured trust strategy, with PKP (public key pinning) being the most common. To use PKP, you need to obtain a certificate fingerprint from the gateway. You can do this by running the command `opni certs info` or `opni certs pin` on the Opni CLI.
 
-Once the bootstrap process is complete, the agent can now use its keyring to authenticate to protected APIs.
+After the bootstrap process is complete, the agent can now use its keyring to authenticate to protected APIs.
 
 ## Plugin Sync
 
 ![](https://lucid.app/publicSegments/view/0d83f00e-17dd-4aa9-be26-44280fd6841c/image.png)
 
-The first thing the agent will do after bootstrapping is sync its plugin binaries with the gateway. There is a strict requirement that the plugins loaded on the agent must be an exact byte-for-byte match to the ones currently loaded on the gateway. Plugins can operate in either "Gateway Mode" or "Agent Mode", which will determine, among other things, the set of plugin APIs it serves.
+The first thing the agent will do after bootstrapping is sync its plugin binaries with the gateway. There is a strict requirement that the plugins loaded on the agent must be an exact byte-for-byte match to the ones currently loaded on the gateway. Plugins can operate in either "gateway mode" or "agent mode" which will decide, among other things, the set of plugin APIs it serves.
 
-To sync plugins, the agent connects to the a service on the gateway's public gRPC server, authenticates using its keyring, and shares its plugin manifest (a list of each plugin and its associated metadata, including a checksum of the binary). The gateway compares its own manifest with the agent's and sends updated plugins or binary patches as needed to ensure the agent's plugins match. The gateway's manifest is also used to ensure plugins are valid before loading.
+To sync plugins, the agent connects to the a service on the gateway's public gRPC server, authenticates using its keyring, and shares its plugin manifest. The plugin manifest is a list of each plugin and its associated metadata, including a checksum of the binary. The gateway compares its own manifest with the agent's and sends updated plugins or binary patches as needed. The gateway's manifest is also used to validate plugins before loading.
 
 ## Plugin Loading
 
 ![](https://lucid.app/publicSegments/view/c5f1b6be-5128-4a75-ae29-0a28b657fbd3/image.png)
 
-Once plugins are synchronized, they will be validated against the latest plugin manifest and loaded using the agent's plugin loader. The APIs served by each plugin will be connected to the agent through the go-plugin system.
+The agent synchronizes its plugins with the Gateway, then validates them using the latest plugin manifest and loads them using the agent's plugin loader. The APIs served by each plugin will connect to the agent through the go-plugin system.
+
 
 ## Stream Connection
 
-Once plugins are loaded, the final step to start the agent is to establish an authenticated bidirectional stream to the gateway, over which all subsequent communications will take place.
+After loading the plugins, the final step for the agent to start is to establish an authenticated bidirectional stream to the Gateway. All subsequent communications will occur over this stream.
