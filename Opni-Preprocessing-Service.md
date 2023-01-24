@@ -4,7 +4,7 @@ The Opni preprocessing service receives log messages from ingest plugin via Nats
 ### Programming Languages
 * Python
 ### Diagram
-![Opni Preprocessing Service](https://user-images.githubusercontent.com/8761010/214207505-0f61be2f-b42b-4250-8ae2-e62a05346b1c.jpeg)
+![Opni Preprocessing Service (1)](https://user-images.githubusercontent.com/8761010/214207850-1920c712-2420-45f9-a34b-54cd930c9eaa.jpeg)
 
 ### Responsibilities
 * Mask log messages following regex patterns. 
