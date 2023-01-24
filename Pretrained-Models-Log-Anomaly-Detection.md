@@ -27,7 +27,7 @@ Opni log anomaly detection comes with three specialized pretrained Deep Learning
 [Opni Preprocessing Service](https://github.com/rancher/opni/wiki/Opni-Preprocessing-Service)
 
 ## Opni Pretrained DRAIN Service
-[Opni Workload DRAIN Service](https://github.com/rancher/opni/wiki/Opni-Workload-DRAIN-Service)
+[Opni Pretrained DRAIN Service](https://github.com/rancher/opni/wiki/Opni-Pretrained-DRAIN-Inferencing-Service)
 
 ## Opni Pretrained Inferencing Service
 [Opni Pretrained Model Inferencing Service](https://github.com/rancher/opni/wiki/Opni-Pretrained-Model-Inferencing-Service)
