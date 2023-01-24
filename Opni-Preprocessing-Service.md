@@ -1,6 +1,6 @@
 ## Opni Preprocessing Service
 ### Description
-The Opni preprocessing service receives log messages from ingest plugin via Nats. It proceeds to masks the log messages following regex patterns and depending on the log type will send the message to the workload DRAIN service.
+The Opni preprocessing service receives log messages from ingest plugin via Nats. It proceeds to masks the log messages following regex patterns and depending on the log type will send the message to the workload DRAIN service if it is a specified workload log that the user added to the watchlist. If the log is either a control-plane, Rancher or Longhorn log, then that log message will be sent to the pre-trained DRAIN service.
 ### Programming Languages
 * Python
 ### Diagram
@@ -8,6 +8,7 @@ The Opni preprocessing service receives log messages from ingest plugin via Nats
 ### Responsibilities
 * Mask log messages following regex patterns. 
 * Identify workload log messages the user specified through the workloads watchlist and forward messages to the workload DRAIN service through Nats.
+* Mask all control-plane, Rancher and Longhorn log messages and send to the pretrained DRAIN service.
 ### Input and Output interfaces
 
 #### Input
@@ -18,9 +19,10 @@ The Opni preprocessing service receives log messages from ingest plugin via Nats
 | model-training-parameters | Opensearch index | On startup of service, the preprocessing service will query the Opensearch index model-training-parameters in order to get the last set of workloads from which logs were obtained to train a Deep Learning model.
 
 #### Output
-| Component                     | Type          | Description             
-|-------------------------------|---------------|-------------
-| preprocessed_logs_workload  | Nats subject  | Once workload logs have been masked, they are published to the preprocessed_logs_workload Nats subject.         
+| Component                          | Type         | Description                                                                                                                                |
+|------------------------------------|--------------|--------------------------------------------------------------------------------------------------------------------------------------------|
+| preprocessed_logs_workload         | Nats subject | Once workload logs have been masked, they are published to the preprocessed_logs_workload Nats subject.                                    |
+| preprocessed_logs_pretrained_model | Nats subject | Once control-plane, Rancher and Longhorn logs have been masked, they are published to the preprocessed_logs_pretrained_model Nats subject. |  
 
 
 ### Restrictions/limitations
