@@ -1,6 +1,6 @@
 ## Opni Pretrained Model Inferencing Service
 ### Description
-The Opni Pretrained Model Inferencing service will create a separate pod for each of the pretrained models that are chosen to be deployed into Opni. Each of these pods will run their own specified pre-trained Deep Learning model.
+The Opni Pretrained Model Inferencing service will create a separate pod for each of the pretrained models that are chosen to be deployed into Opni. There are three pre-trained models trained on control-plane, Rancher and Longhorn logs. Each model runs on a separate pod so they are independent of one another.
 ### Programming Languages
 * Python
 ### Diagram
@@ -17,6 +17,9 @@ The Opni Pretrained Model Inferencing service will create a separate pod for eac
 | opnilog_longhorn_logs | Nats subject | If the pod is running inferencing for Longhorn logs, it will subscribe to the `opnilog_longhorn_logs` Nats subject to receive Longhorn logs.                 |
 
 #### Output
+| Component                        | Type         | Description                                                                                                                                                                                                                                                |
+|----------------------------------|--------------|------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| model_inferenced_pretrained_logs | Nats subject | For any of the pre-trained models, once the model has finished inferring on the log messages, it will send those logs and the predicted anomaly level back to the pre-trained DRAIN service through the `model_inferenced_pretrained_logs` Nats subject.   |
 
 ### Restrictions/limitations
 ### Performance issues
