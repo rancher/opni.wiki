@@ -51,9 +51,9 @@ In more detail, when the alerting plugin initializes it must:
 2. Wrap the cluster driver in an API (OpsServer)
 3. Acquire the storage api clients
 4. Setup datasources:
-  4.1. Acquire gateway internal streams, and setup persistent streams to watch the data streamed
-  4.2. Acquire metrics ops backend client, and scrape the status api and send it to a persistent stream
-  4.3. Acquire metrics admin client, to CRUD cortex rule objects
+* 4.1. Acquire gateway internal streams, and setup persistent streams to watch the data streamed
+* 4.2. Acquire metrics ops backend client, and scrape the status api and send it to a persistent stream
+* 4.3. Acquire metrics admin client, to CRUD cortex rule objects
 5. Reindex (re-apply) user configurations, if the external datasource dependencies aren't loaded. For details on how external datasource dependencies are loaded see [Datasource Implementations](#Datasource-Implementations)
 
 ## Components
@@ -132,7 +132,7 @@ For details on the `Internal Routing CRUD API Dataflow` see the [Internal Routin
 
 --->
 
-## Datasources
+## Datasource Implementations
 
 There are currently 2 datasources for Opni Alerting
 - Internal : system critical information exposed by the gateway
