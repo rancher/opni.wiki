@@ -4,7 +4,8 @@ Opni ingest pipeline normalizes any log messages coming to the central Opni clus
 ### Programming Languages
 * Java
 ### Diagram
-    [to do]
+![Log Anomaly Detection - Ingest pipeline](https://user-images.githubusercontent.com/4568163/214441274-8bddafa0-adda-46fd-8d0d-5faeaf3ed9b5.png)
+
 ### Responsibilities
 - the logging processor
     * Normalize fields that contain log messages to a fixed field `log`.
