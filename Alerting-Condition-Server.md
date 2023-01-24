@@ -88,7 +88,7 @@ An invalidated state means that the specification can no longer be reliably eval
 
 ### Responsibilities
 
-WIP
+Delegate API calls to management server, external dependencies & alerting cluster, in order to determine the state that best matches the condition.
 
 ### Corresponding UI element(s)
 
