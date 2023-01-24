@@ -12,9 +12,6 @@ The goal of log anomaly detection is to apply machine-learning technologies to s
 ## Architecture Diagram
 ![Log Anomaly Detection](https://user-images.githubusercontent.com/4568163/213581739-9e26fbdd-cee2-4e9a-bc79-f536b7918c80.png)
 
-### Components
-TODO
-
 ## Key Technologies
 This section will walk through a few key technologies that Opni Log Anomaly Detection based on.
 
