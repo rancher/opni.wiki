@@ -27,7 +27,7 @@ Create, Read, Update and Delete user configurations for data evaluations that sh
 
 The condition server accepts AlertCondition specs even if the Alerting Backend is not enabled, but does not run any evaluations from datasources until the Alerting Backend is installed.
 
-### Dataflow
+### Condition CRUD
 
 ![Alerting APIs Dataflow - Conditions CRUD](https://user-images.githubusercontent.com/56211853/214098781-5d3ce023-ee75-4ff5-abad-d5ccc1521cda.png)
 
