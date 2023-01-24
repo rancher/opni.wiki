@@ -41,7 +41,7 @@ When it comes to Kubernetes cluster setups, log messages consist of valuable inf
 ## Opni GPU Controller Service
 [Opni GPU Controller Service](https://github.com/rancher/opni/wiki/Opni-GPU-Controller-Service)
 
-## Opni CPU Inferencing Service
+## Opni CPU Inference Service
 [Opni CPU Inferencing Service](https://github.com/rancher/opni/wiki/Opni-CPU-Inferencing-Service)
 
 ## Opni Opensearch Update Service
