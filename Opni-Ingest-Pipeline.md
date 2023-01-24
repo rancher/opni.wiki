@@ -37,10 +37,10 @@ Opni ingest pipeline normalizes any log messages coming to the central Opni clus
 * (Known issue) Performance issue -- processing speed too slow -- caused by the random ID assignment.
 ### Test plan
 - Unit Test
-    Covered in the codebase, but more unit-test cases needed. Unit-test is triggered automatically every time the plugin binary is built.
+    * Covered in the codebase, but more unit-test cases needed. Unit-test is triggered automatically every time the plugin binary is built.
 - Manual Local Test
-    Dev and test locally following the docs here: https://github.com/tybalex/opni-ingest-plugin/tree/main/AIOps-OpniPreProcessor#usage
+    * Dev and test locally following the docs here: https://github.com/tybalex/opni-ingest-plugin/tree/main/AIOps-OpniPreProcessor#usage
 - Integration Test
-    Follow the docs to manually build the project and install in testing environment.
+    * Follow the docs to manually build the project and install in testing environment.
 - E2e Test
-    Covered by the GitHub workflow: https://github.com/tybalex/opni-ingest-plugin/tree/main/.github/workflows
+    * Covered by the GitHub workflow: https://github.com/tybalex/opni-ingest-plugin/tree/main/.github/workflows
