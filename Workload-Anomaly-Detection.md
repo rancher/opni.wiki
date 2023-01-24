@@ -42,70 +42,10 @@ When it comes to Kubernetes cluster setups, log messages consist of valuable inf
 [Opni GPU Controller Service](https://github.com/rancher/opni/wiki/Opni-GPU-Controller-Service)
 
 ## Opni CPU Inferencing Service
-### Description
-The Opni CPU Inferencing Service will infer on logs using just a CPU if the user has removed the GPU from their cluster.
-### Programming Languages
-* Python
-### Diagram
-    [to do]
-### Responsibilities
-* Inference on logs using a CPU
-* Send over inferred logs to the workload DRAIN service to be put in the cache. 
-### Input and output interfaces
-#### Input
-| Component             | Type         | Description                                                                                                                                                     |
-|-----------------------|--------------|-----------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| model_update          | Nats subject | When a new Deep Learning model has been trained and is ready for inferencing, the CPU inferencing service will receive a message to download the latest model.. |
-| opnilog_workload_logs | Nats subject | The CPU inferencing service is subscribed to the `opnilog_workload_logs` to receive the logs that need to be inferred on.                                       |
-
-#### Output
-| Component                      | Type                       | Description                                                                                                                                                                                                                             |
-|--------------------------------|----------------------------|-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| gpu_service_inference          | Nats request/reply subject | When the CPU service receives logs that need to be inferred on, it will submit a request to the training controller service through this Nats subject to determine if the GPU controller can be used.                                   |
-| model_inferenced_workload_logs | Nats subject               | Once the CPU inferencing service has inferred on the logs that were a part of the payload, it will publish the results back to the `model_inferenced_workload_logs` Nats subject which is to be received by the workload DRAIN service. |
-
-### Restrictions/limitations
-### Performance issues
-* CPU inferencing is not as fast as GPU inferencing.
-### Test plan
-  * Unit tests
-  * Integration tests
-  * e2e tests
-  * Manual testing
+[Opni CPU Inferencing Service](https://github.com/rancher/opni/wiki/Opni-CPU-Inferencing-Service)
 
 ## Opni Opensearch Update Service
-### Description
-This service will update Opensearch with inferred logs and log templates. 
-### Programming Languages
-* Python
-### Diagram
-    [to do]
-### Responsibilities
-* Updates Opensearch index "logs" with insights for each log message with anomaly level and log template matched.
-* Updates Opensearch index "templates" with information such as the log template and example of a log message that matches that template.
-### Input and output interfaces
-#### Input
-| Component       | Type         | Description                                                                                                                                                                         |
-|-----------------|--------------|-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| inferenced_logs | Nats subject | The Opensearch Updating service receives the updated logs with their respective anomaly levels through the `inferenced_logs` Nats subject.                                          |
-| templates_index | Nats subject | The Opensearch Updating service receives the updated templates in addition to the most commonly occurring log message for each template through the `templates_index` Nats subject. |
-
-#### Output
-| Component | Type             | Description                                                                                                         |
-|-----------|------------------|---------------------------------------------------------------------------------------------------------------------|
-| logs      | Opensearch index | The logs index is updated for each log message based on the anomaly level and template matched.                     |
-| templates | Opensearch index | The templates index is updated for each log template and the most commonly occurring log message for that template. |
-
-### Restrictions/limitations
-* Processes documents one by one and sends them over to Nats subject.
-### Performance issues
-* Sometimes documents will not be able to be 
-### Test plan
-  * Unit tests
-  * Integration tests
-  * e2e tests
-  * Manual testing
-
+[Opni Opensearch Updating Service]
 ## Scale and performance: 
 A description of how the system will be scaled and the expected performance characteristics, including any performance metrics that will be used to measure success.
 
