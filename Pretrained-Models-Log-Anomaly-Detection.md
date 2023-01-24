@@ -16,7 +16,8 @@ Opni log anomaly detection comes with three specialized pretrained Deep Learning
 * [Testing](#Testing)
 
 ## Architecture: 
-![Workload Log Anomaly Detection Architecture](https://user-images.githubusercontent.com/8761010/213574354-28f2e262-3689-425f-a679-b873dc0f059d.jpeg)
+![Pretrained Log Anomaly Detection Diagram](https://user-images.githubusercontent.com/8761010/214386748-16c3f49d-82b1-49d4-af68-f5afc1c5e22f.jpeg)
+
 
 
 
