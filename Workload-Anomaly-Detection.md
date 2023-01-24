@@ -223,26 +223,6 @@ Manages the GPU within the cluster. If a training job is submitted, utilize the 
 * Inference on workload logs with a Deep Learning model using a GPU.
 * Send over inferred log messages to workload DRAIN service to be put into cache.
 ### Input and output interfaces
-### Restrictions/limitations
-* Requires an NVIDIA GPU configured on the cluster.
-### Performance issues
-### Test plan
-  * Unit tests
-  * Integration tests
-  * e2e tests
-  * Manual testing
-
-## Opni CPU Inferencing Service
-### Description
-Opensearch ingest plugin which does some processing of incoming log messages before sending it over to the Opni preprocessing service via Nats.
-### Programming Languages
-* Python
-### Diagram
-    [to do]
-### Responsibilities
-* Inference on logs using a CPU
-* Send over inferred logs to the workload DRAIN service to be put in the cache. 
-### Input and output interfaces
 #### Input
 | Component                      | Type                       | Description                                                                                                                                                                    |
 |--------------------------------|----------------------------|--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
@@ -258,6 +238,37 @@ Opensearch ingest plugin which does some processing of incoming log messages bef
 | gpu_trainingjob_status         | Nats subject               | When a new Deep Learning model has been trained, the GPU controller service publishes "JobEnd" to this Nats subject                                                                     |
 | gpu_service_running            | Nats request/reply subject | The GPU controller receives a request through the gpu_service_running Nats subject and it will reply that it is running.                                                                |
 | model_inferenced_workload_logs | Nats subject               | After inferencing on the logs it receives, the GPU inferencing service publishes to the model_inferenced_workload_logs Nats subject which will be read by the workload DRAIN service. |
+### Restrictions/limitations
+* Requires an NVIDIA GPU configured on the cluster.
+### Performance issues
+### Test plan
+  * Unit tests
+  * Integration tests
+  * e2e tests
+  * Manual testing
+
+## Opni CPU Inferencing Service
+### Description
+The Opni CPU Inferencing Service will infer on logs using just a CPU if the user has removed the GPU from their cluster.
+### Programming Languages
+* Python
+### Diagram
+    [to do]
+### Responsibilities
+* Inference on logs using a CPU
+* Send over inferred logs to the workload DRAIN service to be put in the cache. 
+### Input and output interfaces
+#### Input
+| Component             | Type         | Description                                                                                                                                                     |
+|-----------------------|--------------|-----------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| model_update          | Nats subject | When a new Deep Learning model has been trained and is ready for inferencing, the CPU inferencing service will receive a message to download the latest model.. |
+| opnilog_workload_logs | Nats subject | The CPU inferencing service is subscribed to the `opnilog_workload_logs` to receive the logs that need to be inferred on.                                       |
+
+#### Output
+| Component                      | Type                       | Description                                                                                                                                                                                                                             |
+|--------------------------------|----------------------------|-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| gpu_service_inference          | Nats request/reply subject | When the CPU service receives logs that need to be inferred on, it will submit a request to the training controller service through this Nats subject to determine if the GPU controller can be used.                                   |
+| model_inferenced_workload_logs | Nats subject               | Once the CPU inferencing service has inferred on the logs that were a part of the payload, it will publish the results back to the `model_inferenced_workload_logs` Nats subject which is to be received by the workload DRAIN service. |
 
 ### Restrictions/limitations
 ### Performance issues
@@ -280,6 +291,16 @@ This service will update Opensearch with inferred logs and log templates.
 * Updates Opensearch index "templates" with information such as the log template and example of a log message that matches that template.
 ### Input and output interfaces
 #### Input
+| Component       | Type         | Description                                                                                                                                                                         |
+|-----------------|--------------|-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| inferenced_logs | Nats subject | The Opensearch Updating service receives the updated logs with their respective anomaly levels through the `inferenced_logs` Nats subject.                                          |
+| templates_index | Nats subject | The Opensearch Updating service receives the updated templates in addition to the most commonly occurring log message for each template through the `templates_index` Nats subject. |
+
+#### Output
+| Component | Type             | Description                                                                                                         |
+|-----------|------------------|---------------------------------------------------------------------------------------------------------------------|
+| logs      | Opensearch index | The logs index is updated for each log message based on the anomaly level and template matched.                     |
+| templates | Opensearch index | The templates index is updated for each log template and the most commonly occurring log message for that template. |
 
 ### Restrictions/limitations
 * Processes documents one by one and sends them over to Nats subject.
