@@ -5,14 +5,7 @@ When it comes to Kubernetes cluster setups, log messages consist of valuable inf
 
 ## Table of contents
 * [Architecture](#Architecture)
-* [Opni Ingest Plugin](#Opni-Ingest-Plugin)
-* [Opni Preprocessing Service](#Opni-Preprocessing-Service)
-* [Opni Workload DRAIN Service](#Opni-Workload-Drain-Service)
-* [Opni AIOps Gateway](#Opni-AIOps-Gateway)
-* [Opni Training Controller Service](#Opni-Training-Controller-Service)
-* [Opni GPU Controller Service](#Opni-GPU-Controller-Service)
-* [Opni CPU Inference Service](#Opni-CPU-Inference-Service)
-* [Opni Opensearch Update Service](#Opni-Opensearch-Update-Service)
+* [Components](#Components)
 * [Scale and performance](#Scale-and-performance)
 * [Security](#Security)
 * [High availability](#High-availability)
@@ -23,28 +16,14 @@ When it comes to Kubernetes cluster setups, log messages consist of valuable inf
 
 
 
-## Opni Ingest Plugin
+## Components
 [Opni Ingest Plugin](https://github.com/rancher/opni/wiki/Opni-Ingest-Plugin)
-
-## Opni Preprocessing Service
 [Opni Preprocessing Service](https://github.com/rancher/opni/wiki/Opni-Preprocessing-Service)
-
-## Opni Workload DRAIN Service
 [Opni Workload DRAIN Service](https://github.com/rancher/opni/wiki/Opni-Workload-DRAIN-Service)
-
-## Opni AIOps Gateway
 [Opni AIOps Gateway](https://github.com/rancher/opni/wiki/Opni-AIOps-Gateway)
-
-## Opni Training Controller Service
 [Opni Training Controller Service](https://github.com/rancher/opni/wiki/Opni-Training-Controller-Service)
-
-## Opni GPU Controller Service
 [Opni GPU Controller Service](https://github.com/rancher/opni/wiki/Opni-GPU-Controller-Service)
-
-## Opni CPU Inference Service
 [Opni CPU Inferencing Service](https://github.com/rancher/opni/wiki/Opni-CPU-Inferencing-Service)
-
-## Opni Opensearch Update Service
 [Opni Opensearch Updating Service](https://github.com/rancher/opni/wiki/Opni-Opensearch-Updating-Service)
 ## Scale and performance: 
 A description of how the system will be scaled and the expected performance characteristics, including any performance metrics that will be used to measure success.
