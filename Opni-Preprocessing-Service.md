@@ -8,7 +8,7 @@ The Opni preprocessing service receives log messages from ingest plugin via Nats
 
 ### Responsibilities
 * Mask log messages following regex patterns. 
-* Identify workload log messages the user specified through the workloads watchlist and forward messages to the workload DRAIN service through Nats.
+* Identify workload log messages the user specified through the workloads watchlist, mask those log messages and then send messages to the workload DRAIN service through Nats.
 * Mask all control-plane, Rancher and Longhorn log messages and send to the pretrained DRAIN service.
 ### Input and Output interfaces
 
