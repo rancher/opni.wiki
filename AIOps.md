@@ -7,7 +7,7 @@ Artificial Intelligence for IT Operations(AIOps) is the application of AI and ma
 # Log Anomaly Detection
 The goal of log anomaly detection is to apply machine-learning technologies to structure log data and detect anomalous logs. Opni AIOps incorporates an advanced deep learning and a log parsing method and offers:
 - Pre-trained models for logs of the Kubernetes control plane, Rancher, and Longhorn.
-- [Workload Log Anomaly Detection](https://github.com/rancher/opni/wiki/Workload-Anomaly-Detection). Ability to learn and self train models based on your workload logs (if 1+ GPU is available on the cluster)
+- [Workload Log Anomaly Detection](https://github.com/rancher/opni/wiki/Pretrained-Log-Anomaly-Detection). Ability to learn and self train models based on your workload logs (if 1+ GPU is available on the cluster)
 
 ## Architecture Diagram
 ![Log Anomaly Detection](https://user-images.githubusercontent.com/4568163/213581739-9e26fbdd-cee2-4e9a-bc79-f536b7918c80.png)
