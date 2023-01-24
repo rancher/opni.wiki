@@ -27,7 +27,7 @@ When it comes to Kubernetes cluster setups, log messages consist of valuable inf
 [Opni Ingest Plugin](https://github.com/rancher/opni/wiki/Opni-Ingest-Plugin)
 
 ## Opni Preprocessing Service
-[Opni Preprocessing Service](https://github.com/rancher/opni/wiki/Opni-Preprocessing-Service:-Workload)
+[Opni Preprocessing Service](https://github.com/rancher/opni/wiki/Opni-Preprocessing-Service)
 
 ## Opni Workload DRAIN Service
 [Opni Workload DRAIN Service](https://github.com/rancher/opni/wiki/Opni-Workload-DRAIN-Service)
