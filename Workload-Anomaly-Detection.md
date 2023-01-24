@@ -36,7 +36,7 @@ When it comes to Kubernetes cluster setups, log messages consist of valuable inf
 [Opni AIOps Gateway](https://github.com/rancher/opni/wiki/Opni-AIOps-Gateway)
 
 ## Opni Training Controller Service
-[Opni Training Controller Service]https://github.com/rancher/opni/wiki/Opni-Training-Controller-Service
+[Opni Training Controller Service](https://github.com/rancher/opni/wiki/Opni-Training-Controller-Service)
 
 ## Opni GPU Controller Service
 ### Description
