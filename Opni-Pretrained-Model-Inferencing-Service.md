@@ -23,7 +23,6 @@ The Opni Pretrained Model Inferencing service will create a separate pod for eac
 
 ### Restrictions/limitations
 ### Performance issues
-* CPU inferencing is not as fast as GPU inferencing.
 ### Test plan
   * Unit tests
   * Integration tests
