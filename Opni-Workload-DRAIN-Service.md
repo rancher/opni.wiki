@@ -4,7 +4,8 @@ This service serves as a cache for log messages that have been inferred on by cr
 ### Programming Languages
 * Python
 ### Diagram
-    [to do]
+![Workload DRAIN Service](https://user-images.githubusercontent.com/8761010/214494589-1f7ea6e6-5a09-4f05-90ab-a7055b079238.jpeg)
+
 ### Responsibilities
 * Create log templates for workload log messages.
 * Serve as a caching mechanism with the log template and anomaly level which is determined via the Deep Learning model.
@@ -30,7 +31,6 @@ This service serves as a cache for log messages that have been inferred on by cr
 ### Restrictions/limitations
 * Does not support an HA setup properly. 
 * Multiple workload DRAIN service pods means multiple caches have to be maintained.
-### Performance issues
 ### Test plan
   * Unit tests
   * Integration tests
