@@ -5,7 +5,8 @@ Implements gateway endpoints for the Opni admin dashboard UI.
 ### Programming Languages
 * Go
 ### Diagram
-![AIOps Gateway](https://user-images.githubusercontent.com/8761010/214498595-bbf977f5-14fd-4b1e-bbb7-0bde006ca829.jpeg)
+![AIOps Gateway (1)](https://user-images.githubusercontent.com/8761010/214500151-ac8e3646-366a-4dff-8c4c-37ab9e88d9a9.jpeg)
+
 
 ### Responsibilities
 * Train a new Deep Learning model or update watchlist parameters if workloads are simply removed from watchlist and no new workloads were added. 
