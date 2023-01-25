@@ -4,7 +4,8 @@ This service serves as a cache for control-plane, Rancher and Longhorn log messa
 ### Programming Languages
 * Python
 ### Diagram
-    [to do]
+![Opni Pretrained DRAIN Service](https://user-images.githubusercontent.com/8761010/214496515-154de2be-8ae1-4b55-90f3-710b40c0f72c.jpeg)
+
 ### Responsibilities
 * Create log templates for any log messages that are not part of the pretrained model's cache.
 * Serve as a caching mechanism with the log template and anomaly level which is determined via the pre-trained Deep Learning model.
