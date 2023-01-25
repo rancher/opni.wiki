@@ -1,5 +1,5 @@
 ### Description
-This service will update Opensearch with inferred logs and log templates. 
+This service updates Opensearch with inferred logs and log templates. 
 ### Programming Languages
 * Python
 ### Diagram
@@ -22,7 +22,7 @@ This service will update Opensearch with inferred logs and log templates.
 
 
 ### Performance issues
-* Sometimes documents will not updated.
+* Sometimes fail to update documents because documents missing.
 ### Test plan
   * Unit tests
   * Integration tests
