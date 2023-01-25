@@ -1,8 +1,6 @@
 # Overview
 Artificial Intelligence for IT Operations(AIOps) is the application of AI and machine learning to IT and observability data. Opni AIOps offers the following features:
-- Log Anomaly Detection. 
-- Metric Data Analysis (Work In Progress)
-- Root Cause Detection (Work In Progress)
+- Log Anomaly Detection
 
 # Log Anomaly Detection
 The goal of log anomaly detection is to apply machine-learning technologies to structure log data and detect anomalous logs. Opni AIOps incorporates an advanced deep learning and a log parsing method and offers:
