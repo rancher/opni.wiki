@@ -4,7 +4,7 @@ This service processes requests from the AIOps gateway plugin and will send over
 ### Programming Languages
 * Python
 ### Diagram
-![Training Controller Service (1)](https://user-images.githubusercontent.com/8761010/214504367-77cac20d-cbb5-4bd8-aaf5-a18ba0438071.jpeg)
+![Training Controller Service (2)](https://user-images.githubusercontent.com/8761010/214504513-196b47ff-9eee-4199-b07d-625c33dc4e79.jpeg)
 
 
 
