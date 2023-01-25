@@ -1,6 +1,6 @@
 ## Opni Ingest Pipeline
 ### Description
-Opni ingest pipeline normalizes any log messages coming to the central Opni cluster to a standard format that can be utilized by other Opni components including Opensearch and AIOps services. It is deployed as an OpenSearch ingest pipeline and implemented as a plugin of OpenSearch.
+Opni ingest pipeline normalizes any log messages coming to the central Opni cluster to a standard format. the normalized logs can then be utilized by other Opni components including Opensearch and AIOps services. It is deployed as an OpenSearch ingest pipeline and implemented as a plugin of OpenSearch.
 ### Programming Languages
 * Java
 ### Diagram
