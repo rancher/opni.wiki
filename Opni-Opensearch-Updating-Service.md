@@ -3,7 +3,8 @@ This service updates Opensearch with inferred logs and log templates.
 ### Programming Languages
 * Python
 ### Diagram
-    [to do]
+![Opni Opensearch Updating Service](https://user-images.githubusercontent.com/8761010/214470730-8c337ca9-fb78-49b5-9689-da38e5f27421.jpeg)
+
 ### Responsibilities
 * Updates Opensearch index "logs" with insights for each log message with anomaly level and log template matched.
 * Updates Opensearch index "templates" with information such as the log template and example of a log message that matches that template.
