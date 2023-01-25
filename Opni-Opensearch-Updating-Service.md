@@ -22,7 +22,7 @@ This service updates Opensearch with inferred logs and log templates.
 
 
 ### Performance issues
-* Sometimes fail to update documents because documents missing.
+* Sometimes fail to update documents. 
 ### Test plan
   * Unit tests
   * Integration tests
