@@ -1,6 +1,7 @@
 ## Opni AIOps Gateway
 ### Description
-Implements gateway endpoints for the Opni admin dashboard UI to call for submitting model training jobs, getting status of GPUs, listing out the number of logs for each deployment in a cluster, fetching the model training parameters, the status of a model training job as well as the overall status of the model. 
+Implements gateway endpoints for the Opni admin dashboard UI.
+
 ### Programming Languages
 * Go
 ### Diagram
