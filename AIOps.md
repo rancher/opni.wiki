@@ -7,7 +7,7 @@ The goal of log anomaly detection is to apply machine-learning technologies to s
 - [Pre-trained models](https://github.com/rancher/opni/wiki/Pretrained-Models-Log-Anomaly-Detection) for logs of the Kubernetes control plane, Rancher, and Longhorn.
 - [Workload Log Anomaly Detection](https://github.com/rancher/opni/wiki/Workload-Log-Anomaly-Detection). Ability to learn and self train models based on your workload logs (if 1+ GPU is available on the cluster)
 
-## Architecture Diagram
+## Data flow overview
 ![Log Anomaly Detection](https://user-images.githubusercontent.com/4568163/213581739-9e26fbdd-cee2-4e9a-bc79-f536b7918c80.png)
 
 ## Key Technologies
