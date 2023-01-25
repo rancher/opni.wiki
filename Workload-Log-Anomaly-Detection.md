@@ -12,7 +12,8 @@ When it comes to Kubernetes cluster setups, log messages consist of valuable inf
 * [Testing](#Testing)
 
 ## Architecture: 
-![Workload Log Anomaly Detection Architecture](https://user-images.githubusercontent.com/8761010/213574354-28f2e262-3689-425f-a679-b873dc0f059d.jpeg)
+![Workload Log Anomaly Detection Architecture (1)](https://user-images.githubusercontent.com/8761010/214455565-51b12710-82cb-4e52-911c-2162a81102ab.jpeg)
+
 
 
 
