@@ -20,10 +20,9 @@ This service will update Opensearch with inferred logs and log templates.
 | logs      | Opensearch index | The logs index is updated for each log message based on the anomaly level and template matched.                     |
 | templates | Opensearch index | The templates index is updated for each log template and the most commonly occurring log message for that template. |
 
-### Restrictions/limitations
 
 ### Performance issues
-* Sometimes documents will not be able to be 
+* Sometimes documents will not updated.
 ### Test plan
   * Unit tests
   * Integration tests
