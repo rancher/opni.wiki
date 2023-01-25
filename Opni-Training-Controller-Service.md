@@ -4,7 +4,9 @@ This service processes requests from the AIOps gateway plugin and will send over
 ### Programming Languages
 * Python
 ### Diagram
-    [to do]
+![Training Controller Service](https://user-images.githubusercontent.com/8761010/214500484-843bd9af-d2d9-4758-8825-6aaee9608853.jpeg)
+
+
 ### Responsibilities
 * Determine whether a new Deep Learning model is necessary depending on the watchlist.
 * Manage the GPU and CPU inferencing services by redirecting logs to the appropriate service.
