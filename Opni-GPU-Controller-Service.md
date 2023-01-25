@@ -4,7 +4,9 @@ Manages the GPU within the cluster. If a training job is submitted, utilize the 
 ### Programming Languages
 * Python
 ### Diagram
-    [to do]
+![Opni GPU Controller ](https://user-images.githubusercontent.com/8761010/214503058-7c31c1bb-7226-4685-95b3-8893e95e448d.jpeg)
+
+
 ### Responsibilities
 * Train a new Deep Learning model using GPU.
 * Inference on workload logs with a Deep Learning model using a GPU.
