@@ -1,4 +1,4 @@
-# Monitoring
+# Monitoring Plugin
 
 ![](https://lucid.app/publicSegments/view/479ef375-50bb-41ed-8f85-9ba68b394d89/image.png)
 
