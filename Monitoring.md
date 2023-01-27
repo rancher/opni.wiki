@@ -1,4 +1,4 @@
-# Metrics Plugin
+## Metrics Plugin
 
 The `metrics` plugin implements metrics observability features for Opni. It provides a fully-managed Cortex cluster deployed in the central Opni cluster and Prometheus agents deployed in the downstream clusters.
 
