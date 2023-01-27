@@ -1,9 +1,11 @@
+
 ## Metrics Plugin
 
 The `metrics` plugin implements metrics observability features for Opni. It provides a fully-managed Cortex cluster deployed in the central Opni cluster and Prometheus agents deployed in the downstream clusters.
 
 ## Table of contents
 * [Architecture](#Architecture)
+* [Custom Resources](#Custom-Resources)
 * [Scale and performance](#Scale-and-performance)
 * [Security](#Security)
 * [High availability](#High-availability)
@@ -42,6 +44,15 @@ Changing the upstream configuration using the `CortexOps` API or installing/unin
 On startup, the node will send a `Sync` request to the backend to obtain the initial desired state as soon as it connects to the stream.
 
 The backend may also send periodic sync requests at a low frequency (on the order of minutes) to help recover from issues such as accidental modification of managed resources.
+
+## Custom Resources
+
+### [MonitoringCluster](https://doc.crds.dev/github.com/rancher/opni/core.opni.io/MonitoringCluster/v1beta1@v0.8.1) ([source](https://github.com/rancher/opni/blob/main/apis/core/v1beta1/monitoring_types.go))
+
+**Responsibilities:**
+
+- Deploy and configure Cortex in the upstream cluster. Can deploy Cortex in either standalone mode (all components running in a single pod) or HA mode (components run in their own pods and scale individually).
+- Deploy and configure a `Grafana` custom resource, which the Grafana Operator reconciles to deploy Grafana in the upstream cluster. The Grafana instance is automatically configured to connect to Opni, install plugins, datasources, and dashboards, and configure authentication.
 
 ## Scale and performance
 
