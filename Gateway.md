@@ -1,4 +1,3 @@
-This page is a work in progress.
 
 ## Summary
 
@@ -62,7 +61,7 @@ API Extensions are an important mechanism that enables a plugin to communicate w
 
 Scaling the gateway is currently not supported, since there are a couple stateful components that need to be upgraded to support it. This is a work in progress. The majority of the components of the gateway are stateless.
 
-The gateway should be able to handle a large number of clusters before scaling is necessary. Load testing is still in progress, tracked here:https://github.com/rancher/opni/issues/275
+The gateway should be able to handle a large number of clusters before scaling is necessary. Load testing is still in progress, tracked here: https://github.com/rancher/opni/issues/275
 
 ## Security
 
@@ -74,7 +73,7 @@ Being the only component of Opni that is designed to be exposed to the internet,
 
     The bootstrap process is as follows:
 
-    1. The server generates a self-signed keypair, and a bootstrap token.
+    1. The server generates a self-signed keypair, and a bootstrap token. The bootstrap tokens are modeled after [Kubernetes bootstrap tokens](https://kubernetes.io/docs/reference/access-authn-authz/bootstrap-tokens/).
     2. The client is given the bootstrap token and one or more fingerprints of public keys in the server's certificate chain ("pinned" public keys). It first sends an empty request to the server's `/bootstrap/join` endpoint. The client cannot yet trust the server's self-signed certificate, so it does not send any important data in the request.
     4. During the TLS handshake, the client computes the fingerprints of the public keys in the server's offered certificates, and compares them to its pinned fingerprints. If any of the fingerprints match, and the server's certificate chain is valid (i.e. each certificate is signed by the next certificate in the chain), the client trusts the server and completes the TLS handshake. The client will save the server's root certificate in its keyring for later on.
     3. The server responds with several JWS messages with detached payloads (one for each active bootstrap token).
@@ -83,30 +82,42 @@ Being the only component of Opni that is designed to be exposed to the internet,
     7. Both the client and server use their ephemeral keypair and their peer's public key to generate a shared secret using diffie-hellman. Then, this secret is passed through a KDF to create two static ed25519 keys. One is used to generate and verify MACs for client->server messages, and the other is used to generate and verify MACs for server->client messages. The key exchange and KDF algorithms are based on the [libsodium key exchange api](https://libsodium.gitbook.io/doc/key_exchange).
     8. These keys are added to identical keyrings on both the client and server, and saved to persistent storage.
 
-  In subsequent connections to the gateway, the agent must use this keyring to authenticate itself itself as follows:
+  In subsequent connections to the gateway, the agent must use this keyring to authenticate itself as follows:
 
     1. The client sends a connection request to the gateway to attempt to establish a long-lived bidirectional stream. The same TLS handshake is performed to establish transport security.
-    2. The server replies to the client with a challenge by sending a GRPC header with the key `X-Challenge` and a UUID as the value.
+    2. The server replies to the client with a challenge by sending a GRPC header with the key `X-Challenge` and a random UUID as the value.
     3. The client concatenates its cluster ID, the challenge UUID, and the GRPC method (in this case, `/stream.Stream/Connect`) and signs the combined payload with the client key from its keyring to generate a MAC (message authentication code). The client responds to the server with this MAC.
     4. The server generates a MAC in the same way using its copy of the keyring for the client with the given ID. If and only if both MACs are exactly identical, the client is successfully authenticated and the connection request can proceed.
-
 
     **Addendum: preventing timing attacks**
 
     It is important that in the event the client authentication fails, that it is not able to ascertain any information about why exactly it failed. In particular, the client should not be able to distinguish between failure caused by an incorrect MAC, and failure caused by the cluster with the requested ID not existing at all. If the client assumes that requests for IDs that exist take longer on average than requests for IDs that don't exist (a reasonable assumption), it could measure average request durations over time and theoretically obtain this information.
 
-    A common strategy used to mitigate such an attack is for the server to sleep for a random duration before completing the request, but this strategy is not effective enough to prevent timing attacks, as given a large enough sample set, the client could account for this in its measurements. The approach taken by the gateway is to instead ensure all requests genuinely perform the same amount of work and do not short-circuit or "fail fast". This requires some careful code structure, but the result is that all timing measurements the client could take are statistically indistinguishable from one another.
+    A common strategy used to mitigate such an attack is for the server to sleep for a random duration before completing the request, but this strategy is simply not effective enough to prevent timing attacks, as given a large enough sample set, the client could account for this in its measurements. The approach taken by the gateway is to instead ensure all requests genuinely perform the same amount of work and do not short-circuit or "fail fast". This requires some careful code structure, but the result is that all timing measurements the client could take are statistically indistinguishable from one another.
 
 
 
 - ### Communication between the gateway and browsers
 
-TODO: fill this in
+  - Admin dashboard
+
+    The admin dashboard is served by the gateway directly and has access to the management APIs. This endpoint is not protected by any authentication and is currently not meant to be exposed outside the central Opni cluster - rather, accessed via port-forwarding, rancher service proxy, or similar access methods. However, this will likely change in the future as we introduce a more comprehensive user authentication system.
+
+  - Grafana dashboards
+
+    Grafana is designed to be publicly accessible, and as such communications between Grafana and Opni are secure. The Grafana dashboards deployed by Opni Monitoring are configured to use OIDC for user authentication and authorization, and to forward an Authentication header to Opni APIs when making HTTP requests to the Opni Prometheus data source (which routes through the gateway to the metrics plugin). The gateway uses this header to authenticate and authorize the user who is signed into Grafana by validating the bearer token with the OpenID Provider's JWKS. This JWKS contains a set of public keys and is served at a standard endpoint by OpenID compatible servers.
 
 ## High availability
 
-TODO: fill this in
+HA gateway is not yet supported, but will be in the near future.
+
 
 ## Testing
 
-TODO: fill this in
+Most of the Gateway's tests are integration-style located in `test/integration`. There are also tests for most packages in `pkg/` used by the gateway.
+
+Tracking here: https://github.com/rancher/opni/issues/813
+
+There are also basic e2e tests in `test/e2e`, tracking additional work on these here: https://github.com/rancher/opni/issues/814
+
+Test coverage details are available on codecov: https://app.codecov.io/gh/rancher/opni
