@@ -1,11 +1,10 @@
 
 ## Summary
 
-The Gateway is the central point of entry for the Opni system.
+The Gateway is the central point of entry for opni agent and metric communication.
 
 ## Table of contents
 * [Architecture](#Architecture)
-* [Component n](#Component-n)
 * [Scale and performance](#Scale-and-performance)
 * [Security](#Security)
 * [High availability](#High-availability)
