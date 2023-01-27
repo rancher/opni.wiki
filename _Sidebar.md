@@ -25,7 +25,8 @@
 <details>
   <summary>How Tos</summary>
 
-  [How to cut releases for Opni](https://github.com/rancher/opni/wiki/How-To's#how-to-cut-releases-for-opni)
+ * [How to cut releases for Opni](https://github.com/rancher/opni/wiki/How-To's#how-to-cut-releases-for-opni)
+ * [Opensearch build process](https://github.com/rancher/opni/wiki/Opensearch-image-build)
 </details>
 <details>
   <summary>Releases</summary>
