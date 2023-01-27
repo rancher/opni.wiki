@@ -51,7 +51,7 @@ The backend may also send periodic sync requests at a low frequency (on the orde
 
 **Responsibilities:**
 
-- Deploy and configure Cortex in the upstream cluster. Can deploy Cortex in either standalone mode (all components running in a single pod) or HA mode (components run in their own pods and scale individually).
+- Deploy and configure Cortex in the upstream cluster. Can deploy Cortex in either standalone mode (all components run in a single pod) or HA mode (components run in their own pods and scale individually).
 - Deploy and configure a `Grafana` custom resource, which the Grafana Operator reconciles to deploy Grafana in the upstream cluster. The Grafana instance is automatically configured to connect to Opni, install plugins, datasources, and dashboards, and configure authentication.
 
 ## Scale and performance
