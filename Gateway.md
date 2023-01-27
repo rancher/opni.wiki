@@ -49,13 +49,27 @@ API Extensions are an important mechanism that enables a plugin to communicate w
 
   ![](https://lucid.app/publicSegments/view/170d81f3-4601-41da-bf18-defa8b3e90aa/image.png)
 
+  Management API extensions are GRPC services served by plugins, which are transparently forwarded to them by the gateway. The gateway is the only public entrypoint into Opni, so it has the responsibility for serving the aggregate of all necessary API endpoints and routing requests to the various backends and plugins.
+
+  Management API extension services can have unary, server-streaming, and client-streaming RPCs. bidirectional-streaming RPCs are not implemented.
+
 - ### HTTP API Extensions
 
   ![](https://lucid.app/publicSegments/view/3ed72823-c3af-4449-91a7-f3c661c213ea/image.png)
 
+  HTTP API extensions are simpler - plugins register route prefixes they want to serve, and the gateway serves them at its internal HTTP endpoint, then round-trips requests to be handled by the plugin matching the request's URL path.
+
 - ### Stream API Extensions
 
   ![](https://lucid.app/publicSegments/view/1b0feb63-c1d2-40fc-b72d-05b30f80a023/image.png)
+
+  Stream API extensions are different from other types of API extensions. They allow plugins to register GRPC services to their respective side of a long-lived stream that connects each agent to the gateway. The raw stream is abstracted away, and instead both sides of the connection register GRPC services and interact with their peer via standard GRPC clients. These services can only contain unary RPCs.
+
+  In a similar way as with management API extensions, when plugins register GRPC services, the plugin host will route incoming requests to the appropriate plugin. Because both sides of the connection each have their own set of plugins, any plugin from either side will be able to interact with services from any other plugin on the other side of the connection.
+
+  When implementing a plugin that uses stream API extensions, it's important to consider the location of the plugin within the system topology. A single gateway will serve many agents, and each agent will have its own stream. The implementation of gateway-side stream API extension services should ensure method handlers are thread-safe and reentrant, as they will be invoked concurrently by multiple clients. The gateway also injects the peer's agent ID into the context of each RPC call. On the other hand, the agent-side services will only have a single client (the gateway), which simplifies the implementation of the service.
+
+  The plugin hosts (gateway or agent) can also register services to the same stream. By default, services registered by the plugin *host* (gateway/agent) itself aren't visible from the host's own plugins. This is enabled for specific services only, such as the `Identity` service for agents.
 
 ## Scale and performance
 
@@ -95,8 +109,6 @@ Being the only component of Opni that is designed to be exposed to the internet,
 
     A common strategy used to mitigate such an attack is for the server to sleep for a random duration before completing the request, but this strategy is simply not effective enough to prevent timing attacks, as given a large enough sample set, the client could account for this in its measurements. The approach taken by the gateway is to instead ensure all requests genuinely perform the same amount of work and do not short-circuit or "fail fast". This requires some careful code structure, but the result is that all timing measurements the client could take are statistically indistinguishable from one another.
 
-
-
 - ### Communication between the gateway and browsers
 
   - Admin dashboard
@@ -109,8 +121,7 @@ Being the only component of Opni that is designed to be exposed to the internet,
 
 ## High availability
 
-HA gateway is not yet supported, but will be in the near future.
-
+HA gateway is not yet supported, but will be in the near future. Tracking here: https://github.com/rancher/opni/issues/275
 
 ## Testing
 
