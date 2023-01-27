@@ -47,7 +47,7 @@ The backend may also send periodic sync requests at a low frequency (on the orde
 
 ## Custom Resources
 
-### [core.opni.io/MonitoringCluster](https://doc.crds.dev/github.com/rancher/opni/core.opni.io/MonitoringCluster/v1beta1@v0.8.1) ([source](https://github.com/rancher/opni/blob/main/apis/core/v1beta1/monitoring_types.go))
+### [core.opni.io/MonitoringCluster](https://doc.crds.dev/github.com/rancher/opni/core.opni.io/MonitoringCluster/v1beta1@v0.8.1) ([source](https://github.com/rancher/opni/blob/main/apis/core/v1beta1/monitoring_types.go#L136))
 
 Deployed on the upstream cluster by the metrics backend plugin.
 
