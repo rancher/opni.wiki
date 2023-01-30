@@ -53,19 +53,24 @@ EOF
 Step 4:
 ```
 aws iam create-role \
+  --region $REGION \
   --role-name $EBS_CSI_DRIVER_ROLE \
   --assume-role-policy-document file://$(pwd)/trust-policy.json
 ```
 
 To delete role:
-`aws iam delete-role --role-name $EBS_CSI_DRIVER_ROLE`
+`aws iam delete-role --region $REGION --role-name $EBS_CSI_DRIVER_ROLE`
 
 Step 5:
 ```
 aws iam attach-role-policy \
+  --region $REGION \
   --policy-arn arn:aws:iam::aws:policy/service-role/AmazonEBSCSIDriverPolicy \
   --role-name $EBS_CSI_DRIVER_ROLE
 ```
+
+To delete policy:
+`aws iam detach-role-policy --region $REGION --role-name $EBS_CSI_DRIVER_ROLE --policy-arn arn:aws:iam::aws:policy/service-role/AmazonEBSCSIDriverPolicy`
 
 Step 6:
 ```
