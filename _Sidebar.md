@@ -29,6 +29,7 @@
  * [Opensearch build process](https://github.com/rancher/opni/wiki/Opensearch-image-build)
 </details>
 <details>
+* [Install AWS EBS CSI driver](https://github.com/rancher/opni/wiki/Install-AWS-EBS-CSI-driver)
   <summary>Releases</summary>
 
   * [v0.7.0 (November 23, 2022)](https://github.com/rancher/opni/wiki/Releases#v070-november-23-2022)
