@@ -3,8 +3,8 @@ The Amazon Elastic Block Store (Amazon EBS) Container Storage Interface (CSI) dr
 The Amazon EBS CSI driver isn't installed when you first create a cluster. These instructions will allow you to install manually after an EKS cluster has been created.
 
 Pre-requisites:
-* eksctl
-* AWS CLI
+* [eksctl](https://docs.aws.amazon.com/eks/latest/userguide/eksctl.html)
+* [AWS CLI](https://docs.aws.amazon.com/cli/latest/userguide/getting-started-install.html)
 
 Set the following environment variables: 
 * `REGION`
