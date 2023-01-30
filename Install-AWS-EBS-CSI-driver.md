@@ -75,5 +75,5 @@ To delete policy:
 Step 6:
 ```
 aws eks create-addon --cluster-name $CLUSTER_NAME --addon-name aws-ebs-csi-driver  --region $REGION \
-  --service-account-role-arn arn:aws:iam::$AWS_ACCOUNT_ID:role/$EBS_CSI_DRIVER_ROLE
+  --service-account-role-arn arn:aws:iam::${AWS_ACCOUNT_ID}:role/${EBS_CSI_DRIVER_ROLE}
 ```
