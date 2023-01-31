@@ -47,22 +47,7 @@ The backend may also send periodic sync requests at a low frequency (on the orde
 
 ## Custom Resources
 
-### [core.opni.io/MonitoringCluster](https://doc.crds.dev/github.com/rancher/opni/core.opni.io/MonitoringCluster/v1beta1@v0.8.1) ([source](https://github.com/rancher/opni/blob/main/apis/core/v1beta1/monitoring_types.go#L136))
-
-Deployed on the upstream cluster by the metrics backend plugin.
-
-**Responsibilities:**
-
-- Deploy and configure Cortex in the upstream cluster. Can deploy Cortex in either standalone mode (all components run in a single pod) or HA mode (components run in their own pods and scale individually).
-- Deploy and configure a `Grafana` custom resource, which the Grafana Operator reconciles to deploy Grafana in the upstream cluster. The Grafana instance is automatically configured to connect to Opni, install plugins, datasources, and dashboards, and configure authentication.
-
-### [monitoring.coreos.com/Prometheus](https://doc.crds.dev/github.com/prometheus-operator/prometheus-operator/monitoring.coreos.com/Prometheus/v1@v0.61.1) ([source](https://github.com/prometheus-operator/prometheus-operator/blob/v0.61.1/pkg/apis/monitoring/v1/types.go#L358))
-
-Deployed on the downstream cluster by the metrics capability node plugin.
-
-**Responsibilities:**
-
-- Deploy and configure a Prometheus instance in the downstream cluster. The metrics plugin configures a Prometheus agent-mode instance, which is configured to send remote-write requests to the agent.
+See [Managed Resources: Monitoring](https://github.com/rancher/opni/wiki/Managed-Resources:-Monitoring)
 
 ## Scale and performance
 
