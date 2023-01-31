@@ -17,7 +17,7 @@
       * [Logging Backend Architecture](https://github.com/rancher/opni/wiki/Logging-Backend-Architecture)
       * [Logging Agent Architecture](https://github.com/rancher/opni/wiki/Logging-Agent-Architecture)
     * [Monitoring](https://github.com/rancher/opni/wiki/Monitoring)
-      * [Cortex](https://github.com/rancher/opni/wiki/Monitoring-Cortex)
+      * [Cortex](https://github.com/rancher/opni/wiki/Cortex)
   * Core Components
     * [Opni Gateway](https://github.com/rancher/opni/wiki/Gateway)
     * [Opni Agent](https://github.com/rancher/opni/wiki/Opni-Agent)
