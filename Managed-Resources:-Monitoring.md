@@ -1,6 +1,4 @@
 
-# Managed Resources: Monitoring
-
 ### Opni Manager
 
 Controllers in the Opni Manager are responsible for reconciling the following resources:
