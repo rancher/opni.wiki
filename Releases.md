@@ -37,7 +37,7 @@ Bugfix release:
 * Monitoring enhancements
   * metrics admin CLI can list / filter & aggregate cortex rules
     * includes listing & querying stateful information about alerting rules
-  * metrics admin CLI can create,read or update [standard prometheus rule group files](https://github.com/rancher/opni/pull/935) to clusters 
+  * metrics admin CLI can create,read, update or delete [standard prometheus rule group files](https://github.com/rancher/opni/pull/935) to clusters 
 ### v0.8.3 (March 1, 2023)
 
 * Alerting enhancements
