@@ -31,9 +31,9 @@ Bugfix release:
  * Add retry for fetching client certs
  * Fix agent crash on startup
 
-### v0.8.2 (February 8, 2023)
+### v0.8.2 (February 15, 2023)
 * Enhancement of Opni AI workload training module:
   * Users can cancel model training jobs for selected deployments
-* Alerting enhancements
-* Opni agent optimization for Prometheus agent
+* Alerting enhancements [TODO]
 
+### v0.8.3 (March 1, 2023)
