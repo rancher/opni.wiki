@@ -34,6 +34,12 @@ Bugfix release:
 ### v0.8.2 (February 15, 2023)
 * Enhancement of Opni AI workload training module:
   * Users can cancel model training jobs for selected deployments
-* Alerting enhancements [TODO]
-
+* Monitoring enhancements
+  * metrics admin CLI can list / filter & aggregate cortex rules
+    * includes listing & querying stateful information about alerting rules
+  * metrics admin CLI can create,read or update [standard prometheus rule group files](https://github.com/rancher/opni/pull/935) to clusters 
 ### v0.8.3 (March 1, 2023)
+
+* Alerting enhancements
+  * scalability optimizations; reduced memory footprint for the Alerting backend
+  * Improved fault tolerance for the Alerting backend messaging system
