@@ -41,3 +41,5 @@ Bugfix release:
 * Alerting enhancements
   * scalability optimizations; reduced memory footprint for the Alerting backend
   * Improved fault tolerance for the Alerting backend messaging system
+
+### v0.9.0 (March 15, 2023)
