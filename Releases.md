@@ -37,6 +37,7 @@ Bugfix release:
     * includes listing & querying stateful information about alerting rules
   * metrics admin CLI can create,read, update or delete [standard prometheus rule group files](https://github.com/rancher/opni/pull/935) to clusters 
   * An initial cluster name can be set during bootstrap of new agents by setting the `opni-agent.friendlyName` helm value. When a cluster name is set in the UI, this flag will be added to the copyable helm install command.
+ * Minor update to ingest plugin to prepare for Opni preprocessing service
 ### v0.8.3 (March 1, 2023)
 
 * Alerting enhancements
