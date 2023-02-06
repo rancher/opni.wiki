@@ -29,6 +29,11 @@ This service serves as a cache for control-plane, Rancher and Longhorn log messa
 | opnilog_longhorn_logs                    | Nats subject    | For any Longhorn log messages that are not currently stored in the DRAIN cache, send over those logs to the Deep Learning model for inferencing by publishing to the opnilog_workload_logs Nats subject.  
 | batch_processed                          | Nats subject    | Anytime the DRAIN3 model cache has been updated in any form, it will send over payload to the batch_processed Nats subject.
 
+### Model Versions
+| Model Version | Description                                                                                           |
+|---------------|-------------------------------------------------------------------------------------------------------|
+| v0.8.2        | Contains 699 log templates including some updated templates for Longhorn and control-plane/etcd logs. |
+
 ### Restrictions/limitations
 ### Performance issues
 ### Test plan
