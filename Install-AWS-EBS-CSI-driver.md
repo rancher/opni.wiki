@@ -91,3 +91,61 @@ aws eks describe-addon --cluster-name $CLUSTER_NAME --region $REGION --addon-nam
 ```
 
 * Once `addon.status` is "ACTIVE" you are set
+
+## Example All-in-one script
+### Installation
+```
+export REGION=us-east-2
+export CLUSTER_NAME=your-cluster-name
+export AWS_ACCOUNT_ID=$(aws sts get-caller-identity --query Account --output text)
+export EBS_CSI_DRIVER_ROLE="yourname_EBS_CSI_Driver_Role"
+
+eksctl utils associate-iam-oidc-provider --region=$REGION --cluster $CLUSTER_NAME --approve
+sleep 1
+export OIDC_ISSUER=$(aws eks describe-cluster --name $CLUSTER_NAME --region $REGION --query "cluster.identity.oidc.issuer" --output text | sed -e "s/^https:\/\///")
+sleep 1
+cat > trust-policy.json << EOF
+{
+   "Version":"2012-10-17",
+   "Statement":[
+      {
+         "Effect":"Allow",
+         "Principal":{
+            "Federated":"arn:aws:iam::${AWS_ACCOUNT_ID}:oidc-provider/${OIDC_ISSUER}"
+         },
+         "Action":"sts:AssumeRoleWithWebIdentity",
+         "Condition":{
+            "StringEquals":{
+               "${OIDC_ISSUER}:aud": "sts.amazonaws.com",
+               "${OIDC_ISSUER}:sub": "system:serviceaccount:kube-system:ebs-csi-controller-sa"
+            }
+         }
+      }
+   ]
+}
+EOF
+
+aws iam create-role \
+  --region $REGION \
+  --role-name $EBS_CSI_DRIVER_ROLE \
+  --assume-role-policy-document file://$(pwd)/trust-policy.json
+sleep 1
+
+aws iam attach-role-policy \
+  --region $REGION \
+  --policy-arn arn:aws:iam::aws:policy/service-role/AmazonEBSCSIDriverPolicy \
+  --role-name $EBS_CSI_DRIVER_ROLE
+
+sleep 1
+aws eks create-addon --cluster-name $CLUSTER_NAME --addon-name aws-ebs-csi-driver  --region $REGION \
+  --service-account-role-arn arn:aws:iam::${AWS_ACCOUNT_ID}:role/${EBS_CSI_DRIVER_ROLE}
+sleep 1
+aws eks describe-addon --cluster-name $CLUSTER_NAME --region $REGION --addon-name aws-ebs-csi-driver
+```
+
+### Uninstall
+```
+aws iam detach-role-policy --region $REGION --role-name $EBS_CSI_DRIVER_ROLE --policy-arn arn:aws:iam::aws:policy/service-role/AmazonEBSCSIDriverPolicy
+sleep 1
+aws iam delete-role --region $REGION --role-name $EBS_CSI_DRIVER_ROLE
+```
