@@ -38,6 +38,20 @@ Bugfix release:
   * metrics admin CLI can create,read, update or delete [standard prometheus rule group files](https://github.com/rancher/opni/pull/935) to clusters 
   * An initial cluster name can be set during bootstrap of new agents by setting the `opni-agent.friendlyName` helm value. When a cluster name is set in the UI, this flag will be added to the copyable helm install command.
  * Minor update to ingest plugin to prepare for Opni preprocessing service
+* Notable dependency updates
+  * go 1.20
+  * cortex to v1.14.1
+  * go-plugin to v1.4.8
+  * nats-server to v2.9.12
+  * alertmanager to v0.25.0
+  * prometheus to v0.41.0
+  * opentelemetry to v1.12.0
+  * grpc to v1.52.1
+  * kubernetes sdk to v0.26.1
+  * controller-runtime to v0.14.4
+  * cert-manager to v1.10.2
+  * gin to v1.8.2
+ 
 ### v0.8.3 (March 1, 2023)
 
 * Alerting enhancements
