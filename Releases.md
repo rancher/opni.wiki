@@ -51,6 +51,10 @@ Bugfix release:
   * controller-runtime to v0.14.4
   * cert-manager to v1.10.2
   * gin to v1.8.2
+* UI Enhancements/Fixes
+  * Updating the tooltip in the alerting overview page to improve accuracy ([#1006](https://github.com/rancher/opni/issues/1006))
+  * Fixed a bug where we didn't show all log templates in the Opensearch plugin. Also added a count to the top of the same table. ([pr 106](https://github.com/rancher/opni-ui/pull/106))
+  * Fixed a bug where you couldn't update the s3 endpoint in the monitoring config ([#1009](https://github.com/rancher/opni/issues/1009))
  
 ### v0.8.3 (March 1, 2023)
 
@@ -59,6 +63,3 @@ Bugfix release:
   * Improved fault tolerance for the Alerting backend messaging system
 
 ### v0.9.0 (March 15, 2023)
-* UI Enhancements/Fixes
-  * Updating the tooltip in the alerting overview page to improve accuracy ([#1006](https://github.com/rancher/opni/issues/1006))
-  * Fixed a bug where we didn't show all log templates in the Opensearch plugin. Also added a count to the top of the same table. ([pr 106](https://github.com/rancher/opni-ui/pull/106))
