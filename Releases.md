@@ -56,6 +56,7 @@ Bugfix release:
   * Fixed a bug where we didn't show all log templates in the Opensearch plugin. Also added a count to the top of the same table. ([pr 106](https://github.com/rancher/opni-ui/pull/106))
   * Fixed a bug where you couldn't update the s3 endpoint in the monitoring config ([#1009](https://github.com/rancher/opni/issues/1009))
   * Fixed a bug where you couldn't edit PagerDuty alarm endpoints ([#958](https://github.com/rancher/opni/issues/958))
+  * Improved the consistency of Cluster/Agent name and id labeling ([#1048](https://github.com/rancher/opni/issues/1048))
  
 ### v0.8.3 (March 1, 2023)
 
