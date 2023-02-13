@@ -63,6 +63,7 @@ Bugfix release:
   * Added test coverage to 64% to the deep-learning model service ([pr38](https://github.com/rancher/opni-inference-service/pull/38))
   * Fixed the NotFoundError during downloading training data from Opensearch([pr39](https://github.com/rancher/opni-inference-service/pull/39))
   * Updated Opensearch query to filter out anomaly keywords in training data ([pr16](https://github.com/rancher/opni-training-controller/pull/16))
+  * Bump PyTorch version to latest stable version ([pr1035](https://github.com/rancher/opni/pull/1035))
  
 ### v0.8.3 (March 1, 2023)
 
