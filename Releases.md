@@ -58,6 +58,11 @@ Bugfix release:
   * Fixed a bug where you couldn't edit PagerDuty alarm endpoints ([#958](https://github.com/rancher/opni/issues/958))
   * Improved the consistency of Cluster/Agent name and id labeling ([#1048](https://github.com/rancher/opni/issues/1048))
   * Improved chart labeling on the insights page of the opensearch dashboard ([#1046](https://github.com/rancher/opni/issues/1046))
+* AIOps Enhancements/Fixes
+  * improved pre-trained DRAIN models with more ground truth ([pr16](https://github.com/rancher/opni-drain-service/pull/26))
+  * Added test coverage to 64% to the deep-learning model service ([pr38](https://github.com/rancher/opni-inference-service/pull/38))
+  * Fixed the NotFoundError during downloading training data from Opensearch([pr39](https://github.com/rancher/opni-inference-service/pull/39))
+  * Updated Opensearch query to filter out anomaly keywords in training data ([pr16](https://github.com/rancher/opni-training-controller/pull/16))
  
 ### v0.8.3 (March 1, 2023)
 
