@@ -57,6 +57,7 @@ Bugfix release:
   * Fixed a bug where you couldn't update the s3 endpoint in the monitoring config ([#1009](https://github.com/rancher/opni/issues/1009))
   * Fixed a bug where you couldn't edit PagerDuty alarm endpoints ([#958](https://github.com/rancher/opni/issues/958))
   * Improved the consistency of Cluster/Agent name and id labeling ([#1048](https://github.com/rancher/opni/issues/1048))
+  * Improved chart labeling on the insights page of the opensearch dashboard ([#1046](https://github.com/rancher/opni/issues/1046))
  
 ### v0.8.3 (March 1, 2023)
 
