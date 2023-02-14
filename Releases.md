@@ -64,11 +64,12 @@ Bugfix release:
   * Fixed the NotFoundError during downloading training data from Opensearch([pr39](https://github.com/rancher/opni-inference-service/pull/39))
   * Updated Opensearch query to filter out anomaly keywords in training data ([pr16](https://github.com/rancher/opni-training-controller/pull/16))
   * Bump PyTorch version to latest stable version ([pr1035](https://github.com/rancher/opni/pull/1035))
+* Alerting enhancements
+  * scalability optimizations; reduced memory footprint for the Alerting backend
+  * Improved fault tolerance for the Alerting backend notification system
  
 ### v0.8.3 (March 1, 2023)
 
-* Alerting enhancements
-  * scalability optimizations; reduced memory footprint for the Alerting backend
-  * Improved fault tolerance for the Alerting backend messaging system
+
 
 ### v0.9.0 (March 15, 2023)
