@@ -98,7 +98,7 @@ aws eks describe-addon --cluster-name $CLUSTER_NAME --region $REGION --addon-nam
 export REGION=us-east-2
 export CLUSTER_NAME=your-cluster-name
 export AWS_ACCOUNT_ID=$(aws sts get-caller-identity --query Account --output text)
-export EBS_CSI_DRIVER_ROLE="yourname_EBS_CSI_Driver_Role"
+export EBS_CSI_DRIVER_ROLE="XXXX_EBS_CSI_Driver_Role"
 
 eksctl utils associate-iam-oidc-provider --region=$REGION --cluster $CLUSTER_NAME --approve
 sleep 1
