@@ -31,7 +31,7 @@ Bugfix release:
  * Add retry for fetching client certs
  * Fix agent crash on startup
 
-### v0.8.2 (February 15, 2023)
+### v0.8.2 (February 16, 2023)
 * Monitoring enhancements
   * metrics admin CLI can list / filter & aggregate cortex rules
     * includes listing & querying stateful information about alerting rules
