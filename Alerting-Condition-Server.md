@@ -51,27 +51,6 @@ Create, Read, Update, Delete Alerting Condition specs from user inputs. If Alert
 
 - (K,V) stores that maintain many/all revisions (like etcd) can lead to update performance issues
 
-### Testplan
-
-WIP
-
-#### Unit tests
-
-WIP
-
-#### Integration tests
-
-WIP
-
-#### e2e tests
-
-WIP
-
-#### Manual testing
-
-WIP
-
-
 ## Condition Status
 
 ### Description 
