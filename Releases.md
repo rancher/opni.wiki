@@ -74,5 +74,8 @@ Bugfix release:
 * Monitoring enhancements
   * Opni internal metrics containing cluster names are now stored per-tenant instead of in the local cluster's tenant.
 
+* AIOps Enhancements/Fixes
+  * Remove "Enable GPU Services" checkbox within Admin Dashboard and enable the services when first submitting a watchlist of workloads.
+  * Optimize query for filtering out anomalous keywords within training controller.
 
 ### v0.9.0 (March 15, 2023)
