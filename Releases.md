@@ -80,3 +80,6 @@ Bugfix release:
   * Optimize query for filtering out anomalous keywords within training controller.
 
 ### v0.9.0 (March 15, 2023)
+* Logging enhancements
+  * Move to using open-telemetry-collector to collect logs
+  * Send logs to the central cluster using gRPC
