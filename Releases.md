@@ -71,7 +71,8 @@ Bugfix release:
   * Improved fault tolerance for the Alerting backend notification system
  
 ### v0.8.3 (March 1, 2023)
-
+* Monitoring enhancements
+  * Opni internal metrics containing cluster names are now stored per-tenant instead of in the local cluster's tenant.
 
 
 ### v0.9.0 (March 15, 2023)
