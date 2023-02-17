@@ -22,26 +22,6 @@ See [developer documentation](https://pkg.go.dev/github.com/rancher/opni@v0.8.1/
 Trigger and resolve alerts with given AlertCondition ids.
 
 
-### Testplan
-
-WIP
-
-#### Unit tests
-
-WIP
-
-#### Integration tests
-
-WIP
-
-#### e2e tests
-
-WIP
-
-#### Manual testing
-
-WIP
-
 
 
 ## Scale and performance: 
@@ -54,4 +34,20 @@ WIP
 Tied to Opni Gateway High Availability.
 
 ## Testing: 
-A description of the test plan, including any manual testing and steps to reproduce
+### Testplan
+
+#### Unit tests
+
+N/A
+
+#### Integration tests
+
+- See condition server tests
+
+#### e2e tests
+
+N/A
+
+#### Manual testing
+
+- See condition server tests
