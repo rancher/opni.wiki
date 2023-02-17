@@ -74,19 +74,6 @@ Uses Alertmanager as a backend:
 - Runtime configuration is read statically via an AlertManager configuration file and must be mounted into each pod
 - Optimization of cluster performance is mostly specific to the static configuration
 
-### Testplan
-
-- Kubernetes driver is tested manually 
-- Local driver is tested via integration tests (covers everything but the kubernetes deployment)
-
-#### Integration tests
-
-WIP
-
-#### Manual testing
-
-WIP 
-
 ## Scale and performance: 
 
 A description of how the system will be scaled and the expected performance characteristics, including any performance metrics that will be used to measure success.
@@ -102,4 +89,9 @@ A description of how the system will be designed for high availability, includin
 - Memberlist configurations for High Availability & scalability are exposed to the end user via the ops Server API.
 
 ## Testing: 
-A description of the test plan, including any manual testing and steps to reproduce
+
+
+### Testplan
+
+- Kubernetes driver is tested manually 
+- Local driver is tested via integration tests (covers everything but the kubernetes deployment)
