@@ -1799,11 +1799,11 @@ Use Prometheus's [AlertManager visualization tool](https://prometheus.io/webtool
 
 ### Restrictions & Limitations
 
-WIP
+We make opinonated configs that are not necessarily easy to read.
 
 ### Performance Issues
 
-TBD
+N/A
 
 ### Testplan
 
@@ -1811,10 +1811,15 @@ Unit tests.
 
 #### Unit tests
 
-Only unit tests apply to the routing model.
+- all the operations on the routing model
+- storage client set tests check for storage functionality
 
 See `pkg/alerting/drivers/routing` suite for comprehensive tests on the interface.
 
+#### Integration tests
+
+- cover using router interface dispatches to receivers correctly
+- cover reconciling alerting configurations (endpoints, conditions) to a router
 
 ## Security: 
 - Security is handled by Alerting Endpoints server redacting information when requested.
