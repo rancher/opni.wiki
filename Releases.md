@@ -72,7 +72,8 @@ Bugfix release:
  
 ### v0.8.3 (March 1, 2023)
 * Monitoring enhancements
-  * Opni internal metrics containing cluster names are now stored per-tenant instead of in the local cluster's tenant.
+  * Opni internal metrics containing cluster names are now stored per-tenant instead of in the local cluster's tenant
+  * https://github.com/rancher/opni/issues/1084
 
 * AIOps Enhancements/Fixes
   * Remove "Enable GPU Services" checkbox within Admin Dashboard and enable the services when first submitting a watchlist of workloads.
