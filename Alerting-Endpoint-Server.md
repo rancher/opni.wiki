@@ -61,26 +61,6 @@ Converts to underlying AlertManager receiver structs, therefore:
 
 - (K,V) stores that maintain many/all revisions (like etcd) can lead to update performance issues
 
-### Testplan
-
-WIP
-
-#### Unit tests
-
-WIP
-
-#### Integration tests
-
-WIP
-
-#### e2e tests
-
-WIP
-
-#### Manual testing
-
-WIP
-
 
 ## Security: 
 
@@ -95,4 +75,24 @@ A description of how the system will be scaled and the expected performance char
 Tied to Gateway High Availability.
 
 ## Testing: 
-A description of the test plan, including any manual testing and steps to reproduce
+
+### Testplan
+
+WIP
+
+#### Unit tests
+
+- Unit tests cover redacting and unredacting secrets in protocol buffers defining `AlertEndpoints`
+- Alerting storage client set tests the alerting endpoint storage
+
+#### Integration tests
+
+- Integration tests cover creating endpoints through GRPC apis
+
+#### e2e tests
+
+N/A
+
+#### Manual testing
+
+Verify we can Create, Update and Delete endpoints through the UI.
