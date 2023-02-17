@@ -48,28 +48,6 @@ Allows the User to configure & scale their Alerting Backend.
 
 - the cluster drivers the ops server implement are infrastructure specific, so testing is split across different drivers (e.g. integration -- local driver, e2e -- kubernetes-driver)
 
-### Testplan
-
-WIP
-
-#### Unit tests
-
-WIP
-
-#### Integration tests
-
-WIP
-
-#### e2e tests
-
-WIP
-
-#### Manual testing
-
-WIP
-
-
-
 ## Scale and performance: 
 
 In order to ensure the routing persistent data updates perform at scale, we:
@@ -82,4 +60,21 @@ In order to ensure the routing persistent data updates perform at scale, we:
 Tied to Opni Gateway High Availability.
 
 ## Testing: 
-A description of the test plan, including any manual testing and steps to reproduce
+
+### Testplan
+
+#### Unit tests
+
+- N/A
+
+#### Integration tests
+
+- Covers install / uninstall, see Alerting Backend tests
+
+#### e2e tests
+
+- N/A
+
+#### Manual testing
+
+- Verify install / uninstall Alerting Backend, see Alerting Backend tests
