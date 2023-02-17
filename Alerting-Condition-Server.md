@@ -104,26 +104,6 @@ Delegate API calls to management server, external dependencies & alerting cluste
 
 - Status is evaluated on a per condition basis, but much of the information on the state queried by opni alerting is batched on all dependencies/ all active states of conditions in the [Alerting Backend](https://github.com/rancher/opni/wiki/Alerting-Backend)
 
-### Testplan
-
-WIP
-
-#### Unit tests
-
-WIP
-
-#### Integration tests
-
-WIP
-
-#### e2e tests
-
-WIP
-
-#### Manual testing
-
-WIP
-
 
 
 ## Scale and performance: 
@@ -134,4 +114,26 @@ WIP
 Tied to Opni Gateway High Availability.
 
 ## Testing: 
-A description of the test plan, including any manual testing and steps to reproduce
+
+### Testplan
+
+#### Unit tests
+
+- Alerting storage clientset covers persisting alerting conditions user configurations
+
+#### Integration tests
+
+- Covers CRUD Alerting Condition APIs, Silence APIs & Status APIs.
+
+#### e2e tests
+
+N/A
+
+#### Manual testing
+
+In Kubernetes cluster verify :
+
+- that we receive a notification when clicking `test endpoint` on a valid endpoint. This verifies that the entire alerting + gateway logic is functional.
+
+- Install Alerting & Monitoring with at least 1 metrics agent:
+  -  create a prometheus query alarm with a query `sum(scrape_samples_scraped) != 0` -- after a couple minutes this should switch to firing state. This verifies the entire alerting + metrics logic is functional.
