@@ -84,3 +84,4 @@ Bugfix release:
 * Logging enhancements
   * Move to using open-telemetry-collector to collect logs
   * Send logs to the central cluster using gRPC
+  * Store cluster id to name mapping for better visibility
