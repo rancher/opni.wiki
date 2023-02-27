@@ -76,7 +76,6 @@ Bugfix release:
   * [Upstream Opni local agent identification](https://github.com/rancher/opni/issues/1084)
 
 * AIOps Enhancements/Fixes
-  * Remove "Enable GPU Services" checkbox within Admin Dashboard and enable the services when first submitting a watchlist of workloads.
   * Optimize query for filtering out anomalous keywords within training controller.
   * implement streaming data-loader for log anomaly detection model training to reduce memory pressure from large training dataset. ( [pr40](https://github.com/rancher/opni-inference-service/pull/40), [pr17](https://github.com/rancher/opni-training-controller/pull/17))
 
@@ -85,3 +84,6 @@ Bugfix release:
   * Move to using open-telemetry-collector to collect logs
   * Send logs to the central cluster using gRPC
   * Store cluster id to name mapping for better visibility
+
+* AIOps Enhancements/Fixes
+  * Remove "Enable GPU Services" checkbox within Admin Dashboard and enable the services when first submitting a watchlist of workloads.
