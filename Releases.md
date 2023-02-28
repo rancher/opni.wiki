@@ -79,6 +79,12 @@ Bugfix release:
   * Optimize query for filtering out anomalous keywords within training controller.
   * implement streaming data-loader for log anomaly detection model training to reduce memory pressure from large training dataset. ( [pr40](https://github.com/rancher/opni-inference-service/pull/40), [pr17](https://github.com/rancher/opni-training-controller/pull/17))
 
+* UI Enhancements/Fixes
+  *  Fix an issue where the agents page crashed when an agent no longer exists for a role that was applied to the agent ( [#1109](https://github.com/rancher/opni/issues/1109) )
+  * Fixed Monitoring capability metrics not showing up ( [#1111](https://github.com/rancher/opni/issues/1111) )
+  * Changing how we add agents via the UI to improve reliability ( [#965](https://github.com/rancher/opni/issues/965) )
+  * Switched to using the new alarm API. ( [pr118](https://github.com/rancher/opni-ui/pull/118) )
+
 ### v0.9.0 (March 15, 2023)
 * Logging enhancements
   * Move to using open-telemetry-collector to collect logs
