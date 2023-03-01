@@ -71,10 +71,6 @@ Bugfix release:
   * Improved fault tolerance for the Alerting backend notification system
  
 ### v0.8.3 (March 1, 2023)
-* Monitoring enhancements
-  * Opni internal metrics containing cluster names are now stored per-tenant instead of in the local cluster's tenant
-  * [Upstream Opni local agent identification](https://github.com/rancher/opni/issues/1084)
-
 * AIOps Enhancements/Fixes
   * Optimize query for filtering out anomalous keywords within training controller.
   * implement streaming data-loader for log anomaly detection model training to reduce memory pressure from large training dataset. ( [pr40](https://github.com/rancher/opni-inference-service/pull/40), [pr17](https://github.com/rancher/opni-training-controller/pull/17))
@@ -86,6 +82,10 @@ Bugfix release:
   * Switched to using the new alarm API. ( [pr118](https://github.com/rancher/opni-ui/pull/118) )
 
 ### v0.9.0 (March 15, 2023)
+* Monitoring enhancements
+  * Opni internal metrics containing cluster names are now stored per-tenant instead of in the local cluster's tenant
+  * [Upstream Opni local agent identification](https://github.com/rancher/opni/issues/1084)
+
 * Logging enhancements
   * Move to using open-telemetry-collector to collect logs
   * Send logs to the central cluster using gRPC
