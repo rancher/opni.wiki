@@ -70,7 +70,7 @@ Bugfix release:
   * scalability optimizations; reduced memory footprint for the Alerting backend
   * Improved fault tolerance for the Alerting backend notification system
  
-### v0.8.3 (March 1, 2023)
+### v0.8.3 (March 2, 2023)
 * AIOps Enhancements/Fixes
   * Optimize query for filtering out anomalous keywords within training controller.
   * implement streaming data-loader for log anomaly detection model training to reduce memory pressure from large training dataset. ( [pr40](https://github.com/rancher/opni-inference-service/pull/40), [pr17](https://github.com/rancher/opni-training-controller/pull/17))
