@@ -72,7 +72,7 @@ Bugfix release:
  
 ### v0.8.3 (March 2, 2023)
 * AIOps Enhancements/Fixes
-  * Optimize query for filtering out anomalous keywords within training controller.
+  * Optimize query for filtering out anomalous keywords within training controller. ( [#18](https://github.com/rancher/opni-training-controller/pull/18) )
   * implement streaming data-loader for log anomaly detection model training to reduce memory pressure from large training dataset. ( [pr40](https://github.com/rancher/opni-inference-service/pull/40), [pr17](https://github.com/rancher/opni-training-controller/pull/17))
 
 * UI Enhancements/Fixes
