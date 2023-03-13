@@ -93,3 +93,6 @@ Bugfix release:
 
 * AIOps Enhancements/Fixes
   * Remove "Enable GPU Services" checkbox within Admin Dashboard and enable the services when first submitting a watchlist of workloads.
+
+* UI
+  * Fixed a bug that was preventing the Alert timeline to fully rander
