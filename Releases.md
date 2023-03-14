@@ -91,8 +91,5 @@ Bugfix release:
   * Send logs to the central cluster using gRPC
   * Store cluster id to name mapping for better visibility
 
-* AIOps Enhancements/Fixes
-  * Remove "Enable GPU Services" checkbox within Admin Dashboard and enable the services when first submitting a watchlist of workloads.
-
 * UI
-  * Fixed a bug that was preventing the Alert timeline to fully rander
+  * Fixed a bug that was preventing the Alert timeline to fully render
