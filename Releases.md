@@ -99,3 +99,6 @@ Bugfix release:
   * Fixed a bug that was preventing the Alert timeline to fully render
 
 ### v0.9.1 (April 5, 2023)
+* AIOps enhancements/fixes
+  * Remove "Enable GPU Services" button from Opni Admin Dashboard.
+  * Fix RKE2 control-plane log detection.
