@@ -93,7 +93,7 @@ Bugfix release:
 
 * AIOps enhancements/fixes
   * Update Opensearch query to get log count per deployment based on updated field names from open-telemetry collector ( [#1181](https://github.com/rancher/opni/pull/1181) )
-  * Update Opensearch query to use updated field names from open-telemetry-collector to fetch logs from Opensearch for training Deep Learning model. ( [#19] https://github.com/rancher/opni-training-controller/pull/19 )
+  * Update Opensearch query to use updated field names from open-telemetry-collector to fetch logs from Opensearch for training Deep Learning model. ( [#19] (https://github.com/rancher/opni-training-controller/pull/19) )
 
 * UI
   * Fixed a bug that was preventing the Alert timeline to fully render
