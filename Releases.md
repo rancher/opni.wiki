@@ -97,3 +97,5 @@ Bugfix release:
 
 * UI
   * Fixed a bug that was preventing the Alert timeline to fully render
+
+### v0.9.1 (April 5, 2023)
