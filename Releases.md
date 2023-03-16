@@ -81,7 +81,7 @@ Bugfix release:
   * Changing how we add agents via the UI to improve reliability ( [#965](https://github.com/rancher/opni/issues/965) )
   * Switched to using the new alarm API. ( [pr118](https://github.com/rancher/opni-ui/pull/118) )
 
-### v0.9.0 (March 15, 2023)
+### v0.9.0 (March 16, 2023)
 * Monitoring enhancements
   * Opni internal metrics containing cluster names are now stored per-tenant instead of in the local cluster's tenant
   * [Upstream Opni local agent identification](https://github.com/rancher/opni/issues/1084)
