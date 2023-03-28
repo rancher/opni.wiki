@@ -107,3 +107,4 @@ Bugfix release:
 * AIOps enhancements/fixes
   * Remove "Enable GPU Services" button from Opni Admin Dashboard.
   * Fix RKE2 control-plane log detection.
+  * new experimental feature: Metric Anomaly Pattern Analysis ([#1136]https://github.com/rancher/opni/issues/1136)
