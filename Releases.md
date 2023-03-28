@@ -108,3 +108,7 @@ Bugfix release:
   * Remove "Enable GPU Services" button from Opni Admin Dashboard.
   * Fix RKE2 control-plane log detection.
   * new experimental feature: Metric Anomaly Pattern Analysis ([#1136](https://github.com/rancher/opni/issues/1136))
+
+### v0.10.0 (May 4 2022)
+* Metrics
+  * Use OTEL collector for metrics collection (greatly reduced agent footprint)
