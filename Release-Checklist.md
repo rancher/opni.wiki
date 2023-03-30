@@ -55,6 +55,21 @@
 
 ## Logging
 
+### Prerequisite set up:
+* Create an RKE2 and a K3s cluster and add these to Opni
+
+### Test plan
+* Within the Opni Admin Dashboard go to Logging and hit `install`.  You can choose whatever node setup you desire.
+* Confirm cluster status is displayed (this should be pending until the Opensearch cluster has been set up)
+* Confirm that once the Opensearch cluster has reconciled in Kubernetes that the status goes green
+* Hit the Edit Config button and confirm the settings are the same as the ones chosen in the setup
+* Install the logging capability into the RKE2 cluster.
+* Open up the Opensearch Dashboards UI and confirm that both workload and controlplane logs are shipping for the RKE2 cluster
+* Install the logging capability into the K3s cluster.
+* Open up the Opensearch Dashboards UI and confirm that both workload and controlplane logs are shipping for the K3s cluster.  Controlplane logs should contain journald format logs, and plain logs from the Kubelet.
+* Uninstall the capability from the K3s cluster without deleting data.  Confirm that data from the cluster is still available in Opensearch
+* Uninstall the capability from the RKE2 cluster and delete the data.  Confirm that data gets removed from the Opensearch cluster.
+
 ## AIOps
 * Within the Opni Admin Dashboard, go to the Log Anomaly and hit `install` button. That will setup the `opni-preprocessing service`, `opni-drain service`, `opni-opensearch-update-service` and the opni-inferencing-services for `control-plane`, `Rancher` and `Longhorn pods`. Check  that these 6 pods are running. The `opni-svc-drain` may have restarted a few times but that is expected behavior.
 
