@@ -1,6 +1,57 @@
 # Release Checklist
 
 ## Monitoring
+* Assume we have added agents in a previous step, one of which is the local agent
+
+* Navigate to the monitoring page, and verify that the "monitoring is not installed" message is present.
+
+* Click the Install button and verify the monitoring backend settings are visible.
+
+* Configure the monitoring backend (example: HA mode, with S3 bucket and credentials). Verify that the status eventually reads "Monitoring is currently installed on the cluster".
+
+* Verify all agents are listed with the "not installed" status
+
+* Select one cluster and click Install. Verify that the "distinct metrics" and "metrics ingestion rate" show increased values. Other clusters in the list that do not have the metrics capability installed yet may show smaller values in these columns.
+
+* Repeat for other clusters until all clusters have the metrics capability installed.
+
+* Switch to the "Roles" tab. Verify that there are no rows in the table.
+
+* Click the "Create" button. Verify that the new role configuration page is displayed.
+
+* Create a sample role for a user that can access clusters labeled with "test=1". Click "Save" and verify the new role appears in the table.
+
+* Switch to the "Role Bindings" tab. Verify that there are no rows in the table.
+
+* Click the "Create" button. Verify that the new role binding configuration page is displayed.
+
+* Create a role binding for the previously created role and the subject name (tbd)
+
+* Nagivate to Grafana and sign in as the role binding subject from the previous step.
+
+* Verify that no metrics are found. (e.g. in the Explore tab, the "no metrics found" label might be displayed")
+
+* Go back to the Opni dashboard and label one of the non-local clusters with test=1, and assign a friendly name to the cluster.
+
+* Go back to Grafana and verify only this cluster's metrics can be queried, including the `opni_cluster_info` metric which should contain the previously assigned friendly name.
+
+* Go back to the Opni dashboard and label the local cluster with test=1, and assign a friendly name to the cluster.
+
+* Go back to Grafana and verify that both clusters' metrics can be queried as before.
+
+* Go back to the Opni dashboard, and switch to the Monitoring tab. Verify the agent names are now visible.
+
+* Select one agent from the list and click Uninstall. Verify the confirmation window opens. Select "Yes" to delete the data. Type "Monitoring" into the text box. Observe the Save button becoming enabled only after typing "Monitoring" into the text box. Click "Save" and verify the dialog closes.
+
+* The UI should display a notification under this cluster indicating that it is delaying the deletion of data. After the elapsed time, it should show "Not Installed".
+
+* The "Distinct Metrics" and "Metrics Ingestion Rate" values for this cluster should eventually become smaller.
+
+* Repeat the deletion steps for another cluster, but choose "No" when prompted to delete data. For this cluster, it should not delay deletion of data, and the "Distinct Metrics" value for this cluster should stay the same. The "Metrics Ingestion Rate" value should eventually become smaller as with the previous cluster.
+
+* Uninstall the metrics capability for the remaining clusters, if any.
+
+* Click the red "Uninstall" button at the top-right of the Monitoring page when all clusters have the capability uninstalled. Verify the Monitoring page displays the same message that it did before installing the Monitoring backend.
 
 ## Logging
 
