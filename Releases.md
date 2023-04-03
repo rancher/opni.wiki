@@ -105,8 +105,9 @@ Bugfix release:
 
 ### v0.9.1 (April 5, 2023)
 * AIOps enhancements/fixes
-  * Remove "Enable GPU Services" button from Opni Admin Dashboard.
-  * Fix RKE2 control-plane log detection.
+  * Update AI Services to now use Nats Jetstream KV storage ([#1146](https://github.com/rancher/opni/issues/1146))
+  * Remove "Enable GPU Services" button from Opni Admin Dashboard. ([#1147](https://github.com/rancher/opni/issues/1147))
+  * Update AIOps gateway plugin to update Nats Jetstream kv when model is submitted for training. ([#1148](https://github.com/rancher/opni/issues/1148))
   * new experimental feature: Metric Anomaly Pattern Analysis ([#1136](https://github.com/rancher/opni/issues/1136))
 
 ### v0.10.0 (May 4 2022)
