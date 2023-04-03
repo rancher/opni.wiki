@@ -109,8 +109,10 @@ Bugfix release:
   * Remove "Enable GPU Services" button from Opni Admin Dashboard. ([#1147](https://github.com/rancher/opni/issues/1147))
   * Update AIOps gateway plugin to update Nats Jetstream kv when model is submitted for training. ([#1148](https://github.com/rancher/opni/issues/1148))
   * Update AI Services to launch model training upon startup of service ([#1233](https://github.com/rancher/opni/issues/1233))
-  * new experimental feature: Metric Anomaly Pattern Analysis ([#1136](https://github.com/rancher/opni/issues/1136))
+ 
 
 ### v0.10.0 (May 4 2022)
 * Metrics
   * Use OTEL collector for metrics collection (greatly reduced agent footprint)
+* AIOps
+  * new experimental feature: Metric Anomaly Pattern Analysis ([#1136](https://github.com/rancher/opni/issues/1136))
