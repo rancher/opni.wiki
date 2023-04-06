@@ -103,7 +103,7 @@ Bugfix release:
   * Added a `friendly name` field to the Manual Installation section of Add Agent to coincide with a chart update. ([#1177](https://github.com/rancher/opni/issues/1177))
   * Tagging Agents in the table with an icon which indicates if the agent is local or not. ([#1166](https://github.com/rancher/opni/issues/1166))
 
-### v0.9.1 (April 5, 2023)
+### v0.9.1 (April 6, 2023)
 * AIOps enhancements/fixes
   * Update AI Services to now use Nats Jetstream KV storage ([#1146](https://github.com/rancher/opni/issues/1146))
   * Remove "Enable GPU Services" button from Opni Admin Dashboard. ([#1147](https://github.com/rancher/opni/issues/1147))
