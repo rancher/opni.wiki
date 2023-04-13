@@ -111,7 +111,7 @@ Bugfix release:
   * Update AI Services to launch model training upon startup of service ([#1233](https://github.com/rancher/opni/issues/1233))
  
 
-### v0.10.0 (May 4 2022)
+### v0.10.0 (May 4 2023)
 * Metrics
   * Use OTEL collector for metrics collection (greatly reduced agent footprint)
 * AIOps
