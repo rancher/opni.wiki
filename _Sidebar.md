@@ -41,5 +41,5 @@
   * [v0.9.0 (March 16, 2023)](https://github.com/rancher/opni/wiki/Releases#v090-march-16-2023)
   * [v0.9.1 (April 6, 2023)](https://github.com/rancher/opni/wiki/Releases#v091-april-6-2023)
   * [v0.9.2 (April 20, 2023)](https://github.com/rancher/opni/wiki/Releases#v092-april-20-2023)
-  * [v0.10.0 (May 4, 2023)](https://github.com/rancher/opni/wiki/Releases#v100-may-4-2023)
+  * [v0.10.0 (May 4, 2023)](https://github.com/rancher/opni/wiki/Releases#v0100-may-4-2023)
 </details>
