@@ -110,7 +110,7 @@ Bugfix release:
   * Update AIOps gateway plugin to update Nats Jetstream kv when model is submitted for training. ([#1148](https://github.com/rancher/opni/issues/1148))
   * Update AI Services to launch model training upon startup of service ([#1233](https://github.com/rancher/opni/issues/1233))
 
-### v0.9.2 (April 20, 2023)
+### v0.9.2 (April 25, 2023)
 * AIOps enhancements/fixes
   * Update AI services to now give clearer statuses of the Deep Learning model. ([#1272](https://github.com/rancher/opni/issues/1272))
  
