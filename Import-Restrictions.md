@@ -6,6 +6,7 @@ These rules are automatically checked for when linting (run `mage lint`).
 
 ### Restricted Import List:
 * `github.com/rancher/opni/plugins/*` except from:
+  * `github.com/rancher/opni/plugins/*`
   * Test packages
   * `github.com/rancher/opni/cmd/*`
   * `github.com/rancher/opni/pkg/opni/*`
