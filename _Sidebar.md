@@ -29,6 +29,7 @@
  * [How to cut releases for Opni](https://github.com/rancher/opni/wiki/How-To's#how-to-cut-releases-for-opni)
  * [Opensearch build process](https://github.com/rancher/opni/wiki/Opensearch-image-build)
  * [Install AWS EBS CSI driver](https://github.com/rancher/opni/wiki/Install-AWS-EBS-CSI-driver)
+ * [Import Restrictions](https://github.com/rancher/opni/wiki/Import-Restrictions)
 </details>
 <details>
   <summary>Releases</summary>
