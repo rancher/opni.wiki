@@ -116,7 +116,10 @@ Bugfix release:
 * Alerting enhancements/fixes
   * Resolve internal data race with internal alerting conditions ([#1174](https://github.com/rancher/opni/issues/1174))
   * Further improved performance of alarm status listing ([#1022](https://github.com/rancher/opni/issues/1022))
- 
+* Monitoring fixes:
+  * Fixed an issue where an agent reconnecting could cause errors scraping gateway metrics ([#1295](https://github.com/rancher/opni/issues/1295))
+* CLI fixes:
+  * Fixed bash completion not working correctly
 
 ### v0.10.0 (May 17, 2023)
 * Metrics
