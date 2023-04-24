@@ -119,7 +119,7 @@ Bugfix release:
 * Monitoring fixes:
   * Fixed an issue where an agent reconnecting could cause errors scraping gateway metrics ([#1295](https://github.com/rancher/opni/issues/1295))
 * CLI fixes:
-  * Fixed bash completion not working correctly
+  * Fixed bash completion not working correctly ([#1299](https://github.com/rancher/opni/pull/1299))
 
 ### v0.10.0 (May 17, 2023)
 * Metrics
