@@ -1,35 +1,59 @@
-### v0.7.0 (November 23, 2022)
-Introduction of Opni Alerting:
-* Slack, Email Endpoint for receiving notifications
-* Alarms on agent connection status
-* Overview for breached alarms
+### v0.10.0 (May 17, 2023)
+* Metrics
+  * Use OTEL collector for metrics collection (greatly reduced agent footprint)
+* AIOps
+  * new experimental feature: Metric Anomaly Pattern Analysis ([#1136](https://github.com/rancher/opni/issues/1136))
+### v0.9.2 (April 26, 2023)
+* AIOps enhancements/fixes
+  * Update AI services to now give clearer statuses of the Deep Learning model when training. ([#1272](https://github.com/rancher/opni/issues/1272))
+  * Fix bug where updating a watchlist by simply removing a deployment would cause training status to hang. ([#1344](https://github.com/rancher/opni/issues/1344))
+* Alerting enhancements/fixes
+  * Resolve internal data race with internal alerting conditions ([#1174](https://github.com/rancher/opni/issues/1174))
+  * Further improved performance of alarm status listing ([#1022](https://github.com/rancher/opni/issues/1022))
+* Monitoring fixes:
+  * Fixed an issue where an agent reconnecting could cause errors scraping gateway metrics ([#1295](https://github.com/rancher/opni/issues/1295))
+* CLI fixes:
+  * Fixed bash completion not working correctly ([#1299](https://github.com/rancher/opni/pull/1299))
 
-### v0.8.0 (December 16, 2022)
-Introduction of Opni AI workload training module:
-* Pre-req: NVIDIA GPU is enabled in cluster Opni is installed in
-* Users can select deployments are important to them in the Opni Admin UI -> a model will be trained for the user and logs belonging to those deployments in the future will be given a "Normal" or "Anomalous" label
-* Users can ingest these insights in the Opni plugin in their Opensearch Dashboards (enabled when Opni Logging backend is setup)
+### v0.9.1 (April 6, 2023)
+* AIOps enhancements/fixes
+  * Update AI Services to now use Nats Jetstream KV storage ([#1146](https://github.com/rancher/opni/issues/1146))
+  * Remove "Enable GPU Services" button from Opni Admin Dashboard. ([#1147](https://github.com/rancher/opni/issues/1147))
+  * Update AIOps gateway plugin to update Nats Jetstream kv when model is submitted for training. ([#1148](https://github.com/rancher/opni/issues/1148))
+  * Update AI Services to launch model training upon startup of service ([#1233](https://github.com/rancher/opni/issues/1233))
 
-Alerting enhancements
-* New PagerDuty endpoint for receiving notifications
-* Clone operation for cloning alarms to any target cluster(s)
-* Alarms for when downstream agent capabilities are unhealthy
-* Alarms for tracking the health of the opni monitoring backend health
-* Alarms based on prometheus queries
-* Alarms for tracking the states of kubernetes objects
+### v0.9.0 (March 16, 2023)
+* Alerting enhancements
+  * Metrics based alarm incidents are now tracked in the alerting timeline
 
-Opensearch changes:
- * Opensearch version updated to 2.4.0
- * Dataprepper version updated to 2.0.1
- * Reconcilers now user TLC client cert to authenticate to the Opensearch API
+* Monitoring enhancements
+  * Opni internal metrics containing cluster names are now stored per-tenant instead of in the local cluster's tenant
+  * [Upstream Opni local agent identification](https://github.com/rancher/opni/issues/1084)
 
-**Known Issues**
-* Alerting backend can sometimes show a "no changes to apply" error when installing, however this does not impact functionality
+* Logging enhancements
+  * Move to using open-telemetry-collector to collect logs
+  * Send logs to the central cluster using gRPC
+  * Store cluster id to name mapping for better visibility
 
-### v0.8.1 (December 18, 2022)
-Bugfix release:
- * Add retry for fetching client certs
- * Fix agent crash on startup
+* AIOps enhancements/fixes
+  * Update Opensearch query to get log count per deployment based on updated field names from open-telemetry collector ( [#1181](https://github.com/rancher/opni/pull/1181) )
+  * Update Opensearch query to use updated field names from open-telemetry-collector to fetch logs from Opensearch for training Deep Learning model. ( [#19](https://github.com/rancher/opni-training-controller/pull/19) )
+
+* UI
+  * Fixed a bug that was preventing the Alert timeline to fully render
+  * Added a `friendly name` field to the Manual Installation section of Add Agent to coincide with a chart update. ([#1177](https://github.com/rancher/opni/issues/1177))
+  * Tagging Agents in the table with an icon which indicates if the agent is local or not. ([#1166](https://github.com/rancher/opni/issues/1166))
+
+### v0.8.3 (March 2, 2023)
+* AIOps Enhancements/Fixes
+  * Optimize query for filtering out anomalous keywords within training controller. ( [#18](https://github.com/rancher/opni-training-controller/pull/18) )
+  * implement streaming data-loader for log anomaly detection model training to reduce memory pressure from large training dataset. ( [pr40](https://github.com/rancher/opni-inference-service/pull/40), [pr17](https://github.com/rancher/opni-training-controller/pull/17))
+
+* UI Enhancements/Fixes
+  *  Fix an issue where the agents page crashed when an agent no longer exists for a role that was applied to the agent ( [#1109](https://github.com/rancher/opni/issues/1109) )
+  * Fixed Monitoring capability metrics not showing up ( [#1111](https://github.com/rancher/opni/issues/1111) )
+  * Changing how we add agents via the UI to improve reliability ( [#965](https://github.com/rancher/opni/issues/965) )
+  * Switched to using the new alarm API. ( [pr118](https://github.com/rancher/opni-ui/pull/118) )
 
 ### v0.8.2 (February 16, 2023)
 * Monitoring enhancements
@@ -70,60 +94,33 @@ Bugfix release:
   * scalability optimizations; reduced memory footprint for the Alerting backend
   * Improved fault tolerance for the Alerting backend notification system
  
-### v0.8.3 (March 2, 2023)
-* AIOps Enhancements/Fixes
-  * Optimize query for filtering out anomalous keywords within training controller. ( [#18](https://github.com/rancher/opni-training-controller/pull/18) )
-  * implement streaming data-loader for log anomaly detection model training to reduce memory pressure from large training dataset. ( [pr40](https://github.com/rancher/opni-inference-service/pull/40), [pr17](https://github.com/rancher/opni-training-controller/pull/17))
+### v0.8.1 (December 18, 2022)
+Bugfix release:
+ * Add retry for fetching client certs
+ * Fix agent crash on startup
 
-* UI Enhancements/Fixes
-  *  Fix an issue where the agents page crashed when an agent no longer exists for a role that was applied to the agent ( [#1109](https://github.com/rancher/opni/issues/1109) )
-  * Fixed Monitoring capability metrics not showing up ( [#1111](https://github.com/rancher/opni/issues/1111) )
-  * Changing how we add agents via the UI to improve reliability ( [#965](https://github.com/rancher/opni/issues/965) )
-  * Switched to using the new alarm API. ( [pr118](https://github.com/rancher/opni-ui/pull/118) )
+### v0.8.0 (December 16, 2022)
+Introduction of Opni AI workload training module:
+* Pre-req: NVIDIA GPU is enabled in cluster Opni is installed in
+* Users can select deployments are important to them in the Opni Admin UI -> a model will be trained for the user and logs belonging to those deployments in the future will be given a "Normal" or "Anomalous" label
+* Users can ingest these insights in the Opni plugin in their Opensearch Dashboards (enabled when Opni Logging backend is setup)
 
-### v0.9.0 (March 16, 2023)
-* Alerting enhancements
-  * Metrics based alarm incidents are now tracked in the alerting timeline
+Alerting enhancements
+* New PagerDuty endpoint for receiving notifications
+* Clone operation for cloning alarms to any target cluster(s)
+* Alarms for when downstream agent capabilities are unhealthy
+* Alarms for tracking the health of the opni monitoring backend health
+* Alarms based on prometheus queries
+* Alarms for tracking the states of kubernetes objects
 
-* Monitoring enhancements
-  * Opni internal metrics containing cluster names are now stored per-tenant instead of in the local cluster's tenant
-  * [Upstream Opni local agent identification](https://github.com/rancher/opni/issues/1084)
+Opensearch changes:
+ * Opensearch version updated to 2.4.0
+ * Dataprepper version updated to 2.0.1
+ * Reconcilers now user TLC client cert to authenticate to the Opensearch API
 
-* Logging enhancements
-  * Move to using open-telemetry-collector to collect logs
-  * Send logs to the central cluster using gRPC
-  * Store cluster id to name mapping for better visibility
 
-* AIOps enhancements/fixes
-  * Update Opensearch query to get log count per deployment based on updated field names from open-telemetry collector ( [#1181](https://github.com/rancher/opni/pull/1181) )
-  * Update Opensearch query to use updated field names from open-telemetry-collector to fetch logs from Opensearch for training Deep Learning model. ( [#19](https://github.com/rancher/opni-training-controller/pull/19) )
-
-* UI
-  * Fixed a bug that was preventing the Alert timeline to fully render
-  * Added a `friendly name` field to the Manual Installation section of Add Agent to coincide with a chart update. ([#1177](https://github.com/rancher/opni/issues/1177))
-  * Tagging Agents in the table with an icon which indicates if the agent is local or not. ([#1166](https://github.com/rancher/opni/issues/1166))
-
-### v0.9.1 (April 6, 2023)
-* AIOps enhancements/fixes
-  * Update AI Services to now use Nats Jetstream KV storage ([#1146](https://github.com/rancher/opni/issues/1146))
-  * Remove "Enable GPU Services" button from Opni Admin Dashboard. ([#1147](https://github.com/rancher/opni/issues/1147))
-  * Update AIOps gateway plugin to update Nats Jetstream kv when model is submitted for training. ([#1148](https://github.com/rancher/opni/issues/1148))
-  * Update AI Services to launch model training upon startup of service ([#1233](https://github.com/rancher/opni/issues/1233))
-
-### v0.9.2 (April 26, 2023)
-* AIOps enhancements/fixes
-  * Update AI services to now give clearer statuses of the Deep Learning model when training. ([#1272](https://github.com/rancher/opni/issues/1272))
-  * Fix bug where updating a watchlist by simply removing a deployment would cause training status to hang. ([#1344](https://github.com/rancher/opni/issues/1344))
-* Alerting enhancements/fixes
-  * Resolve internal data race with internal alerting conditions ([#1174](https://github.com/rancher/opni/issues/1174))
-  * Further improved performance of alarm status listing ([#1022](https://github.com/rancher/opni/issues/1022))
-* Monitoring fixes:
-  * Fixed an issue where an agent reconnecting could cause errors scraping gateway metrics ([#1295](https://github.com/rancher/opni/issues/1295))
-* CLI fixes:
-  * Fixed bash completion not working correctly ([#1299](https://github.com/rancher/opni/pull/1299))
-
-### v0.10.0 (May 17, 2023)
-* Metrics
-  * Use OTEL collector for metrics collection (greatly reduced agent footprint)
-* AIOps
-  * new experimental feature: Metric Anomaly Pattern Analysis ([#1136](https://github.com/rancher/opni/issues/1136))
+### v0.7.0 (November 23, 2022)
+Introduction of Opni Alerting:
+* Slack, Email Endpoint for receiving notifications
+* Alarms on agent connection status
+* Overview for breached alarms
