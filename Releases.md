@@ -113,6 +113,7 @@ Bugfix release:
 ### v0.9.2 (April 26, 2023)
 * AIOps enhancements/fixes
   * Update AI services to now give clearer statuses of the Deep Learning model when training. ([#1272](https://github.com/rancher/opni/issues/1272))
+  * Fix bug where updating a watchlist by simply removing a deployment would cause training status to hang. ([#1344] (https://github.com/rancher/opni/issues/1344))
 * Alerting enhancements/fixes
   * Resolve internal data race with internal alerting conditions ([#1174](https://github.com/rancher/opni/issues/1174))
   * Further improved performance of alarm status listing ([#1022](https://github.com/rancher/opni/issues/1022))
