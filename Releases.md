@@ -1,3 +1,6 @@
+Additional features we're working on:
+* Cortex Alert Manager
+
 ### v0.10.0 (May 17, 2023)
 * Metrics
   * Use OTEL collector for metrics collection (greatly reduced agent footprint)
