@@ -1,5 +1,6 @@
 Additional features we're working on:
-* Cortex Alert Manager
+* Cortex Alert Manager : 
+ - scalability & HA consistency improvements for opni-alerting
 
 ### v0.10.0 (May 17, 2023)
 * Metrics
