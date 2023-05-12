@@ -87,6 +87,7 @@
 - verify the capability unhealthy alarm eventually switches to firing
 - delete the local agent Stateful Set
 - ensure the disconnect condition switches to firing
+- silence the alarm
 
 ## AIOps
 * Within the Opni Admin Dashboard, go to the Log Anomaly and hit `install` button. That will setup the `opni-preprocessing service`, `opni-drain service`, `opni-opensearch-update-service` and the opni-inferencing-services for `control-plane`, `Rancher` and `Longhorn pods`. Check  that these 6 pods are running. The `opni-svc-drain` may have restarted a few times but that is expected behavior.
