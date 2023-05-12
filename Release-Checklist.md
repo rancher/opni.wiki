@@ -70,6 +70,24 @@
 * Uninstall the capability from the K3s cluster without deleting data.  Confirm that data from the cluster is still available in Opensearch
 * Uninstall the capability from the RKE2 cluster and delete the data.  Confirm that data gets removed from the Opensearch cluster.
 
+## Alerting
+
+- Install & switch configurations on the alerting backend
+- Configure a slack endpoint
+- Before saving, click test endpoint and verify an informative message arrives at the given destination
+- go to the alarms page, verify there are capability & disconnect alarms for each bootstrapped agents.
+- connect the slack endpoint to one of these alarms
+- ensure that a cluster has metrics installed and create a prometheus alarm with the query `up>0`
+- verify that this alarm switches to the `firing` state. this can take up to 2-3 minutes
+- go to the timeline and verify that the incident appears on the timeline page
+- configure the disconnect & capability unhealthy alarms for the local cluster to a small alert internal (60s)
+
+<b> once you are done with testing the other verticals </b>
+- edit your monitoring configuration with invalid S3 credentials
+- verify the capability unhealthy alarm eventually switches to firing
+- delete the local agent Stateful Set
+- ensure the disconnect condition switches to firing
+
 ## AIOps
 * Within the Opni Admin Dashboard, go to the Log Anomaly and hit `install` button. That will setup the `opni-preprocessing service`, `opni-drain service`, `opni-opensearch-update-service` and the opni-inferencing-services for `control-plane`, `Rancher` and `Longhorn pods`. Check  that these 6 pods are running. The `opni-svc-drain` may have restarted a few times but that is expected behavior.
 
