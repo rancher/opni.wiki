@@ -80,7 +80,7 @@
 - ensure that a cluster has metrics installed and create a prometheus alarm with the query `up>0`
 - verify that this alarm switches to the `firing` state. this can take up to 2-3 minutes
 - go to the timeline and verify that the incident appears on the timeline page
-- configure the disconnect & capability unhealthy alarms for the local cluster to a small alert internal (60s)
+- configure the disconnect & capability unhealthy alarms for the local cluster to a small alert interval (60s)
 
 <b> once you are done with testing the other verticals </b>
 - edit your monitoring configuration with invalid S3 credentials
