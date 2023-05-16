@@ -5,8 +5,6 @@ Additional features we're working on:
 ### v0.10.0 (May 17, 2023)
 * Metrics
   * Use OTEL collector for metrics collection (greatly reduced agent footprint)
-* AIOps
-  * new experimental feature: Metric Anomaly Pattern Analysis ([#1136](https://github.com/rancher/opni/issues/1136))
 ### v0.9.2 (April 26, 2023)
 * AIOps enhancements/fixes
   * Update AI services to now give clearer statuses of the Deep Learning model when training. ([#1272](https://github.com/rancher/opni/issues/1272))
