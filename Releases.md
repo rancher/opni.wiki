@@ -2,7 +2,7 @@ Additional features we're working on:
 * Cortex Alert Manager : 
   * scalability & HA consistency improvements for opni-alerting
 
-### v0.10.0 (May 30, 2023)
+### v0.10.0 (June 6, 2023)
 * Metrics
   * Use OTEL collector for metrics collection (greatly reduced agent footprint)
 ### v0.9.2 (April 26, 2023)
