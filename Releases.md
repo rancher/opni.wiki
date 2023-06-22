@@ -2,6 +2,14 @@ Additional features we're working on:
 * Cortex Alert Manager : 
   * scalability & HA consistency improvements for opni-alerting
 
+### v0.10.1 (TBA)
+* Gateway/Agent
+  * Add ping endpoint to gateway
+  * Add rate limiting to streaming connections
+  * Auto update of agent
+* Logging
+  * Bug fixes to controlplane logs and events
+
 ### v0.10.0 (June 6, 2023)
 * Metrics
   * Use OTEL collector for metrics collection (greatly reduced agent footprint)
