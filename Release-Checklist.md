@@ -57,6 +57,8 @@
 
 ### Prerequisite set up:
 * Create an RKE2 and a K3s cluster and add these to Opni
+* A system that exports traces via OTLP to the aggregator collector. The easiest way to achieve it is by enabling [Kubernetes System Traces](https://kubernetes.io/docs/concepts/cluster-administration/system-traces/). There are instructions [here](https://github.com/rancher/opni/pull/1607).
+
 
 ### Test plan
 * Within the Opni Admin Dashboard go to Logging and hit `install`.  You can choose whatever node setup you desire.
@@ -67,6 +69,23 @@
 * Open up the Opensearch Dashboards UI and confirm that both workload and controlplane logs are shipping for the RKE2 cluster
 * Install the logging capability into the K3s cluster.
 * Open up the Opensearch Dashboards UI and confirm that both workload and controlplane logs are shipping for the K3s cluster.  Controlplane logs should contain journald format logs, and plain logs from the Kubelet.
+* Verify that the traces are correctly being indexed. In Opensearch, open Dev Tools in the Management section and run the query below. You might need to update the index version.
+```
+POST ss4o_traces-kubernetes-opni-v0.5.4-000001/_search
+{
+  "size": 3,
+  "query": {
+    "match_all": {}
+  },
+  "sort": [
+    {
+      "_doc": {
+        "order": "desc"
+      }
+    }
+  ]
+}
+```
 * Uninstall the capability from the K3s cluster without deleting data.  Confirm that data from the cluster is still available in Opensearch
 * Uninstall the capability from the RKE2 cluster and delete the data.  Confirm that data gets removed from the Opensearch cluster.
 
