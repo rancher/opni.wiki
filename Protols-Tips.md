@@ -75,3 +75,32 @@ A few helpful editor commands are available from the command palette:
 ### 5. Auto-formatting
 
 Protols will auto-format your code on save using a consistent style, similar to `gofmt`. In addition, the language server allows for a slightly more relaxed grammar than is defined by the protobuf spec (e.g. trailing commas, mismatched commas/semicolons, and certain empty declarations are allowed), which it will fix up during formatting. This provides a better experience while editing code, and makes common mistakes less frustrating to diagnose, like using a comma where a semicolon is expected (or vice versa), or leaving a trailing comma on the final entry of a list.
+
+## CLI Tools
+
+There are a handful of useful CLI commands built into the `protols` binary.
+
+### `protols vet`
+
+Similar to `go vet`, will perform validation and basic linting. Must be run from the workspace root.
+
+![image](https://github.com/rancher/opni/assets/8194899/b9490bad-f20b-4690-8444-511b343cfb87)
+
+### `protols fmt`
+
+Similar to `go fmt`, will auto-format any existing source files.
+
+![image](https://github.com/rancher/opni/assets/8194899/02a8b9b3-f3d1-41fd-b4ea-2b4b4d18e84c)
+
+
+### `protols decode`
+
+Decodes wire-format messages using type information from the workspace. Must be run from the workspace root.
+
+![image](https://github.com/rancher/opni/assets/8194899/9d65d863-a2eb-427b-8c17-4514b67ba11e)
+
+Useful for inspecting binary encoded web requests - see below for an example demo:
+
+https://github.com/rancher/opni/assets/8194899/6a8bb4dc-01c7-47e7-b49b-e5d3199e7be3
+
+
