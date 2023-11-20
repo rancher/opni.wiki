@@ -97,7 +97,7 @@ Similar to `go fmt`, will auto-format any existing source files.
 
 Decodes wire-format messages using type information from the workspace. Must be run from the workspace root.
 
-![image](https://github.com/rancher/opni/assets/8194899/9d65d863-a2eb-427b-8c17-4514b67ba11e)
+![image](https://github.com/rancher/opni/assets/8194899/96a3d817-a772-4a1b-aa8b-6fbcdc7fbbd6)
 
 Useful for inspecting binary encoded web requests - see below for an example demo:
 
