@@ -8,7 +8,7 @@ This wiki contains general tips and opni-specific guides for using protols in vs
 
 You can find references to any message, enum, enum value, extension, or field. Simply right-click on the symbol you want to search for and select "Find References".
 
-Examples:
+**Examples (click to expand):**
 <details>
 <summary>Finding references to an extension</summary>
 
